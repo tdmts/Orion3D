@@ -1,0 +1,33 @@
+{
+  "id": "thermal-paste-syringe",
+  "name": "Koelpasta-spuit (niet-geleidende warmtegeleidende pasta)",
+  "shortName": "Koelpasta-spuit",
+  "category": "tool",
+  "model": "model.glb",
+  "dimensionsMm": {
+    "width": 24,
+    "height": 119,
+    "depth": 15
+  },
+  "summary": "Doseerspuit met warmtegeleidende, elektrisch niet-geleidende koelpasta voor de demonstratie van warmtekoppeling tussen CPU-heatspreader (IHS) en koelblok.",
+  "inspectPoints": [
+    {
+      "id": "thermal-paste-overview",
+      "node": "inspect_thermal_paste",
+      "title": "Koelpasta-spuit",
+      "hint": "Een enkele druppel ter grootte van een erwt in het midden van de heatspreader volstaat voor gelijkmatige warmtegeleiding.",
+      "cameraOffset": [0.08, 0.05, 0.11],
+      "details": [
+        {
+          "id": "thermal-paste-compound",
+          "node": "inspect_thermal_paste",
+          "label": "Koelpasta (erwtdruppel)",
+          "badge": "Demo-gereedschap",
+          "description": "Koelpasta vult microscopische luchtspleetjes tussen de metalen heatspreader (IHS) en het aluminium koelblok op. In het fysieke labo blijft de koeler altijd gemonteerd — vraag altijd de lector als je dit wilt bekijken.",
+          "cameraOffset": [0.06, 0.04, 0.09],
+          "hitNodes": ["grp_thermal_paste_syringe"]
+        }
+      ]
+    }
+  ]
+}

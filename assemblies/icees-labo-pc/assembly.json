@@ -1,0 +1,818 @@
+{
+  "id": "icees-labo-pc",
+  "title": "Labo Assemblage — ICEES Labo-PC (Sharkoon S1000)",
+  "subtitle": "Sharkoon S1000 + Gigabyte A520M S2H + Ryzen 3 4300G + G.Skill Aegis 8GB + Intenso TOP 128 GB + SHP Bronze 600 W",
+  "version": "0.5.0",
+  "domain": "pc-hardware",
+  "walkthrough": "walkthrough.json",
+  "glossary": "glossary.json",
+  "camera": {
+    "position": [0.48, 0.41, 0.72],
+    "target": [0.0, 0.20, 0.0],
+    "minDistance": 0.06,
+    "maxDistance": 2.4
+  },
+  "workbenchCamera": {
+    "position": [0.14, 0.86, 1.18],
+    "target": [-0.04, 0.08, -0.04],
+    "minDistance": 0.06,
+    "maxDistance": 2.8
+  },
+  "safetyChecks": [
+    {
+      "id": "mains-power",
+      "label": "Netspanning",
+      "safeLabel": "Netspanning losgekoppeld (veilig)",
+      "unsafeLabel": "Netspanning aangesloten (gevaar!)",
+      "initialSafe": false,
+      "warning": "Koppel eerst de netspanning los voor je aan onderdelen of kabels komt! In het echte labo werk je altijd spanningsloos."
+    }
+  ],
+  "instances": [
+    {
+      "id": "case-main",
+      "slot": "case",
+      "label": "Sharkoon S1000 Micro-ATX Behuizing",
+      "part": "pc/sharkoon-s1000",
+      "role": "base",
+      "initialState": "installed",
+      "position": [0, 0, 0],
+      "rotationDeg": [0, 0, 0],
+      "workbenchPose": {
+        "position": [-0.34, 0, -0.22],
+        "rotationDeg": [0, 0, 0]
+      }
+    },
+    {
+      "id": "panel-left",
+      "slot": "panel-left",
+      "label": "Linker metalen zijpaneel (S1000)",
+      "part": "pc/sharkoon-s1000-panel-left",
+      "role": "removable",
+      "workbenchRole": "fixed",
+      "initialState": "installed",
+      "initialMount": { "instanceId": "case-main", "node": "mount_sidepanel_left" },
+      "allowedMounts": [
+        { "instanceId": "case-main", "node": "mount_sidepanel_left" }
+      ],
+      "workbenchPose": {
+        "position": [0.20, 0.014, -0.24],
+        "rotationDeg": [-90, 0, 0]
+      },
+      "missingOnPostMessage": "Het linker metalen zijpaneel van de Sharkoon S1000 zit nog niet terug op de behuizing."
+    },
+    {
+      "id": "panel-right",
+      "slot": "panel-right",
+      "label": "Rechter metalen zijpaneel (S1000)",
+      "part": "pc/sharkoon-s1000-panel-right",
+      "role": "removable",
+      "workbenchRole": "fixed",
+      "initialState": "installed",
+      "initialMount": { "instanceId": "case-main", "node": "mount_sidepanel_right" },
+      "allowedMounts": [
+        { "instanceId": "case-main", "node": "mount_sidepanel_right" }
+      ],
+      "workbenchPose": {
+        "position": [-0.34, 0.193, -0.38],
+        "rotationDeg": [0, 0, 0]
+      },
+      "missingOnPostMessage": "Het rechter metalen zijpaneel van de Sharkoon S1000 zit nog niet terug op de behuizing."
+    },
+    {
+      "id": "psu-1",
+      "slot": "psu",
+      "label": "Sharkoon SHP Bronze 600 W Voeding",
+      "part": "pc/sharkoon-shp-bronze-600w",
+      "role": "removable",
+      "workbenchRole": "fixed",
+      "initialState": "tray",
+      "allowedMounts": [
+        { "instanceId": "case-main", "node": "mount_psu" }
+      ],
+      "blockedBy": ["panel-right"],
+      "workbenchPose": {
+        "position": [-0.215, 0, 0.21],
+        "rotationDeg": [0, 0, 0]
+      },
+      "missingOnPostMessage": "De Sharkoon SHP Bronze 600 W voeding is nog niet in de voedingstunnel gemonteerd."
+    },
+    {
+      "id": "mb-main",
+      "slot": "motherboard",
+      "label": "Gigabyte A520M S2H + Ryzen 3 4300G",
+      "part": "pc/gigabyte-a520m-s2h",
+      "role": "removable",
+      "workbenchRole": "fixed",
+      "initialState": "tray",
+      "allowedMounts": [
+        { "instanceId": "case-main", "node": "mount_motherboard" }
+      ],
+      "blockedBy": ["panel-left"],
+      "workbenchPose": {
+        "position": [0.02, 0.001, 0.17],
+        "rotationDeg": [0, 0, 0]
+      },
+      "missingOnPostMessage": "Het Gigabyte A520M S2H moederbord is nog niet op de messing afstandsbusjes gemonteerd."
+    },
+    {
+      "id": "ssd-1",
+      "slot": "storage",
+      "label": "Intenso TOP 128 GB 2,5\" SATA SSD",
+      "part": "pc/intenso-top-ssd-128gb",
+      "role": "removable",
+      "workbenchRole": "fixed",
+      "initialState": "tray",
+      "allowedMounts": [
+        { "instanceId": "case-main", "node": "mount_ssd_rear" }
+      ],
+      "blockedBy": ["panel-right"],
+      "workbenchPose": {
+        "position": [0.27, 0, 0.23],
+        "rotationDeg": [0, 0, 0]
+      },
+      "missingOnPostMessage": "De Intenso TOP 128 GB SSD is nog niet op de 2,5\"-montagebeugel achter de moederbordplaat bevestigd."
+    },
+    {
+      "id": "ram-1",
+      "slot": "ram",
+      "label": "G.Skill Aegis 8GB DDR4",
+      "part": "pc/gskill-aegis-ddr4-8gb",
+      "role": "removable",
+      "workbenchRole": "removable",
+      "initialState": "tray",
+      "allowedMounts": [
+        { "instanceId": "mb-main", "node": "mount_dimm_a1" },
+        { "instanceId": "mb-main", "node": "mount_dimm_b1" }
+      ],
+      "blockedBy": ["panel-left"],
+      "workbenchPose": {
+        "position": [0.21, 0.003, 0.09],
+        "rotationDeg": [0, 0, 90]
+      },
+      "missingOnPostMessage": "Er zit geen werkgeheugen (RAM) in een DIMM-slot. Zonder RAM start de computer niet op."
+    },
+    {
+      "id": "monitor-1",
+      "slot": "monitor",
+      "label": "24\" Full HD Laboscherm",
+      "part": "peripherals/lab-monitor-24",
+      "modes": ["demo"],
+      "role": "locked",
+      "initialState": "installed",
+      "position": [-0.80, 0, -0.14],
+      "rotationDeg": [0, 12, 0],
+      "workbenchPose": {
+        "position": [-0.80, 0, -0.14],
+        "rotationDeg": [0, 12, 0]
+      }
+    },
+    {
+      "id": "keyboard-1",
+      "slot": "keyboard",
+      "label": "Labotoetsenbord AZERTY BE",
+      "part": "peripherals/lab-keyboard-azerty",
+      "modes": ["demo"],
+      "role": "locked",
+      "initialState": "installed",
+      "position": [-0.74, 0, 0.19],
+      "rotationDeg": [0, 12, 0],
+      "workbenchPose": {
+        "position": [-0.74, 0, 0.19],
+        "rotationDeg": [0, 12, 0]
+      }
+    },
+    {
+      "id": "screwdriver-1",
+      "slot": "screwdriver",
+      "label": "Kruiskopschroevendraaier (PH2)",
+      "part": "peripherals/phillips-screwdriver-ph2",
+      "modes": ["demo"],
+      "role": "locked",
+      "initialState": "installed",
+      "position": [0.08, 0.015, 0.22],
+      "rotationDeg": [90, 0, -68],
+      "workbenchPose": {
+        "position": [0.38, 0.015, 0.04],
+        "rotationDeg": [90, 0, -24]
+      }
+    },
+    {
+      "id": "thermal-paste-1",
+      "slot": "thermal-paste",
+      "label": "Koelpasta-spuit",
+      "part": "peripherals/thermal-paste-syringe",
+      "modes": ["demo"],
+      "role": "locked",
+      "initialState": "tray",
+      "position": [0.20, 0.01, 0.24],
+      "rotationDeg": [90, 0, -35],
+      "workbenchPose": {
+        "position": [0.44, 0.01, 0.14],
+        "rotationDeg": [90, 0, -35]
+      }
+    },
+    {
+      "id": "outlet-1",
+      "slot": "power-outlet",
+      "label": "Labo-contactdoos 230 VAC",
+      "part": "peripherals/lab-power-outlet",
+      "modes": ["demo"],
+      "role": "locked",
+      "initialState": "installed",
+      "position": [-0.56, 0, -0.36],
+      "rotationDeg": [0, 12, 0],
+      "workbenchPose": {
+        "position": [-0.56, 0, -0.36],
+        "rotationDeg": [0, 12, 0]
+      }
+    }
+  ],
+  "cables": [
+    {
+      "id": "cable-cpu-fan",
+      "label": "CPU_FAN ventilatorkabel (4-pin)",
+      "interface": "fan-4pin-pwm",
+      "connectorLabel": "4-pin PWM",
+      "color": "#1c1e24",
+      "profile": "round",
+      "radiusMm": 1.7,
+      "from": {
+        "instanceId": "mb-main",
+        "node": "port_cooler_fan_origin",
+        "fixed": true
+      },
+      "to": {
+        "instanceId": "mb-main",
+        "node": "port_cpu_fan",
+        "plugRotationDeg": [-90, 0, 0],
+        "leadOffset": [0, 0.012, 0]
+      },
+      "initialConnected": false,
+      "waypoints": [
+        [0.042, 0.036, -0.095],
+        [0.045, 0.025, -0.109]
+      ],
+      "detachedEnd": [0.022, 0.014, -0.098],
+      "blockedBy": ["panel-left"],
+      "connectedFeedback": "Het moederbord kan nu het toerental van de processorkoeler meten via CPU_FAN.",
+      "missingOnPostMessage": "De CPU_FAN-kabel van de processorkoeler is niet aangesloten! Het moederbord meet het toerental op CPU_FAN en schakelt de computer zonder signaal na enkele seconden uit om de processor te beschermen.",
+      "wrongPortHint": "Deze connector past wel fysiek op een 4-pin header, maar hoort specifiek op CPU_FAN (rechtsboven op het moederbord), niet op SYS_FAN."
+    },
+    {
+      "id": "cable-sata-data",
+      "label": "SATA III datakabel (platte lintkabel, 7-pin)",
+      "interface": "sata-data",
+      "connectorLabel": "SATA III 7-pin",
+      "color": "#b8232c",
+      "profile": "flat",
+      "radiusMm": 2.0,
+      "flatWidthMm": 7.8,
+      "flatThicknessMm": 2.0,
+      "from": {
+        "instanceId": "ssd-1",
+        "node": "port_sata_data",
+        "fixed": false,
+        "plugRotationDeg": [0, 0, 0],
+        "leadOffset": [0, 0, 0.032]
+      },
+      "to": {
+        "instanceId": "mb-main",
+        "node": "port_sata3_0",
+        "plugRotationDeg": [-90, 0, 0],
+        "leadOffset": [0, 0.034, 0]
+      },
+      "allowedToNodes": ["port_sata3_0", "port_sata3_1", "port_sata3_2", "port_sata3_3"],
+      "initialConnected": false,
+      "waypoints": [
+        [-0.082, 0.102, -0.082],
+        [0.002, 0.148, -0.082],
+        [0.002, 0.148, -0.024]
+      ],
+      "detachedStart": [-0.04, 0.008, -0.155],
+      "detachedEnd": [0.06, 0.008, -0.155],
+      "workbenchRoute": {
+        "waypoints": [
+          [0.258, 0.015, 0.325],
+          [0.195, 0.036, 0.320],
+          [0.125, 0.052, 0.295]
+        ],
+        "detachedStart": [0.27, 0.004, 0.055],
+        "detachedEnd": [0.27, 0.004, 0.145]
+      },
+      "blockedBy": ["panel-left", "panel-right"],
+      "connectedFeedback": "De platte SATA III datakabel verbindt de Intenso SSD nu met het moederbord (tot 6 Gbps).",
+      "missingOnPostMessage": "De SATA III datakabel is niet volledig aangesloten (verbind zowel de 7-pin poort op de Intenso SSD als een SATA3-poort op het moederbord).",
+      "wrongPortHint": "Sluit de SATA-datakabel aan op de 7-pin SATA-poort van de SSD en op één van de vier SATA3-poorten rechtsonder op het moederbord."
+    },
+    {
+      "id": "cable-psu-atx24",
+      "label": "ATX 20+4-pin hoofdvoeding",
+      "interface": "atx-24pin",
+      "connectorLabel": "ATX 24-pin",
+      "color": "#16181e",
+      "profile": "flat",
+      "radiusMm": 3.2,
+      "flatWidthMm": 16.0,
+      "flatThicknessMm": 4.2,
+      "from": {
+        "instanceId": "psu-1",
+        "node": "port_psu_atx24_origin",
+        "fixed": true,
+        "leadOffset": [0.022, 0.002, 0.012]
+      },
+      "to": {
+        "instanceId": "mb-main",
+        "node": "port_atx24",
+        "plugRotationDeg": [-90, 0, 90],
+        "leadOffset": [0, 0.044, 0]
+      },
+      "initialConnected": false,
+      "waypoints": [
+        [-0.025, 0.064, -0.081],
+        [0.002, 0.195, -0.081],
+        [0.002, 0.290, -0.081],
+        [0.002, 0.290, -0.016]
+      ],
+      "detachedEnd": [0.015, 0.275, -0.056],
+      "workbenchRoute": {
+        "waypoints": [
+          [-0.075, 0.016, 0.305],
+          [0.115, 0.022, 0.312],
+          [0.145, 0.044, 0.210],
+          [0.125, 0.058, 0.145]
+        ],
+        "detachedEnd": [-0.048, 0.008, 0.322]
+      },
+      "blockedBy": ["panel-left"],
+      "splitConnector": {
+        "label": "20+4-pin samenkoppelen (pijltjes ▶◀)",
+        "initialJoined": false,
+        "unjoinedWarning": "De ATX-hoofdvoedingsstekker bestaat uit een 20-pin en een apart 4-pin blokje. Klik eerst beide delen fysiek in elkaar tot de twee pijltjes (▶◀) naar elkaar wijzen, en druk de 24-pin daarna recht op het moederbord.",
+        "joinedFeedback": "De twee pijltjes (▶◀) wijzen naar elkaar: de 20-pin en 4-pin zitten stevig in elkaar gehaakt. Klik nu op ATX 24-pin op het moederbord."
+      },
+      "connectedFeedback": "De samengeklikte 20+4-pin ATX-hoofdvoeding zit vastgeklikt op het moederbord (levert +3,3 V, +5 V, +12 V gelijkspanning en +5 VSB stand-byspanning).",
+      "missingOnPostMessage": "De 24-pins ATX-hoofdvoedingskabel is niet aangesloten op het moederbord. Zonder deze kabel krijgt het moederbord geen voeding.",
+      "wrongPortHint": "De 24-pin ATX-stekker hoort op de grote 2×12-pins ATX-header aan de rechterrand van het moederbord."
+    },
+    {
+      "id": "cable-psu-atx12v",
+      "label": "ATX_12V 4+4-pin CPU-voeding",
+      "interface": "atx-12v-8pin",
+      "connectorLabel": "ATX_12V 8-pin",
+      "color": "#191c24",
+      "profile": "flat",
+      "radiusMm": 2.6,
+      "flatWidthMm": 10.5,
+      "flatThicknessMm": 2.8,
+      "from": {
+        "instanceId": "psu-1",
+        "node": "port_psu_atx12v_origin",
+        "fixed": true,
+        "leadOffset": [0.018, 0.004, -0.018]
+      },
+      "to": {
+        "instanceId": "mb-main",
+        "node": "port_atx12v_8pin",
+        "plugRotationDeg": [-90, 0, 0],
+        "leadOffset": [0, 0.042, 0]
+      },
+      "initialConnected": false,
+      "waypoints": [
+        [-0.055, 0.075, -0.081],
+        [-0.186, 0.115, -0.081],
+        [-0.186, 0.310, -0.081],
+        [-0.168, 0.382, -0.081],
+        [-0.168, 0.382, -0.025]
+      ],
+      "detachedEnd": [-0.162, 0.376, -0.048],
+      "workbenchRoute": {
+        "waypoints": [
+          [-0.115, 0.024, 0.145],
+          [-0.115, 0.036, 0.048],
+          [-0.060, 0.056, 0.035]
+        ],
+        "detachedEnd": [-0.118, 0.007, 0.115]
+      },
+      "blockedBy": ["panel-left"],
+      "connectedFeedback": "De 4+4-pin ATX_12V-kabel levert nu +12 V gelijkspanning aan de VRM's (spanningsregelaars) van de AMD Ryzen 3 processor.",
+      "missingOnPostMessage": "De 8-pins CPU-voedingskabel (ATX_12V) is niet aangesloten! Dit is de vaakst vergeten kabel bij herassemblage — zonder deze kabel start de PC niet op.",
+      "wrongPortHint": "Sluit de 4+4-pin kabel aan op ATX_12V (linksboven op het moederbord naast de VRM's)."
+    },
+    {
+      "id": "cable-psu-sata-power",
+      "label": "SATA-voedingskabel (15-pin)",
+      "interface": "sata-power",
+      "connectorLabel": "SATA Power 15-pin",
+      "color": "#15171d",
+      "profile": "flat",
+      "radiusMm": 2.2,
+      "flatWidthMm": 10.0,
+      "flatThicknessMm": 2.2,
+      "from": {
+        "instanceId": "psu-1",
+        "node": "port_psu_sata_power_origin",
+        "fixed": true,
+        "leadOffset": [0.024, -0.008, 0.028]
+      },
+      "to": {
+        "instanceId": "ssd-1",
+        "node": "port_sata_power",
+        "plugRotationDeg": [0, 0, 0],
+        "leadOffset": [0, 0, 0.032]
+      },
+      "initialConnected": false,
+      "waypoints": [
+        [-0.048, 0.054, -0.081],
+        [-0.086, 0.084, -0.081],
+        [-0.097, 0.102, -0.080]
+      ],
+      "detachedEnd": [-0.055, 0.088, -0.086],
+      "workbenchRoute": {
+        "waypoints": [
+          [-0.055, 0.008, 0.340],
+          [0.095, 0.008, 0.345],
+          [0.235, 0.007, 0.325]
+        ],
+        "detachedEnd": [0.045, 0.005, 0.345]
+      },
+      "blockedBy": ["panel-right"],
+      "connectedFeedback": "De 15-pin SATA-voedingskabel voorziet de Intenso TOP 128 GB SSD nu van +5 V gelijkspanning.",
+      "missingOnPostMessage": "De 15-pins SATA-voedingskabel is niet aangesloten op de Intenso SSD. Zonder voeding werkt de SSD niet.",
+      "wrongPortHint": "Sluit de brede 15-pin SATA-voedingsstekker aan op de linker SATA-aansluiting van de Intenso SSD."
+    },
+    {
+      "id": "cable-fpanel-pled",
+      "label": "Jumper POWER LED +/- (F_PANEL pin 2–4)",
+      "interface": "fpanel-pled",
+      "connectorLabel": "POWER LED +/-",
+      "color": "#2563eb",
+      "profile": "round",
+      "radiusMm": 1.05,
+      "from": {
+        "instanceId": "case-main",
+        "node": "port_case_fpanel_pled_origin",
+        "fixed": true,
+        "leadOffset": [0, 0.012, 0.002]
+      },
+      "to": {
+        "instanceId": "mb-main",
+        "node": "port_fpanel_pled",
+        "plugRotationDeg": [-90, 0, 0],
+        "leadOffset": [0, 0.022, 0]
+      },
+      "initialConnected": false,
+      "waypoints": [
+        [-0.098, 0.128, -0.052],
+        [-0.098, 0.134, -0.036]
+      ],
+      "detachedEnd": [-0.108, 0.140, -0.016],
+      "workbenchRoute": {
+        "waypoints": [
+          [-0.42, 0.08, -0.06],
+          [-0.34, 0.015, 0.34],
+          [0.01, 0.018, 0.345],
+          [0.044, 0.026, 0.310]
+        ],
+        "detachedEnd": [-0.375, 0.125, -0.15]
+      },
+      "blockedBy": ["panel-left"],
+      "connectedFeedback": "POWER LED (+/-) zit op pin 2 (PLED+) en pin 4 (PLED-) linksboven op F_PANEL. Let op de polariteit: + op pin 2, - op pin 4!",
+      "missingOnPostMessage": "Het jumper-draadje POWER LED (+/-) zit nog niet op F_PANEL (pin 2–4); de blauwe Power-LED op het voorpaneel zal niet branden.",
+      "wrongPortHint": "POWER LED (+/-) hoort linksboven op F_PANEL (pin 2: PLED+ en pin 4: PLED-)."
+    },
+    {
+      "id": "cable-fpanel-pw",
+      "label": "Jumper POWER SW (F_PANEL pin 6–8)",
+      "interface": "fpanel-pw",
+      "connectorLabel": "POWER SW",
+      "color": "#16a34a",
+      "profile": "round",
+      "radiusMm": 1.05,
+      "from": {
+        "instanceId": "case-main",
+        "node": "port_case_fpanel_pw_origin",
+        "fixed": true,
+        "leadOffset": [0, 0.012, 0.002]
+      },
+      "to": {
+        "instanceId": "mb-main",
+        "node": "port_fpanel_pw",
+        "plugRotationDeg": [-90, 0, 0],
+        "leadOffset": [0, 0.022, 0]
+      },
+      "initialConnected": false,
+      "waypoints": [
+        [-0.094, 0.128, -0.052],
+        [-0.093, 0.135, -0.036]
+      ],
+      "detachedEnd": [-0.096, 0.144, -0.014],
+      "workbenchRoute": {
+        "waypoints": [
+          [-0.42, 0.08, -0.06],
+          [-0.34, 0.015, 0.34],
+          [0.01, 0.018, 0.345],
+          [0.049, 0.026, 0.310]
+        ],
+        "detachedEnd": [-0.365, 0.125, -0.15]
+      },
+      "blockedBy": ["panel-left"],
+      "connectedFeedback": "POWER SW zit op pin 6 (PW+) en pin 8 (PW-) rechtsboven op F_PANEL. De aan/uit-knop op het voorpaneel werkt nu!",
+      "missingOnPostMessage": "Het jumper-draadje POWER SW zit niet op F_PANEL (pin 6–8); de aan/uit-knop op het voorpaneel werkt dan niet!",
+      "wrongPortHint": "POWER SW hoort rechtsboven op F_PANEL (pin 6 & pin 8, naast de lege sleutelpositie van pin 10)."
+    },
+    {
+      "id": "cable-fpanel-hdd",
+      "label": "Jumper HDD LED +/- (F_PANEL pin 1–3)",
+      "interface": "fpanel-hdd",
+      "connectorLabel": "HDD LED +/-",
+      "color": "#dc2626",
+      "profile": "round",
+      "radiusMm": 1.05,
+      "from": {
+        "instanceId": "case-main",
+        "node": "port_case_fpanel_hdd_origin",
+        "fixed": true,
+        "leadOffset": [0, 0.012, 0.002]
+      },
+      "to": {
+        "instanceId": "mb-main",
+        "node": "port_fpanel_hdd",
+        "plugRotationDeg": [-90, 0, 0],
+        "leadOffset": [0, 0.022, 0]
+      },
+      "initialConnected": false,
+      "waypoints": [
+        [-0.092, 0.126, -0.052],
+        [-0.096, 0.129, -0.036]
+      ],
+      "detachedEnd": [-0.104, 0.128, -0.016],
+      "workbenchRoute": {
+        "waypoints": [
+          [-0.42, 0.08, -0.06],
+          [-0.34, 0.015, 0.34],
+          [0.01, 0.018, 0.345],
+          [0.044, 0.026, 0.314]
+        ],
+        "detachedEnd": [-0.355, 0.125, -0.15]
+      },
+      "blockedBy": ["panel-left"],
+      "connectedFeedback": "HDD LED (+/-) zit op pin 1 (HD+) en pin 3 (HD-) linksonder op F_PANEL. Let op de polariteit: + op pin 1, - op pin 3!",
+      "missingOnPostMessage": "Het jumper-draadje HDD LED (+/-) zit nog niet op F_PANEL (pin 1–3); het schijfactiviteitslampje vooraan werkt niet.",
+      "wrongPortHint": "HDD LED (+/-) hoort linksonder op F_PANEL (pin 1: HD+ en pin 3: HD-)."
+    },
+    {
+      "id": "cable-fpanel-res",
+      "label": "Jumper RESET SW (F_PANEL pin 5–7)",
+      "interface": "fpanel-res",
+      "connectorLabel": "RESET SW",
+      "color": "#d97706",
+      "profile": "round",
+      "radiusMm": 1.05,
+      "from": {
+        "instanceId": "case-main",
+        "node": "port_case_fpanel_res_origin",
+        "fixed": true,
+        "leadOffset": [0, 0.012, 0.002]
+      },
+      "to": {
+        "instanceId": "mb-main",
+        "node": "port_fpanel_res",
+        "plugRotationDeg": [-90, 0, 0],
+        "leadOffset": [0, 0.022, 0]
+      },
+      "initialConnected": false,
+      "waypoints": [
+        [-0.089, 0.126, -0.052],
+        [-0.091, 0.129, -0.036]
+      ],
+      "detachedEnd": [-0.090, 0.128, -0.014],
+      "workbenchRoute": {
+        "waypoints": [
+          [-0.42, 0.08, -0.06],
+          [-0.34, 0.015, 0.34],
+          [0.01, 0.018, 0.345],
+          [0.049, 0.026, 0.314]
+        ],
+        "detachedEnd": [-0.345, 0.125, -0.15]
+      },
+      "blockedBy": ["panel-left"],
+      "connectedFeedback": "RESET SW zit op pin 5 (RES-) en pin 7 (RES+) rechtsonder op F_PANEL (links van pin 9 NC).",
+      "missingOnPostMessage": "Het jumper-draadje RESET SW zit nog niet op F_PANEL (pin 5–7); de resetknop op het voorpaneel werkt niet.",
+      "wrongPortHint": "RESET SW hoort rechtsonder op F_PANEL (pin 5 & pin 7, naast de ongebruikte pin 9 NC)."
+    },
+    {
+      "id": "cable-case-fu32",
+      "label": "Front USB 3.0 kabel (F_U32 19-pin)",
+      "interface": "usb3-19pin",
+      "connectorLabel": "USB 3.0 19-pin",
+      "color": "#1a3c78",
+      "profile": "round",
+      "radiusMm": 2.9,
+      "from": {
+        "instanceId": "case-main",
+        "node": "port_case_f_u32_origin",
+        "fixed": true,
+        "leadOffset": [0, 0.012, 0.002]
+      },
+      "to": {
+        "instanceId": "mb-main",
+        "node": "port_f_u32",
+        "plugRotationDeg": [-90, 0, 0],
+        "leadOffset": [0, 0.028, 0]
+      },
+      "initialConnected": false,
+      "waypoints": [
+        [-0.071, 0.128, -0.050],
+        [-0.071, 0.134, -0.034]
+      ],
+      "detachedEnd": [-0.071, 0.136, -0.016],
+      "workbenchRoute": {
+        "waypoints": [
+          [-0.40, 0.08, -0.06],
+          [-0.32, 0.015, 0.36],
+          [0.04, 0.020, 0.36],
+          [0.072, 0.032, 0.318]
+        ],
+        "detachedEnd": [-0.31, 0.125, -0.15]
+      },
+      "blockedBy": ["panel-left"],
+      "connectedFeedback": "De twee blauwe USB 3.0 poorten bovenaan het voorpaneel zijn nu via F_U32 (19-pin) verbonden met het moederbord.",
+      "missingOnPostMessage": "De 19-pins front USB 3.0 kabel (F_U32) is niet aangesloten; de USB 3.0 poorten vooraan werken niet.",
+      "wrongPortHint": "Sluit de 19-pins stekker aan op de holle zwarte F_U32 header onderaan rechts op het moederbord."
+    },
+    {
+      "id": "cable-case-faudio",
+      "label": "Front Audio kabel (F_AUDIO)",
+      "interface": "hd-audio-front",
+      "connectorLabel": "HD AUDIO",
+      "color": "#1c2028",
+      "profile": "round",
+      "radiusMm": 2.0,
+      "from": {
+        "instanceId": "case-main",
+        "node": "port_case_f_audio_origin",
+        "fixed": true,
+        "leadOffset": [0, 0.012, 0.002]
+      },
+      "to": {
+        "instanceId": "mb-main",
+        "node": "port_f_audio",
+        "plugRotationDeg": [-90, 0, 0],
+        "leadOffset": [0, 0.024, 0]
+      },
+      "initialConnected": false,
+      "waypoints": [
+        [-0.201, 0.128, -0.052],
+        [-0.201, 0.132, -0.038]
+      ],
+      "detachedEnd": [-0.201, 0.134, -0.020],
+      "workbenchRoute": {
+        "waypoints": [
+          [-0.44, 0.08, -0.06],
+          [-0.36, 0.015, 0.32],
+          [-0.10, 0.018, 0.335],
+          [-0.060, 0.028, 0.308]
+        ],
+        "detachedEnd": [-0.46, 0.125, -0.15]
+      },
+      "blockedBy": ["panel-left"],
+      "connectedFeedback": "De 3,5 mm koptelefoon- en microfoonaansluitingen op het voorpaneel zijn nu verbonden via F_AUDIO.",
+      "missingOnPostMessage": "De Front Audio kabel (F_AUDIO) is niet aangesloten; de audiojacks vooraan op de behuizing werken niet.",
+      "wrongPortHint": "Sluit de HD Audio stekker (met geblokkeerde pin 8) aan op F_AUDIO linksonder op het moederbord."
+    },
+    {
+      "id": "cable-case-rear-fan",
+      "label": "Achterste 120 mm kastventilator (SYS_FAN)",
+      "interface": "fan-4pin-pwm",
+      "connectorLabel": "3/4-pin SYS_FAN",
+      "color": "#23262e",
+      "profile": "round",
+      "radiusMm": 1.6,
+      "from": {
+        "instanceId": "case-main",
+        "node": "port_case_rear_fan_origin",
+        "fixed": true,
+        "leadOffset": [0.008, -0.006, -0.008]
+      },
+      "to": {
+        "instanceId": "mb-main",
+        "node": "port_sys_fan1",
+        "plugRotationDeg": [-90, 0, 90],
+        "leadOffset": [0, 0.016, 0]
+      },
+      "allowedToNodes": ["port_sys_fan1", "port_sys_fan2"],
+      "initialConnected": false,
+      "waypoints": [
+        [-0.194, 0.236, -0.024],
+        [-0.182, 0.232, -0.030]
+      ],
+      "detachedEnd": [-0.188, 0.228, 0.018],
+      "workbenchRoute": {
+        "waypoints": [
+          [-0.44, 0.140, -0.06],
+          [-0.16, 0.055, 0.08],
+          [-0.055, 0.036, 0.185]
+        ],
+        "detachedEnd": [-0.42, 0.010, -0.04]
+      },
+      "blockedBy": ["panel-left"],
+      "connectedFeedback": "De achterste 120 mm uitblaasventilator van de Sharkoon S1000 wordt nu aangestuurd via het moederbord.",
+      "missingOnPostMessage": "De achterste 120 mm kastventilator is nog niet aangesloten op SYS_FAN1 of SYS_FAN2.",
+      "wrongPortHint": "Sluit de kastventilator aan op SYS_FAN1 (links-midden) of SYS_FAN2 (rechtsonder) — niet op CPU_FAN, want die is voorbehouden voor de processorkoeler!"
+    },
+    {
+      "id": "cable-ext-ac-mains",
+      "label": "Netspanningskabel (230 VAC — IEC C13)",
+      "modes": ["demo"],
+      "interface": "iec-c14-ac",
+      "connectorLabel": "IEC C13",
+      "color": "#14161b",
+      "profile": "round",
+      "radiusMm": 3.6,
+      "from": {
+        "instanceId": "outlet-1",
+        "node": "port_ac_outlet",
+        "fixed": true,
+        "leadOffset": [0, 0.055, 0]
+      },
+      "to": {
+        "instanceId": "psu-1",
+        "node": "port_iec_c14",
+        "plugRotationDeg": [0, -90, 0],
+        "leadOffset": [-0.075, 0, 0]
+      },
+      "initialConnected": false,
+      "waypoints": [
+        [-0.48, 0.06, -0.29],
+        [-0.38, 0.045, -0.14]
+      ],
+      "detachedEnd": [-0.38, 0.015, -0.23],
+      "connectedFeedback": "De netspanningskabel verbindt de voeding (IEC C14) met het 230 VAC stopcontact.",
+      "missingOnPostMessage": "De netspanningskabel (IEC C13) is nog niet aangesloten op de voeding."
+    },
+    {
+      "id": "cable-ext-hdmi",
+      "label": "HDMI-beeldschermkabel",
+      "modes": ["demo"],
+      "interface": "hdmi",
+      "connectorLabel": "HDMI",
+      "color": "#181c24",
+      "profile": "round",
+      "radiusMm": 2.9,
+      "from": {
+        "instanceId": "monitor-1",
+        "node": "port_hdmi_in",
+        "fixed": false,
+        "plugRotationDeg": [0, 180, 0],
+        "leadOffset": [0, 0, -0.055]
+      },
+      "to": {
+        "instanceId": "mb-main",
+        "node": "port_hdmi",
+        "plugRotationDeg": [0, -90, 0],
+        "leadOffset": [-0.055, 0, 0]
+      },
+      "initialConnected": false,
+      "waypoints": [
+        [-0.68, 0.14, -0.29],
+        [-0.42, 0.18, -0.21]
+      ],
+      "detachedStart": [-0.66, 0.015, -0.25],
+      "detachedEnd": [-0.38, 0.015, -0.15],
+      "connectedFeedback": "De HDMI-kabel verbindt het laboscherm met de HDMI-uitgang op het moederbord.",
+      "missingOnPostMessage": "De HDMI-kabel tussen monitor en moederbord is niet aangesloten."
+    },
+    {
+      "id": "cable-ext-usb-kb",
+      "label": "USB-toetsenbordkabel",
+      "modes": ["demo"],
+      "interface": "usb-a",
+      "connectorLabel": "USB Type-A",
+      "color": "#1e222a",
+      "profile": "round",
+      "radiusMm": 2.1,
+      "from": {
+        "instanceId": "keyboard-1",
+        "node": "port_usb_cable_origin",
+        "fixed": true,
+        "leadOffset": [0, 0, -0.045]
+      },
+      "to": {
+        "instanceId": "mb-main",
+        "node": "port_usb2_top",
+        "plugRotationDeg": [0, -90, 0],
+        "leadOffset": [-0.055, 0, 0]
+      },
+      "initialConnected": false,
+      "waypoints": [
+        [-0.60, 0.025, 0.04],
+        [-0.44, 0.075, -0.05],
+        [-0.36, 0.24, -0.08]
+      ],
+      "detachedEnd": [-0.42, 0.012, 0.04],
+      "connectedFeedback": "Het AZERTY-toetsenbord is verbonden via de USB 2.0-poort op het achterpaneel.",
+      "missingOnPostMessage": "De USB-kabel van het toetsenbord is niet aangesloten op het achterpaneel."
+    }
+  ]
+}

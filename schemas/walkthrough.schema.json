@@ -1,0 +1,500 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://orion3d.local/schemas/walkthrough.schema.json",
+  "title": "Orion3D Walkthrough Definition",
+  "description": "Datagedreven, rolgebaseerde stap-voor-stap walkthrough voor Demo-modus (herbruikbaar voor PC's, netwerkswitches, embedded boards en industriële schakelkasten).",
+  "type": "object",
+  "required": ["id", "assemblyId", "title", "version", "initialState", "phases"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "assemblyId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "title": { "type": "string", "minLength": 1 },
+    "subtitle": { "type": "string" },
+    "version": { "type": "string" },
+    "defaultStartDelaySec": { "type": "number", "minimum": 0 },
+    "initialState": {
+      "$ref": "#/$defs/sceneStateDelta"
+    },
+    "phases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "number", "title", "steps"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "number": { "type": "integer", "minimum": 1 },
+          "title": { "type": "string", "minLength": 1 },
+          "shortTitle": { "type": "string" },
+          "steps": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/$defs/step"
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "vec3": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "pose": {
+      "type": "object",
+      "required": ["position"],
+      "additionalProperties": false,
+      "properties": {
+        "position": { "$ref": "#/$defs/vec3" },
+        "rotationDeg": { "$ref": "#/$defs/vec3" }
+      }
+    },
+    "partState": {
+      "type": "object",
+      "required": ["placement"],
+      "additionalProperties": false,
+      "properties": {
+        "placement": {
+          "type": "string",
+          "enum": ["installed", "workbench", "hidden", "pose"]
+        },
+        "mountSlot": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "mountNode": { "type": "string" },
+        "pose": { "$ref": "#/$defs/pose" }
+      }
+    },
+    "cableState": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "connected": { "type": "boolean" },
+        "fromConnected": { "type": "boolean" },
+        "toConnected": { "type": "boolean" },
+        "toNode": { "type": "string" },
+        "splitJoined": { "type": "boolean" },
+        "visible": { "type": "boolean" }
+      }
+    },
+    "highlightTarget": {
+      "type": "object",
+      "required": ["slot"],
+      "additionalProperties": false,
+      "properties": {
+        "slot": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "cableId": { "type": "string", "minLength": 1 },
+        "inspectPointId": { "type": "string" },
+        "detailId": { "type": "string" },
+        "nodes": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "label": { "type": "string" },
+        "color": { "type": "string" }
+      }
+    },
+    "sceneStateDelta": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "parts": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/partState" }
+        },
+        "cables": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/cableState" }
+        },
+        "latches": {
+          "type": "object",
+          "description": "Sleutel in formaat '<slot>:<mountNode>' met waarde 'open' of 'closed'.",
+          "additionalProperties": {
+            "type": "string",
+            "enum": ["open", "closed"]
+          }
+        },
+        "switches": {
+          "type": "object",
+          "description": "Sleutel in formaat '<slot>:<nodeName>' met waarde 'on' of 'off'.",
+          "additionalProperties": {
+            "type": "string",
+            "enum": ["on", "off"]
+          }
+        },
+        "fasteners": {
+          "type": "object",
+          "description": "Sleutel in formaat '<slot>:<nodeName>' met waarde 'tightened' of 'loosened' (bv. duimschroeven van zijpanelen).",
+          "additionalProperties": {
+            "type": "string",
+            "enum": ["tightened", "loosened"]
+          }
+        },
+        "leds": {
+          "type": "object",
+          "description": "Sleutel in formaat '<slot>:<nodeName>' met waarde 'on' of 'off' voor status-LED's (bv. Power-LED).",
+          "additionalProperties": {
+            "type": "string",
+            "enum": ["on", "off"]
+          }
+        },
+        "screens": {
+          "type": "object",
+          "description": "Sleutel = monitor-slot, waarde = schermtoestand.",
+          "additionalProperties": {
+            "type": "string",
+            "enum": ["off", "post-running", "boot-device", "error-ram", "error-cpu-power", "error-cpu-fan", "error-no-signal"]
+          }
+        },
+        "isolatedSlot": {
+          "type": ["string", "null"]
+        },
+        "cpuDemoPose": {
+          "type": "string",
+          "enum": ["assembled", "cooler-lifted", "cpu-lifted", "paste-apply", "paste-closeup"]
+        },
+        "safetySafe": { "type": "boolean" },
+        "highlights": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/highlightTarget" }
+        }
+      }
+    },
+    "cameraTarget": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "position": { "$ref": "#/$defs/vec3" },
+        "target": { "$ref": "#/$defs/vec3" },
+        "focusSlot": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "inspectPointId": { "type": "string" },
+        "detailId": { "type": "string" },
+        "offset": { "$ref": "#/$defs/vec3" },
+        "duration": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "action": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "camera",
+            "wait",
+            "toggle-switch",
+            "press-button",
+            "set-screen",
+            "set-latch",
+            "disconnect-cable",
+            "connect-cable",
+            "join-split-cable",
+            "move-part",
+            "screwdriver",
+            "turn-fastener",
+            "cpu-demo-pose",
+            "highlight"
+          ]
+        },
+        "delay": { "type": "number", "minimum": 0 },
+        "duration": { "type": "number", "exclusiveMinimum": 0 },
+        "slot": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "node": { "type": "string" },
+        "ledNode": { "type": "string" },
+        "pressAxis": { "$ref": "#/$defs/vec3" },
+        "pressDistance": { "type": "number", "minimum": 0 },
+        "axis": { "$ref": "#/$defs/vec3" },
+        "distance": { "type": "number", "minimum": 0 },
+        "turns": { "type": "number", "minimum": 0 },
+        "useInsertAxis": { "type": "boolean" },
+        "nodes": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "cableId": { "type": "string" },
+        "cableIds": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "side": {
+          "type": "string",
+          "enum": ["from", "to", "both"]
+        },
+        "state": { "type": "string" },
+        "placement": {
+          "type": "string",
+          "enum": ["installed", "workbench", "hidden", "pose"]
+        },
+        "mountSlot": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "mountNode": { "type": "string" },
+        "pose": { "$ref": "#/$defs/pose" },
+        "direction": {
+          "type": "string",
+          "enum": ["loosen", "tighten"]
+        },
+        "toolSlot": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "screwOffsets": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/vec3" }
+        },
+        "camera": { "$ref": "#/$defs/cameraTarget" },
+        "highlights": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/highlightTarget" }
+        }
+      }
+    },
+    "widget": {
+      "type": "object",
+      "required": ["kind"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "storage-formfactors",
+            "cpu-demo-controls",
+            "inventory-checklist",
+            "lector-check",
+            "lector-stop",
+            "troubleshoot-checklist",
+            "pinout-diagram",
+            "inspect-details",
+            "cable-catalog",
+            "assignment-summary"
+          ]
+        },
+        "title": { "type": "string" },
+        "note": { "type": "string" },
+        "photoHeading": { "type": "string" },
+        "taskHeading": { "type": "string" },
+        "blocksProgress": { "type": "boolean" },
+        "allow3dPick": { "type": "boolean" },
+        "zones": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["slot"],
+            "additionalProperties": false,
+            "properties": {
+              "slot": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+              "inspectPointId": { "type": "string" }
+            }
+          }
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["title", "items"],
+            "additionalProperties": false,
+            "properties": {
+              "title": { "type": "string", "minLength": 1 },
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["cableId"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "cableId": { "type": "string", "minLength": 1 },
+                    "summary": { "type": "string" },
+                    "focusEnd": { "type": "string", "enum": ["from", "to"] }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["pin", "label"],
+              "additionalProperties": false,
+              "properties": {
+                "pin": { "type": "integer", "minimum": 1 },
+                "label": { "type": "string" },
+                "group": { "type": "string" },
+                "color": { "type": "string" },
+                "missing": { "type": "boolean" },
+                "nc": { "type": "boolean" }
+              }
+            }
+          }
+        },
+        "legend": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "pins", "color"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string" },
+              "pins": { "type": "string" },
+              "polarity": { "type": "string" },
+              "color": { "type": "string" },
+              "description": { "type": "string" }
+            }
+          }
+        },
+        "slots": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[a-z0-9-]+$" }
+        },
+        "checklist": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "faults": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "title", "symptom", "fix", "focusSlot"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string" },
+              "title": { "type": "string" },
+              "beepCode": { "type": "string" },
+              "symptom": { "type": "string" },
+              "fix": { "type": "string" },
+              "focusSlot": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+              "inspectPointId": { "type": "string" },
+              "detailId": { "type": "string" },
+              "extraHighlights": {
+                "type": "array",
+                "items": { "$ref": "#/$defs/highlightTarget" }
+              },
+              "screenState": {
+                "type": "string",
+                "enum": ["off", "post-running", "boot-device", "error-ram", "error-cpu-power", "error-cpu-fan", "error-no-signal"]
+              }
+            }
+          }
+        }
+      }
+    },
+    "assignmentPhoto": {
+      "type": "object",
+      "required": ["id", "title", "criteria"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "title": { "type": "string", "minLength": 1 },
+        "criteria": { "type": "string", "minLength": 1 },
+        "labOnly": { "type": "boolean" },
+        "blocksProgress": { "type": "boolean" }
+      }
+    },
+    "assignmentTask": {
+      "type": "object",
+      "required": ["id", "topic"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "topic": { "type": "string", "minLength": 1 },
+        "hint": { "type": "string", "minLength": 1 },
+        "datasheet": { "type": "string", "minLength": 1 },
+        "blocksProgress": { "type": "boolean" }
+      }
+    },
+    "assignment": {
+      "type": "object",
+      "additionalProperties": false,
+      "anyOf": [{ "required": ["photos"] }, { "required": ["tasks"] }],
+      "properties": {
+        "section": { "type": "string", "minLength": 1 },
+        "photos": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/assignmentPhoto" }
+        },
+        "tasks": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/assignmentTask" }
+        }
+      }
+    },
+    "step": {
+      "type": "object",
+      "required": ["id", "number", "title", "body", "state"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9.-]+$" },
+        "number": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "summary": { "type": "string" },
+        "body": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "instructions": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "bullets": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "tip": { "type": "string" },
+        "startDelaySec": { "type": "number", "minimum": 0 },
+        "banner": {
+          "type": "object",
+          "required": ["kind", "title", "text"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": ["info", "safety", "demo-warning", "lector-check", "success"]
+            },
+            "title": { "type": "string", "minLength": 1 },
+            "text": { "type": "string", "minLength": 1 }
+          }
+        },
+        "camera": { "$ref": "#/$defs/cameraTarget" },
+        "prepState": { "$ref": "#/$defs/sceneStateDelta" },
+        "state": { "$ref": "#/$defs/sceneStateDelta" },
+        "actions": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/action" }
+        },
+        "inspectFocus": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["label", "slot"],
+            "additionalProperties": false,
+            "properties": {
+              "label": { "type": "string" },
+              "slot": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+              "inspectPointId": { "type": "string" },
+              "detailId": { "type": "string" },
+              "camera": { "$ref": "#/$defs/cameraTarget" }
+            }
+          }
+        },
+        "assignment": { "$ref": "#/$defs/assignment" },
+        "widget": { "$ref": "#/$defs/widget" },
+        "widgets": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/widget" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "orion3d",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Herbruikbare, op open standaarden gebaseerde 3D inspectie- en assemblageomgeving voor elektromechanica (glTF 2.0 + Three.js + JSON Schema).",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run build:parts && npm run validate && tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "build:parts": "node tools/build-parts.mjs",
+    "validate": "node tools/validate.mjs"
+  },
+  "dependencies": {
+    "three": "^0.174.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.1.0",
+    "@resvg/resvg-js": "^2.6.2",
+    "@types/three": "^0.174.0",
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.0"
+  }
+}

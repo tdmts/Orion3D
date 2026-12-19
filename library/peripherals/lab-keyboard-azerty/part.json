@@ -1,0 +1,42 @@
+{
+  "id": "lab-keyboard-azerty",
+  "name": "Compact Labotoetsenbord (AZERTY BE, USB)",
+  "shortName": "Toetsenbord AZERTY BE",
+  "category": "peripheral",
+  "model": "model.glb",
+  "dimensionsMm": {
+    "width": 362,
+    "height": 24,
+    "depth": 134
+  },
+  "summary": "Compact Belgisch AZERTY USB-toetsenbord voor BIOS/UEFI-toegang (Del / F12) en POST-controle op de labo-PC.",
+  "provides": [
+    {
+      "node": "port_usb_cable_origin",
+      "kind": "port",
+      "interface": "usb-a-source",
+      "label": "Vaste USB-toetsenbordkabel",
+      "description": "Uitgang van de vaste USB Type-A kabel richting het achterpaneel van het moederbord."
+    }
+  ],
+  "inspectPoints": [
+    {
+      "id": "keyboard-layout",
+      "node": "inspect_keyboard_top",
+      "title": "Belgisch AZERTY-toetsenbord",
+      "hint": "Met Del of F12 kom je tijdens de POST-opstart in de BIOS/UEFI of het opstartmenu.",
+      "cameraOffset": [0.0, 0.24, 0.22],
+      "details": [
+        {
+          "id": "keyboard-keys",
+          "node": "inspect_keyboard_top",
+          "label": "USB-toetsenbord (AZERTY BE)",
+          "badge": "USB 2.0",
+          "description": "Wordt achteraan op een zwarte USB 2.0-poort van het moederbord aangesloten. Koppel alle randapparatuur los vóór je de PC opent.",
+          "cameraOffset": [0.0, 0.20, 0.16],
+          "hitNodes": ["grp_keyboard"]
+        }
+      ]
+    }
+  ]
+}

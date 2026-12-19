@@ -1,0 +1,2923 @@
+{
+  "id": "icees-labo-pc-walkthrough",
+  "assemblyId": "icees-labo-pc",
+  "title": "Labo Assemblage — Begeleide 3D-Demo",
+  "subtitle": "Nulmeting, demontage, inventaris, assemblage, POST & foutopsporing",
+  "version": "3.2.0",
+  "defaultStartDelaySec": 2.0,
+  "initialState": {
+    "parts": {
+      "case": { "placement": "installed" },
+      "panel-left": { "placement": "installed", "mountSlot": "case", "mountNode": "mount_sidepanel_left" },
+      "panel-right": { "placement": "installed", "mountSlot": "case", "mountNode": "mount_sidepanel_right" },
+      "psu": { "placement": "installed", "mountSlot": "case", "mountNode": "mount_psu" },
+      "motherboard": { "placement": "installed", "mountSlot": "case", "mountNode": "mount_motherboard" },
+      "storage": { "placement": "installed", "mountSlot": "case", "mountNode": "mount_ssd_rear" },
+      "ram": { "placement": "installed", "mountSlot": "motherboard", "mountNode": "mount_dimm_a1" },
+      "monitor": { "placement": "installed" },
+      "keyboard": { "placement": "installed" },
+      "screwdriver": { "placement": "installed" },
+      "thermal-paste": { "placement": "hidden" },
+      "power-outlet": { "placement": "installed" }
+    },
+    "cables": {
+      "cable-cpu-fan": { "connected": true, "visible": true },
+      "cable-sata-data": { "connected": true, "fromConnected": true, "toConnected": true, "visible": true },
+      "cable-psu-atx24": { "connected": true, "splitJoined": true, "visible": true },
+      "cable-psu-atx12v": { "connected": true, "visible": true },
+      "cable-psu-sata-power": { "connected": true, "visible": true },
+      "cable-fpanel-pled": { "connected": true, "visible": true },
+      "cable-fpanel-pw": { "connected": true, "visible": true },
+      "cable-fpanel-hdd": { "connected": true, "visible": true },
+      "cable-fpanel-res": { "connected": true, "visible": true },
+      "cable-case-fu32": { "connected": true, "visible": true },
+      "cable-case-faudio": { "connected": true, "visible": true },
+      "cable-case-rear-fan": { "connected": true, "visible": true },
+      "cable-ext-ac-mains": { "connected": false, "visible": true },
+      "cable-ext-hdmi": { "connected": false, "fromConnected": true, "toConnected": false, "visible": true },
+      "cable-ext-usb-kb": { "connected": false, "visible": true }
+    },
+    "latches": {
+      "motherboard:mount_dimm_a1": "closed",
+      "motherboard:mount_dimm_b1": "closed"
+    },
+    "switches": {
+      "psu:io_switch_paddle": "off"
+    },
+    "fasteners": {
+      "panel-left:panel_left_thumbscrew_top": "tightened",
+      "panel-left:panel_left_thumbscrew_bot": "tightened",
+      "panel-right:panel_right_thumbscrew_top": "tightened",
+      "panel-right:panel_right_thumbscrew_bot": "tightened"
+    },
+    "leds": {
+      "case:case_front_io_power_led": "off"
+    },
+    "screens": {
+      "monitor": "off"
+    },
+    "isolatedSlot": null,
+    "cpuDemoPose": "assembled",
+    "safetySafe": true,
+    "highlights": []
+  },
+  "phases": [
+    {
+      "id": "fase-1-nulmeting",
+      "number": 1,
+      "title": "Fase 1 — Nulmeting (opstartcontrole)",
+      "shortTitle": "1. Nulmeting",
+      "steps": [
+        {
+          "id": "1.1",
+          "number": "1.1",
+          "title": "Overzicht van de opdracht & labotafel",
+          "summary": "Uitgeschakelde labo-opstelling — eerst een nulmeting vóór demontage",
+          "body": [
+            "Je demonteert de labo-PC stap voor stap, inventariseert elk onderdeel en bouwt ze daarna opnieuw op."
+          ],
+          "instructions": [
+            "Controleer je labotafel: desktopcomputer (uit en niet aangesloten), 24\"-laboscherm, toetsenbord, 230 VAC voedingskabel (IEC C13) en PH2-kruiskopschroevendraaier.",
+            "Voer eerst een nulmeting uit: zo weet je vóór de demontage of de PC goed opstart en waar ze geraakt.",
+            "Maak voldoende werkruimte vrij en klik op 'Volgende' om het beeldscherm aan te sluiten."
+          ],
+          "tip": "Draai en zoom op elk moment vrij in 3D. Elke stap toont na 2 seconden leestijd één rustige handeling.",
+          "camera": {
+            "position": [-0.30, 0.66, 2.12],
+            "target": [-0.34, 0.20, -0.04],
+            "duration": 0.85
+          },
+          "state": {
+            "switches": { "psu:io_switch_paddle": "off" },
+            "leds": { "case:case_front_io_power_led": "off" },
+            "screens": { "monitor": "off" },
+            "safetySafe": true,
+            "highlights": [
+              { "slot": "case", "label": "Desktop-PC (uit)", "color": "#2563eb" },
+              { "slot": "monitor", "label": "24\"-laboscherm", "color": "#0284c7" },
+              { "slot": "keyboard", "label": "Toetsenbord", "color": "#0d9488" },
+              { "slot": "power-outlet", "cableId": "cable-ext-ac-mains", "label": "230 VAC voedingskabel", "color": "#d97706" },
+              { "slot": "screwdriver", "label": "PH2-schroevendraaier", "color": "#64748b" }
+            ]
+          }
+        },
+        {
+          "id": "1.2",
+          "number": "1.2",
+          "title": "Beeldscherm aansluiten (HDMI-kabel)",
+          "summary": "HDMI-kabel aansluiten op de HDMI-uitgang van het achterpaneel",
+          "body": [
+            "Sluit eerst de videokabel van het laboscherm aan terwijl de computer nog volledig spanningsloos is."
+          ],
+          "instructions": [
+            "Zoek de HDMI-uitgang op het achterpaneel van het moederbord.",
+            "Steek de HDMI-beeldschermkabel recht in de poort (zonder te forceren).",
+            "Controleer dat de voedingsschakelaar onderaan nog op stand 0 staat."
+          ],
+          "camera": {
+            "position": [-0.48, 0.32, 0.32],
+            "target": [-0.22, 0.25, -0.03],
+            "duration": 0.85
+          },
+          "state": {
+            "highlights": [],
+            "cables": {
+              "cable-ext-hdmi": { "connected": true, "fromConnected": true, "toConnected": true, "visible": true }
+            },
+            "safetySafe": true
+          },
+          "actions": [
+            {
+              "type": "highlight",
+              "highlights": [{ "slot": "motherboard", "inspectPointId": "rear-io", "detailId": "hdmi", "label": "HDMI-poort", "color": "#0284c7" }],
+              "duration": 0.35
+            },
+            { "type": "connect-cable", "cableId": "cable-ext-hdmi", "side": "to", "duration": 0.9 },
+            { "type": "highlight", "highlights": [] }
+          ]
+        },
+        {
+          "id": "1.3",
+          "number": "1.3",
+          "title": "Toetsenbord aansluiten (USB-kabel)",
+          "summary": "USB Type-A kabel van het toetsenbord op het achterpaneel aansluiten",
+          "body": [
+            "Sluit nu het toetsenbord aan op het achterpaneel zodat de PC tijdens de opstarttest invoer herkent (en je eventueel BIOS-toetsen kan gebruiken)."
+          ],
+          "instructions": [
+            "Zoek een vrije USB Type-A poort bovenaan het achterpaneel van het moederbord.",
+            "Steek de USB-kabel van het toetsenbord recht in de poort.",
+            "De netspanning blijft nog steeds losgekoppeld tot de volgende stap."
+          ],
+          "camera": {
+            "position": [-0.48, 0.32, 0.32],
+            "target": [-0.22, 0.25, -0.03],
+            "duration": 0.85
+          },
+          "state": {
+            "cables": {
+              "cable-ext-usb-kb": { "connected": true, "visible": true }
+            },
+            "safetySafe": true
+          },
+          "actions": [
+            { "type": "connect-cable", "cableId": "cable-ext-usb-kb", "side": "to", "duration": 0.9 }
+          ]
+        },
+        {
+          "id": "1.4",
+          "number": "1.4",
+          "title": "Netspanning aansluiten & voedingsschakelaar aanzetten (0 → 1)",
+          "summary": "230 VAC netspanningskabel (IEC C13) insteken en voedingsschakelaar op 1 zetten",
+          "body": [
+            "Nu scherm en toetsenbord aangesloten zijn en de behuizing gesloten is, voorzie je de voeding van 230 VAC netspanning."
+          ],
+          "instructions": [
+            "Steek de 230 VAC netspanningskabel (IEC C13) recht in de voeding achteraan en in het stopcontact op de labotafel.",
+            "Zet de I/O-tuimelschakelaar op de achterzijde van de voeding van stand 0 naar stand 1 (aan).",
+            "De voeding levert nu +5 VSB stand-byspanning aan het moederbord zodat de aan/uit-knop vooraan werkt."
+          ],
+          "camera": {
+            "position": [-0.46, 0.20, 0.30],
+            "target": [-0.22, 0.075, -0.01],
+            "duration": 0.85
+          },
+          "state": {
+            "cables": {
+              "cable-ext-ac-mains": { "connected": true, "visible": true }
+            },
+            "switches": { "psu:io_switch_paddle": "on" },
+            "safetySafe": false
+          },
+          "actions": [
+            { "type": "connect-cable", "cableId": "cable-ext-ac-mains", "side": "to", "duration": 0.9 },
+            { "type": "toggle-switch", "slot": "psu", "node": "io_switch_paddle", "state": "on", "delay": 0.3, "duration": 0.65 }
+          ]
+        },
+        {
+          "id": "1.5",
+          "number": "1.5",
+          "title": "Nulmeting: PC opstarten & opstartproces bekijken",
+          "summary": "Aan/uit-knop indrukken, POST-zelftest volgen en normaal eindbeeld vastleggen",
+          "banner": {
+            "kind": "info",
+            "title": "Nulmeting — Dit beeld wil je in Fase 5 opnieuw zien",
+            "text": "De PC rondt de volledige Power-On Self-Test (POST) zonder fouten af en stopt bij 'Reboot and Select proper Boot device'. Dat is volkomen normaal: op de labo-SSD staat geen besturingssysteem geïnstalleerd."
+          },
+          "body": [
+            "Start de computer op via het voorpaneel en kijk goed hoe ver de PC geraakt in het opstartproces vóór je met de demontage begint."
+          ],
+          "instructions": [
+            "Druk kort op de aan/uit-knop rechtsboven op het voorpaneel en controleer dat de blauwe Power-LED rond de knop oplicht.",
+            "Volg op het laboscherm het AMI UEFI BIOS POST-scherm: processor (CPU), werkgeheugen (RAM), SSD, toetsenbord en ventilatoren worden allemaal met [OK] herkend.",
+            "Onthoud het eindbeeld 'Reboot and Select proper Boot device' — omdat de labo-SSD leeg is, stopt de PC hier. Na herassemblage in Fase 5 vergelijk je met exact dit beeld."
+          ],
+          "tip": "Start de PC tijdens de nulmeting in het echte labo niet op of toont ze een foutmelding? Meld dat dan meteen aan de lector vóór je de kast opent.",
+          "camera": {
+            "position": [0.46, 0.43, 0.16],
+            "target": [0.226, 0.375, -0.038],
+            "duration": 0.85
+          },
+          "state": {
+            "leds": { "case:case_front_io_power_led": "on" },
+            "screens": { "monitor": "boot-device" },
+            "safetySafe": false
+          },
+          "actions": [
+            { "type": "press-button", "slot": "case", "node": "case_front_io_power_btn", "ledNode": "case_front_io_power_led", "state": "on", "duration": 0.95 },
+            { "type": "set-screen", "slot": "monitor", "state": "post-running", "delay": 0.2 },
+            { "type": "camera", "camera": { "position": [-0.72, 0.29, 0.82], "target": [-0.80, 0.24, -0.14], "duration": 0.95 }, "delay": 0.2 },
+            { "type": "wait", "duration": 2.0 },
+            { "type": "set-screen", "slot": "monitor", "state": "boot-device" },
+            { "type": "wait", "duration": 1.2 },
+            { "type": "camera", "camera": { "position": [-0.32, 0.56, 1.94], "target": [-0.36, 0.21, -0.04], "duration": 0.9 } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fase-2-demontage",
+      "number": 2,
+      "title": "Fase 2 — Demontage",
+      "shortTitle": "2. Demontage",
+      "steps": [
+        {
+          "id": "2.1",
+          "number": "2.1",
+          "title": "PC uitschakelen via de aan/uit-knop",
+          "summary": "Aan/uit-knop op het voorpaneel indrukken tot de blauwe Power-LED dooft",
+          "body": [
+            "Nu de nulmeting geslaagd is, schakel je de computer eerst weer netjes uit via de aan/uit-knop bovenaan het voorpaneel."
+          ],
+          "instructions": [
+            "Druk op de vierkante aan/uit-knop rechtsboven op het voorpaneel.",
+            "Wacht tot de blauwe Power-LED rond de knop dooft en het beeldscherm op zwart gaat.",
+            "Let op: zolang de netkabel nog aangesloten is, staat er nog steeds 230 VAC op de voeding."
+          ],
+          "camera": {
+            "position": [0.46, 0.43, 0.16],
+            "target": [0.226, 0.375, -0.038],
+            "duration": 0.85
+          },
+          "state": {
+            "leds": { "case:case_front_io_power_led": "off" },
+            "screens": { "monitor": "off" },
+            "safetySafe": false
+          },
+          "actions": [
+            { "type": "press-button", "slot": "case", "node": "case_front_io_power_btn", "ledNode": "case_front_io_power_led", "state": "off", "duration": 0.95 },
+            { "type": "set-screen", "slot": "monitor", "state": "off", "delay": 0.15 }
+          ]
+        },
+        {
+          "id": "2.2",
+          "number": "2.2",
+          "title": "Spanningsloos maken: voedingsschakelaar & netkabel",
+          "summary": "Voedingsschakelaar op 0 zetten en 230 VAC netspanningskabel loskoppelen",
+          "banner": {
+            "kind": "safety",
+            "title": "Veiligheidsregel — Altijd spanningsloos werken",
+            "text": "Open nooit de behuizing zolang de 230 VAC netspanningskabel nog aangesloten is. Zet eerst de schakelaar op 0 en trek de kabel uit de voeding én het stopcontact."
+          },
+          "body": [
+            "Nu de PC uit staat, maak je de opstelling aan de achterzijde volledig spanningsloos."
+          ],
+          "instructions": [
+            "Zet de I/O-tuimelschakelaar op de voeding van stand 1 naar stand 0 (uit).",
+            "Trek de 230 VAC netspanningskabel (IEC C13) recht achteruit uit de voeding.",
+            "Haal de stekker ook uit het stopcontact en leg de kabel apart op de labotafel."
+          ],
+          "camera": {
+            "position": [-0.46, 0.20, 0.30],
+            "target": [-0.22, 0.075, -0.01],
+            "duration": 0.85
+          },
+          "state": {
+            "switches": { "psu:io_switch_paddle": "off" },
+            "safetySafe": true,
+            "cables": {
+              "cable-ext-ac-mains": { "connected": false, "visible": true }
+            }
+          },
+          "actions": [
+            { "type": "toggle-switch", "slot": "psu", "node": "io_switch_paddle", "state": "off", "duration": 0.65 },
+            { "type": "disconnect-cable", "cableId": "cable-ext-ac-mains", "side": "to", "delay": 0.3, "duration": 0.9 }
+          ]
+        },
+        {
+          "id": "2.3",
+          "number": "2.3",
+          "title": "HDMI-beeldschermkabel loskoppelen",
+          "summary": "Beeldschermkabel recht uit het achterpaneel trekken",
+          "body": [
+            "Koppel nu de externe randapparatuur één voor één los zodat je de behuizing vrij op de labotafel kan draaien."
+          ],
+          "instructions": [
+            "Pak de HDMI-stekker aan de behuizing vast (niet aan de draad).",
+            "Trek de HDMI-beeldschermkabel recht achteruit uit het moederbord.",
+            "Schuif het laboscherm wat opzij voor extra werkruimte."
+          ],
+          "camera": {
+            "position": [-0.48, 0.32, 0.32],
+            "target": [-0.22, 0.25, -0.03],
+            "duration": 0.85
+          },
+          "state": {
+            "cables": {
+              "cable-ext-hdmi": { "connected": false, "fromConnected": true, "toConnected": false, "visible": true }
+            }
+          },
+          "actions": [
+            { "type": "disconnect-cable", "cableId": "cable-ext-hdmi", "side": "to", "duration": 0.85 }
+          ]
+        },
+        {
+          "id": "2.4",
+          "number": "2.4",
+          "title": "USB-toetsenbordkabel loskoppelen",
+          "summary": "USB Type-A stekker van het toetsenbord losmaken",
+          "body": [
+            "Koppel als laatste externe kabel het toetsenbord los van het achterpaneel."
+          ],
+          "instructions": [
+            "Trek de USB-kabel van het toetsenbord recht achteruit uit het achterpaneel.",
+            "Leg het toetsenbord even opzij op de labotafel.",
+            "De computer staat nu helemaal vrij om te openen."
+          ],
+          "camera": {
+            "position": [-0.48, 0.32, 0.32],
+            "target": [-0.22, 0.25, -0.03],
+            "duration": 0.85
+          },
+          "state": {
+            "cables": {
+              "cable-ext-usb-kb": { "connected": false, "visible": true }
+            }
+          },
+          "actions": [
+            { "type": "disconnect-cable", "cableId": "cable-ext-usb-kb", "side": "to", "duration": 0.85 }
+          ]
+        },
+        {
+          "id": "2.5",
+          "number": "2.5",
+          "title": "Linker metalen zijpaneel verwijderen",
+          "summary": "2 duimschroeven achteraan losdraaien en het linker zijpaneel (moederbordzijde) afnemen",
+          "body": [
+            "Open eerst de moederbordzijde (linkerzijde) van de behuizing door de twee gekartelde duimschroeven achteraan met de hand los te draaien."
+          ],
+          "instructions": [
+            "Draai de bovenste en onderste gekartelde duimschroef achteraan het linker zijpaneel los.",
+            "Schuif het linker metalen zijpaneel naar achteren los en leg het vlak op de labotafel.",
+            "Raak vóór je interne onderdelen aanraakt kort het blanke metaal van de behuizing aan om statische lading (ESD) af te voeren."
+          ],
+          "camera": {
+            "position": [-0.64, 0.23, 0.38],
+            "target": [-0.21, 0.20, 0.07],
+            "duration": 0.85
+          },
+          "prepState": {
+            "parts": {
+              "monitor": { "placement": "hidden" },
+              "keyboard": { "placement": "hidden" },
+              "power-outlet": { "placement": "hidden" },
+              "screwdriver": { "placement": "pose", "pose": { "position": [0.38, 0.015, 0.20], "rotationDeg": [90, 0, -25] } }
+            },
+            "cables": {
+              "cable-ext-ac-mains": { "connected": false, "visible": false },
+              "cable-ext-hdmi": { "connected": false, "visible": false },
+              "cable-ext-usb-kb": { "connected": false, "visible": false }
+            }
+          },
+          "state": {
+            "parts": {
+              "monitor": { "placement": "hidden" },
+              "keyboard": { "placement": "hidden" },
+              "power-outlet": { "placement": "hidden" },
+              "screwdriver": { "placement": "pose", "pose": { "position": [0.38, 0.015, 0.20], "rotationDeg": [90, 0, -25] } },
+              "panel-left": { "placement": "pose", "pose": { "position": [0.49, 0.014, -0.06], "rotationDeg": [-90, 0, 0] } }
+            },
+            "cables": {
+              "cable-ext-ac-mains": { "connected": false, "visible": false },
+              "cable-ext-hdmi": { "connected": false, "visible": false },
+              "cable-ext-usb-kb": { "connected": false, "visible": false }
+            },
+            "fasteners": {
+              "panel-left:panel_left_thumbscrew_top": "loosened",
+              "panel-left:panel_left_thumbscrew_bot": "loosened"
+            }
+          },
+          "actions": [
+            {
+              "type": "turn-fastener",
+              "slot": "panel-left",
+              "nodes": ["panel_left_thumbscrew_top", "panel_left_thumbscrew_bot"],
+              "direction": "loosen",
+              "axis": [-1, 0, 0],
+              "distance": 0.015,
+              "turns": 2.2,
+              "duration": 1.4
+            },
+            { "type": "camera", "camera": { "position": [0.64, 0.44, 0.96], "target": [0.12, 0.20, -0.04], "duration": 0.85 }, "delay": 0.15 },
+            { "type": "move-part", "slot": "panel-left", "placement": "pose", "pose": { "position": [0.49, 0.014, -0.06], "rotationDeg": [-90, 0, 0] }, "duration": 1.1 }
+          ]
+        },
+        {
+          "id": "2.6",
+          "number": "2.6",
+          "title": "Rechter metalen zijpaneel verwijderen",
+          "summary": "2 duimschroeven achteraan losdraaien en het rechter zijpaneel (kabel- & SSD-zijde) afnemen",
+          "body": [
+            "Open nu ook de rechterzijde van de behuizing zodat je straks vlot bij de SSD, de kabelgoot en de voeding kan."
+          ],
+          "instructions": [
+            "Draai de bovenste en onderste gekartelde duimschroef achteraan het rechter zijpaneel los.",
+            "Schuif het rechter metalen zijpaneel naar achteren los.",
+            "Zet het paneel veilig opzij op de labotafel."
+          ],
+          "camera": {
+            "position": [-0.64, 0.23, -0.38],
+            "target": [-0.21, 0.20, -0.07],
+            "duration": 0.85
+          },
+          "state": {
+            "parts": {
+              "panel-right": { "placement": "pose", "pose": { "position": [0.49, 0.193, -0.34], "rotationDeg": [0, 0, 0] } }
+            },
+            "fasteners": {
+              "panel-right:panel_right_thumbscrew_top": "loosened",
+              "panel-right:panel_right_thumbscrew_bot": "loosened"
+            }
+          },
+          "actions": [
+            {
+              "type": "turn-fastener",
+              "slot": "panel-right",
+              "nodes": ["panel_right_thumbscrew_top", "panel_right_thumbscrew_bot"],
+              "direction": "loosen",
+              "axis": [-1, 0, 0],
+              "distance": 0.015,
+              "turns": 2.2,
+              "duration": 1.4
+            },
+            { "type": "camera", "camera": { "position": [0.58, 0.38, -0.92], "target": [0.10, 0.20, -0.10], "duration": 0.85 }, "delay": 0.15 },
+            { "type": "move-part", "slot": "panel-right", "placement": "pose", "pose": { "position": [0.49, 0.193, -0.34], "rotationDeg": [0, 0, 0] }, "duration": 1.1 }
+          ]
+        },
+        {
+          "id": "2.7",
+          "number": "2.7",
+          "title": "Eerste blik in de kast & aansluitingen documenteren",
+          "summary": "Moederbord, processorkoeler, RAM, aansluitingen en SSD in 3D herkennen vóór demontage",
+          "body": [
+            "Bekijk eerst hoe elk onderdeel en elke kabel zit voordat je iets losmaakt — de 3D-labels wijzen elke zone aan."
+          ],
+          "instructions": [
+            "Herken aan de linkerzijde het moederbord met de processorkoeler (boven de processor) en het werkgeheugen (RAM).",
+            "Bekijk de voornaamste aansluitingen langs de randen (ATX 24-pin, ATX_12V, CPU_FAN, SYS_FAN1, SATA3 0, F_PANEL, F_U32, F_AUDIO) en de 2,5\"-SSD achter de moederbordplaat.",
+            "Neem in het labo eerst een duidelijke foto van de open kast met je studentenkaart (of ander identiteitsbewijs) in beeld, plus close-ups van de kabelaansluitingen."
+          ],
+          "tip": "De foto van de open kast met je studentenkaart (of identiteitsbewijs) voeg je toe aan je verslag; de detailfoto's van de aansluitingen (vooral de losse F_PANEL jumper-draadjes!) helpen je bij het herassembleren.",
+          "assignment": {
+            "section": "Open kast (bewijsfoto)",
+            "photos": [
+              {
+                "id": "photo-open-case",
+                "title": "Bewijsfoto van de open computer met studentenkaart",
+                "criteria": "Computer staat open op de werktafel met het zijpaneel eraf, zodat moederbord, voeding en schijf zichtbaar zijn. Je studentenkaart ligt leesbaar in of naast de kast (naam en foto duidelijk te lezen).",
+                "labOnly": true,
+                "blocksProgress": true
+              }
+            ]
+          },
+          "camera": {
+            "position": [0.16, 0.31, 0.68],
+            "target": [-0.06, 0.24, -0.02],
+            "duration": 0.85
+          },
+          "state": {
+            "highlights": [
+              { "slot": "motherboard", "inspectPointId": "cpu-cooler", "detailId": "wraith-stealth", "label": "Processorkoeler (CPU)", "color": "#2563eb" },
+              { "slot": "ram", "label": "Werkgeheugen (RAM)", "color": "#0d9488" },
+              { "slot": "motherboard", "inspectPointId": "power-fans", "detailId": "atx-24pin", "label": "ATX 24-pin", "color": "#d97706" },
+              { "slot": "motherboard", "inspectPointId": "power-fans", "detailId": "atx-12v-8pin", "label": "ATX_12V (8-pin)", "color": "#dc2626" },
+              { "slot": "motherboard", "inspectPointId": "front-headers", "detailId": "f-panel", "label": "F_PANEL (jumpers)", "color": "#7c3aed" }
+            ]
+          },
+          "actions": [
+            {
+              "type": "highlight",
+              "highlights": [
+                { "slot": "motherboard", "inspectPointId": "model-silkscreen", "label": "Moederbord", "color": "#2563eb" },
+                { "slot": "motherboard", "inspectPointId": "cpu-cooler", "detailId": "wraith-stealth", "label": "Processorkoeler (CPU)", "color": "#0284c7" },
+                { "slot": "ram", "label": "Werkgeheugen (RAM)", "color": "#0d9488" }
+              ],
+              "duration": 2.0
+            },
+            {
+              "type": "highlight",
+              "highlights": [
+                { "slot": "motherboard", "inspectPointId": "power-fans", "detailId": "atx-24pin", "label": "ATX 24-pin", "color": "#d97706" },
+                { "slot": "motherboard", "inspectPointId": "power-fans", "detailId": "atx-12v-8pin", "label": "ATX_12V (8-pin)", "color": "#dc2626" },
+                { "slot": "motherboard", "inspectPointId": "front-headers", "detailId": "f-panel", "label": "F_PANEL (jumpers)", "color": "#7c3aed" }
+              ],
+              "duration": 2.0
+            },
+            { "type": "camera", "camera": { "position": [-0.14, 0.23, -0.52], "target": [-0.10, 0.16, -0.07], "duration": 0.95 } },
+            {
+              "type": "highlight",
+              "highlights": [
+                { "slot": "storage", "label": "2,5\" SSD (achterzijde)", "color": "#16a34a" }
+              ],
+              "duration": 1.6
+            },
+            { "type": "camera", "camera": { "position": [0.16, 0.31, 0.68], "target": [-0.06, 0.24, -0.02], "duration": 0.85 } }
+          ]
+        },
+        {
+          "id": "2.8",
+          "number": "2.8",
+          "title": "Hoofdvoedingskabel (ATX 24-pin) loskoppelen",
+          "summary": "Vergrendelklem indrukken en brede 24-pins voedingsstekker losmaken",
+          "banner": {
+            "kind": "info",
+            "title": "Let op de vergrendelklem",
+            "text": "Trek nooit aan de draden. Knijp eerst de plastic borgklem aan de zijkant van de stekker in en trek de stekker recht omhoog los."
+          },
+          "body": [
+            "We koppelen nu alle interne kabels van het moederbord één voor één los, te beginnen met de grote 24-pins hoofdvoeding."
+          ],
+          "instructions": [
+            "Zoek de brede 24-pins ATX-stekker aan de rechterrand van het moederbord.",
+            "Druk de plastic vergrendelklem aan de buitenzijde stevig in.",
+            "Wiebel zachtjes indien nodig en trek de stekker recht uit de header."
+          ],
+          "camera": {
+            "position": [0.16, 0.31, 0.38],
+            "target": [-0.02, 0.28, -0.05],
+            "duration": 0.85
+          },
+          "state": {
+            "highlights": [],
+            "cables": {
+              "cable-psu-atx24": { "connected": false, "splitJoined": true, "visible": true }
+            }
+          },
+          "actions": [
+            { "type": "disconnect-cable", "cableId": "cable-psu-atx24", "side": "to", "duration": 0.95 }
+          ]
+        },
+        {
+          "id": "2.9",
+          "number": "2.9",
+          "title": "CPU-voedingskabel (ATX_12V 8-pin) loskoppelen",
+          "summary": "8-pins processorvoeding linksboven op het moederbord losmaken",
+          "body": [
+            "Linksboven op het moederbord zit de 8-pins CPU-voeding (ATX_12V) die de processor van +12 V voorziet."
+          ],
+          "instructions": [
+            "Zoek de 8-pins stekker met het opschrift ATX_12V in de linkerbovenhoek van het moederbord.",
+            "Druk de vergrendelclip op de stekker volledig in.",
+            "Trek de stekker recht naar je toe los en leg hem vrij van het moederbord."
+          ],
+          "camera": {
+            "position": [-0.02, 0.37, 0.36],
+            "target": [-0.16, 0.35, -0.05],
+            "duration": 0.85
+          },
+          "state": {
+            "cables": {
+              "cable-psu-atx12v": { "connected": false, "visible": true }
+            }
+          },
+          "actions": [
+            { "type": "disconnect-cable", "cableId": "cable-psu-atx12v", "side": "to", "duration": 0.95 }
+          ]
+        },
+        {
+          "id": "2.10",
+          "number": "2.10",
+          "title": "SATA-datakabel van het moederbord (SATA3 0) loskoppelen",
+          "summary": "Metalen borgclip indrukken en rode 7-pins SATA III datakabel losmaken",
+          "body": [
+            "Rechtsonder op het moederbord zit de platte rode SATA-datakabel aangesloten op poort SATA3 0."
+          ],
+          "instructions": [
+            "Zoek de rode 7-pins SATA-datakabel rechtsonder op het moederbord (SATA3 0).",
+            "Druk de kleine metalen borgclip op de stekker volledig in.",
+            "Trek de stekker recht uit de L-vormige SATA-poort."
+          ],
+          "camera": {
+            "position": [0.16, 0.22, 0.38],
+            "target": [-0.03, 0.15, -0.05],
+            "duration": 0.85
+          },
+          "state": {
+            "cables": {
+              "cable-sata-data": { "connected": false, "fromConnected": true, "toConnected": false, "visible": true }
+            }
+          },
+          "actions": [
+            { "type": "disconnect-cable", "cableId": "cable-sata-data", "side": "to", "duration": 0.9 }
+          ]
+        },
+        {
+          "id": "2.11",
+          "number": "2.11",
+          "title": "Achterste kastventilator (SYS_FAN1) loskoppelen",
+          "summary": "Kastventilator losmaken van SYS_FAN1 (CPU_FAN blijft op het moederbord zitten)",
+          "body": [
+            "Koppel nu de kabel van de achterste kastventilator los van het moederbord. De kabel van de processorkoeler (CPU_FAN) laat je bewust zitten."
+          ],
+          "instructions": [
+            "Zoek de header SYS_FAN1 links-midden op het moederbord.",
+            "Trek de ventilatorstekker recht van de pinnen los.",
+            "Laat de 4-pins CPU_FAN-kabel van de processorkoeler bovenaan gewoon aangesloten."
+          ],
+          "camera": {
+            "position": [-0.04, 0.28, 0.42],
+            "target": [-0.12, 0.25, -0.05],
+            "duration": 0.85
+          },
+          "state": {
+            "cables": {
+              "cable-case-rear-fan": { "connected": false, "visible": true }
+            },
+            "highlights": [
+              { "slot": "motherboard", "inspectPointId": "power-fans", "detailId": "cpu-fan", "label": "CPU_FAN (blijft zitten!)", "color": "#16a34a" }
+            ]
+          },
+          "actions": [
+            { "type": "disconnect-cable", "cableId": "cable-case-rear-fan", "side": "to", "duration": 0.9 }
+          ]
+        },
+        {
+          "id": "2.12",
+          "number": "2.12",
+          "title": "Front-panel jumper-draadjes (F_PANEL) loskoppelen",
+          "summary": "De 4 afzonderlijke kleine jumper-stekkertjes één voor één losmaken van F_PANEL",
+          "banner": {
+            "kind": "info",
+            "title": "Opgelet: 4 losse kleine jumper-draadjes!",
+            "text": "F_PANEL is geen enkel blokje, maar bestaat uit kleine losse DuPont-stekkertjes (POWER LED +/-, POWER SW, HDD LED +/- en RESET SW). Noteer of fotografeer de exacte pinposities vóór je ze lostrekt!"
+          },
+          "body": [
+            "Onderaan rechts op het moederbord zitten de vier kleine jumper-draadjes van de knoppen en status-LED's op het voorpaneel."
+          ],
+          "instructions": [
+            "Bekijk eerst goed hoe de 4 losse stekkertjes op de 2×5-pins F_PANEL header zitten (zie het F_PANEL pinout-schema).",
+            "Trek eerst de bovenste rij recht los: POWER LED (+/-) en POWER SW.",
+            "Trek daarna de onderste rij recht los: HDD LED (+/-) en RESET SW."
+          ],
+          "camera": {
+            "position": [-0.075, 0.19, 0.21],
+            "target": [-0.095, 0.145, -0.055],
+            "duration": 0.85
+          },
+          "state": {
+            "highlights": [
+              { "slot": "motherboard", "inspectPointId": "front-headers", "detailId": "f-panel", "label": "F_PANEL (9-pin)", "color": "#7c3aed" }
+            ],
+            "cables": {
+              "cable-fpanel-pled": { "connected": false, "visible": true },
+              "cable-fpanel-pw": { "connected": false, "visible": true },
+              "cable-fpanel-hdd": { "connected": false, "visible": true },
+              "cable-fpanel-res": { "connected": false, "visible": true }
+            }
+          },
+          "actions": [
+            { "type": "disconnect-cable", "cableId": "cable-fpanel-pled", "side": "to", "duration": 0.7 },
+            { "type": "disconnect-cable", "cableId": "cable-fpanel-pw", "side": "to", "delay": 0.2, "duration": 0.7 },
+            { "type": "disconnect-cable", "cableId": "cable-fpanel-hdd", "side": "to", "delay": 0.2, "duration": 0.7 },
+            { "type": "disconnect-cable", "cableId": "cable-fpanel-res", "side": "to", "delay": 0.2, "duration": 0.7 }
+          ],
+          "widget": {
+            "kind": "pinout-diagram",
+            "title": "F_PANEL pinout (Gigabyte A520M S2H, 2×5)",
+            "rows": [
+              [
+                { "pin": 2, "label": "PLED+", "group": "pled", "color": "#2563eb" },
+                { "pin": 4, "label": "PLED-", "group": "pled", "color": "#2563eb" },
+                { "pin": 6, "label": "PW+", "group": "pw", "color": "#16a34a" },
+                { "pin": 8, "label": "PW-", "group": "pw", "color": "#16a34a" },
+                { "pin": 10, "label": "LEEG", "missing": true }
+              ],
+              [
+                { "pin": 1, "label": "HD+", "group": "hdd", "color": "#dc2626" },
+                { "pin": 3, "label": "HD-", "group": "hdd", "color": "#dc2626" },
+                { "pin": 5, "label": "RES-", "group": "res", "color": "#d97706" },
+                { "pin": 7, "label": "RES+", "group": "res", "color": "#d97706" },
+                { "pin": 9, "label": "NC", "nc": true }
+              ]
+            ],
+            "legend": [
+              { "name": "POWER LED", "pins": "Pin 2 & 4", "polarity": "+/- belangrijk!", "color": "#2563eb" },
+              { "name": "POWER SW", "pins": "Pin 6 & 8", "polarity": "schakelaar", "color": "#16a34a" },
+              { "name": "HDD LED", "pins": "Pin 1 & 3", "polarity": "+/- belangrijk!", "color": "#dc2626" },
+              { "name": "RESET SW", "pins": "Pin 5 & 7", "polarity": "schakelaar", "color": "#d97706" }
+            ],
+            "note": "Pin 10 ontbreekt als oriëntatiepunt (sleutel); pin 9 is NC (niet aangesloten)."
+          }
+        },
+        {
+          "id": "2.13",
+          "number": "2.13",
+          "title": "Front USB 3.0 kabel (F_U32, 19-pin) loskoppelen",
+          "summary": "Brede 19-pins USB 3.0 stekker voorzichtig en recht lostrekken",
+          "body": [
+            "Rechts naast F_PANEL zit de dikke 19-pins stekker voor de twee USB 3.0 poorten vooraan op de behuizing."
+          ],
+          "instructions": [
+            "Pak de brede 19-pins F_U32-stekker stevig aan de kunststof behuizing vast.",
+            "Trek de stekker recht en zonder wringen van de header — deze klemt vaak stevig.",
+            "Controleer dat geen van de dunne pinnetjes in de header scheef gebogen is."
+          ],
+          "camera": {
+            "position": [-0.04, 0.21, 0.27],
+            "target": [-0.07, 0.145, -0.055],
+            "duration": 0.85
+          },
+          "state": {
+            "highlights": [],
+            "cables": {
+              "cable-case-fu32": { "connected": false, "visible": true }
+            }
+          },
+          "actions": [
+            { "type": "disconnect-cable", "cableId": "cable-case-fu32", "side": "to", "duration": 0.9 }
+          ]
+        },
+        {
+          "id": "2.14",
+          "number": "2.14",
+          "title": "Front Audio kabel (F_AUDIO) loskoppelen",
+          "summary": "HD Audio stekker linksonder op het moederbord recht losmaken",
+          "body": [
+            "Als laatste interne moederbordkabel koppel je de Front Audio stekker linksonder los."
+          ],
+          "instructions": [
+            "Zoek de F_AUDIO-header uiterst linksonder op het moederbord.",
+            "Trek de 9-pins HD Audio stekker recht van de pinnen los.",
+            "Controleer dat alle kabels rondom het moederbord nu volledig vrij liggen."
+          ],
+          "camera": {
+            "position": [-0.18, 0.21, 0.28],
+            "target": [-0.20, 0.145, -0.055],
+            "duration": 0.85
+          },
+          "state": {
+            "cables": {
+              "cable-case-faudio": { "connected": false, "visible": true }
+            }
+          },
+          "actions": [
+            { "type": "disconnect-cable", "cableId": "cable-case-faudio", "side": "to", "duration": 0.9 }
+          ]
+        },
+        {
+          "id": "2.15",
+          "number": "2.15",
+          "title": "Moederbord losvijzen & uit de kast tillen",
+          "summary": "6 M3-bevestigingsvijzen losdraaien en moederbord op de labotafel leggen",
+          "body": [
+            "Nu alle kabels vrij zijn, kan je het moederbord losvijzen van de zes messing afstandsbusjes (standoffs)."
+          ],
+          "instructions": [
+            "Draai alle zes M3-vijzen los met de kruiskopschroevendraaier (PH2) en verzamel ze netjes op één plek op de labotafel.",
+            "Pak het moederbord enkel aan de randen (of aan het stevige koelblok) vast.",
+            "Til het moederbord voorzichtig vrij van de achterste I/O-uitsparing en leg het plat op de labotafel."
+          ],
+          "tip": "Raak nooit kleine condensatoren of dunne pinheaders aan wanneer je het moederbord optilt.",
+          "camera": {
+            "position": [0.22, 0.42, 0.78],
+            "target": [-0.02, 0.18, 0.10],
+            "duration": 0.85
+          },
+          "state": {
+            "parts": {
+              "motherboard": { "placement": "pose", "pose": { "position": [0.02, 0.002, 0.28], "rotationDeg": [0, 0, 0] } },
+              "ram": { "placement": "installed", "mountSlot": "motherboard", "mountNode": "mount_dimm_a1" },
+              "screwdriver": { "placement": "pose", "pose": { "position": [0.38, 0.015, 0.20], "rotationDeg": [90, 0, -25] } }
+            }
+          },
+          "actions": [
+            {
+              "type": "screwdriver",
+              "toolSlot": "screwdriver",
+              "slot": "motherboard",
+              "direction": "loosen",
+              "screwOffsets": [
+                [-0.076, 0.002, -0.112],
+                [0.068, 0.002, -0.112],
+                [-0.086, 0.002, 0.042],
+                [0.065, 0.002, 0.042],
+                [-0.093, 0.002, 0.112],
+                [0.065, 0.002, 0.103]
+              ],
+              "duration": 1.9
+            },
+            { "type": "move-part", "slot": "motherboard", "placement": "pose", "pose": { "position": [0.02, 0.002, 0.28], "rotationDeg": [0, 0, 0] }, "delay": 0.25, "duration": 1.25 }
+          ]
+        },
+        {
+          "id": "2.16",
+          "number": "2.16",
+          "title": "Werkgeheugen (RAM) recht omhoog uitnemen",
+          "summary": "Vergrendelklemmen openen en de geheugenmodule eerst recht omhoog trekken",
+          "banner": {
+            "kind": "safety",
+            "title": "ESD-bescherming — Contactpunten niet aanraken",
+            "text": "Houd de geheugenmodule enkel aan de korte zijkanten vast. Raak nooit de vergulde contactvingers onderaan aan om schade door statische elektriciteit (ESD) te voorkomen."
+          },
+          "body": [
+            "Op de labotafel heb je een helder zicht op de vergrendelklemmen aan beide uiteinden van het geheugenslot (DIMM)."
+          ],
+          "instructions": [
+            "Duw de grijze klemmen aan beide uiteinden van slot DDR4_A1 naar buiten open.",
+            "Pak het werkgeheugen (RAM) uitsluitend aan de korte zijkanten vast.",
+            "Trek de module eerst recht omhoog uit het slot en leg ze daarna plat op de labotafel."
+          ],
+          "camera": {
+            "position": [0.26, 0.24, 0.54],
+            "target": [0.11, 0.05, 0.27],
+            "duration": 0.85
+          },
+          "state": {
+            "latches": {
+              "motherboard:mount_dimm_a1": "open"
+            },
+            "parts": {
+              "ram": { "placement": "pose", "pose": { "position": [0.22, 0.003, 0.28], "rotationDeg": [0, 0, 90] } }
+            }
+          },
+          "actions": [
+            { "type": "set-latch", "slot": "motherboard", "node": "mount_dimm_a1", "state": "open", "duration": 0.55 },
+            { "type": "move-part", "slot": "ram", "placement": "pose", "pose": { "position": [0.22, 0.003, 0.28], "rotationDeg": [0, 0, 90] }, "delay": 0.3, "duration": 1.35 }
+          ]
+        },
+        {
+          "id": "2.17",
+          "number": "2.17",
+          "title": "SATA-voedingskabel (15-pin) loskoppelen van de SSD",
+          "summary": "Brede 15-pins SATA-voedingsstekker aan de achterzijde van de SSD losmaken",
+          "body": [
+            "Aan de achterzijde van de moederbordplaat zit de 2,5\"-SSD met twee aparte L-vormige SATA-kabels. Koppel eerst de brede voedingskabel los."
+          ],
+          "instructions": [
+            "Zoek de brede 15-pins SATA-voedingsstekker onderaan de SSD.",
+            "Trek de stekker recht weg van de L-vormige kunststof tong (niet zijdelings wrikken).",
+            "Leg de kabel vrij in de kabelgoot."
+          ],
+          "camera": {
+            "position": [-0.18, 0.23, -0.46],
+            "target": [-0.10, 0.15, -0.08],
+            "duration": 0.85
+          },
+          "state": {
+            "cables": {
+              "cable-psu-sata-power": { "connected": false, "visible": true }
+            }
+          },
+          "actions": [
+            { "type": "disconnect-cable", "cableId": "cable-psu-sata-power", "side": "to", "duration": 0.9 }
+          ]
+        },
+        {
+          "id": "2.18",
+          "number": "2.18",
+          "title": "SATA-datakabel (7-pin, rood) loskoppelen van de SSD",
+          "summary": "Smalle 7-pins rode SATA-datakabel losmaken van de SSD",
+          "body": [
+            "Koppel nu ook het andere uiteinde van de rode SATA-datakabel los van de SSD."
+          ],
+          "instructions": [
+            "Druk de kleine metalen borgclip op de smalle 7-pins rode SATA-stekker in.",
+            "Trek de stekker recht los van de SSD.",
+            "Nu is de SSD volledig kabelvrij en klaar om uit te nemen."
+          ],
+          "camera": {
+            "position": [-0.18, 0.23, -0.46],
+            "target": [-0.10, 0.15, -0.08],
+            "duration": 0.85
+          },
+          "state": {
+            "cables": {
+              "cable-sata-data": { "connected": false, "fromConnected": false, "toConnected": false, "visible": true }
+            }
+          },
+          "actions": [
+            { "type": "disconnect-cable", "cableId": "cable-sata-data", "side": "from", "duration": 0.9 }
+          ]
+        },
+        {
+          "id": "2.19",
+          "number": "2.19",
+          "title": "Opslagschijf (SSD) losvijzen & uitnemen",
+          "summary": "Beugelvijs losdraaien en 2,5\"-SSD op de labotafel leggen",
+          "body": [
+            "Nu beide SATA-kabels los zijn, kan je de 2,5\"-SSD veilig van haar montagebeugel nemen."
+          ],
+          "instructions": [
+            "Draai de bevestigingsvijs van de SSD-montagebeugel los met de PH2-schroevendraaier.",
+            "Neem de 2,5\"-SSD uit de behuizing.",
+            "Leg de SSD naast het moederbord en het werkgeheugen op de labotafel."
+          ],
+          "camera": {
+            "position": [-0.18, 0.25, -0.54],
+            "target": [-0.10, 0.16, -0.08],
+            "duration": 0.85
+          },
+          "state": {
+            "parts": {
+              "storage": { "placement": "pose", "pose": { "position": [0.30, 0.002, 0.36], "rotationDeg": [0, 0, 0] } },
+              "screwdriver": { "placement": "pose", "pose": { "position": [0.38, 0.015, 0.18], "rotationDeg": [90, 0, -25] } }
+            }
+          },
+          "actions": [
+            {
+              "type": "screwdriver",
+              "toolSlot": "screwdriver",
+              "slot": "storage",
+              "direction": "loosen",
+              "screwOffsets": [[0, 0.012, -0.045]],
+              "duration": 0.9
+            },
+            { "type": "move-part", "slot": "storage", "placement": "pose", "pose": { "position": [0.30, 0.002, 0.36], "rotationDeg": [0, 0, 0] }, "delay": 0.2, "duration": 1.15 }
+          ]
+        },
+        {
+          "id": "2.20",
+          "number": "2.20",
+          "title": "Voeding losvijzen & alles uitstallen op de labotafel",
+          "summary": "4 #6-32 ATX-vijzen losdraaien en alle componenten overzichtelijk schikken",
+          "body": [
+            "Als laatste component neem je de voeding (PSU) uit de voedingstunnel en stal je alle onderdelen overzichtelijk uit."
+          ],
+          "instructions": [
+            "Draai de vier #6-32 vijzen aan de achterzijde van de behuizing los (let op het asymmetrische ATX-patroon).",
+            "Schuif de voeding met haar kabels rustig zijdelings uit de voedingstunnel.",
+            "Schik alle gedemonteerde onderdelen overzichtelijk naast elkaar op de labotafel voor Fase 3."
+          ],
+          "camera": {
+            "position": [0.14, 0.86, 1.18],
+            "target": [-0.04, 0.08, -0.04],
+            "duration": 0.95
+          },
+          "state": {
+            "parts": {
+              "case": { "placement": "workbench" },
+              "panel-left": { "placement": "workbench" },
+              "panel-right": { "placement": "workbench" },
+              "psu": { "placement": "workbench" },
+              "motherboard": { "placement": "workbench" },
+              "storage": { "placement": "workbench" },
+              "ram": { "placement": "workbench" },
+              "screwdriver": { "placement": "workbench" }
+            },
+            "cables": {
+              "cable-cpu-fan": { "connected": true, "visible": true },
+              "cable-sata-data": { "connected": false, "fromConnected": false, "toConnected": false, "visible": false },
+              "cable-psu-atx24": { "connected": false, "visible": false },
+              "cable-psu-atx12v": { "connected": false, "visible": false },
+              "cable-psu-sata-power": { "connected": false, "visible": false },
+              "cable-fpanel-pled": { "connected": false, "visible": false },
+              "cable-fpanel-pw": { "connected": false, "visible": false },
+              "cable-fpanel-hdd": { "connected": false, "visible": false },
+              "cable-fpanel-res": { "connected": false, "visible": false },
+              "cable-case-fu32": { "connected": false, "visible": false },
+              "cable-case-faudio": { "connected": false, "visible": false },
+              "cable-case-rear-fan": { "connected": false, "visible": false }
+            }
+          },
+          "actions": [
+            { "type": "camera", "camera": { "position": [-0.54, 0.14, -0.26], "target": [-0.21, 0.065, 0.01], "duration": 0.8 } },
+            {
+              "type": "screwdriver",
+              "toolSlot": "screwdriver",
+              "slot": "psu",
+              "direction": "loosen",
+              "screwOffsets": [
+                [-0.072, 0.006, -0.069],
+                [-0.072, 0.006, 0.069],
+                [-0.072, 0.080, 0.069],
+                [-0.072, 0.064, -0.069]
+              ],
+              "duration": 1.45
+            },
+            { "type": "camera", "camera": { "position": [0.14, 0.86, 1.18], "target": [-0.04, 0.08, -0.04], "duration": 0.85 } },
+            { "type": "move-part", "slot": "psu", "placement": "workbench", "duration": 0.95 },
+            { "type": "move-part", "slot": "case", "placement": "workbench", "duration": 0.45 },
+            { "type": "move-part", "slot": "panel-left", "placement": "workbench", "duration": 0.35 },
+            { "type": "move-part", "slot": "panel-right", "placement": "workbench", "duration": 0.35 },
+            { "type": "move-part", "slot": "motherboard", "placement": "workbench", "duration": 0.35 },
+            { "type": "move-part", "slot": "storage", "placement": "workbench", "duration": 0.35 },
+            { "type": "move-part", "slot": "ram", "placement": "workbench", "duration": 0.35 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fase-3-componenten",
+      "number": 3,
+      "title": "Fase 3 — Inventaris & Componentenuitleg",
+      "shortTitle": "3. Inventaris",
+      "steps": [
+        {
+          "id": "3.1",
+          "number": "3.1",
+          "title": "Behuizing: buitenzijde, koeling & interieur",
+          "summary": "Micro-ATX behuizing ({{part.case.shortName}}) met luchtstroom, afstandsbusjes en 2,5\"-SSD beugel",
+          "body": [
+            "De 3D-camera neemt je langs de voorzijde, achterzijde, het interieur en de achterkant van de {{part.case.name}}."
+          ],
+          "instructions": [
+            "Controleer vooraan het kabelvrije Front I/O-paneel (2× USB 3.0, audio, aan/uit-knop en reset), het uitneembare stoffilter, de 120 mm aanzuigventilator en de 5,25\"-bay.",
+            "Bekijk achteraan de Rear I/O-uitsparing, de 120 mm uitblaasventilator, de 4 uitbreidingsslots en de voedingsuitsparing met 4× #6-32 gaten.",
+            "Inspecteer binnenin de 6 messing M3 afstandsbusjes (standoffs), de voedingstunnel met bodemstoffilter en achter de moederbordplaat de 2,5\"-SSD beugel en HDD-kooi."
+          ],
+          "assignment": {
+            "section": "Behuizing",
+            "photos": [
+              {
+                "id": "photo-case",
+                "title": "Foto van de behuizing",
+                "criteria": "De kast van buiten of vanaf de open zijkant zodat de vorm en grootte goed te zien zijn. Het merk of typeplaatje achteraan mag mee in beeld.",
+                "labOnly": true,
+                "blocksProgress": true
+              }
+            ],
+            "tasks": [
+              {
+                "id": "task-case-formfactors",
+                "topic": "Compatibele moederbord-vormfactoren (Mini-ITX, Micro-ATX, ATX, BTX)",
+                "hint": "Zoek op welke vormfactoren in deze Sharkoon S1000 passen en verklaar kort waarom de andere niet passen.",
+                "datasheet": "ds-s1000-en-02.pdf"
+              },
+              {
+                "id": "task-atx-dimensions",
+                "topic": "Standaardafmetingen (lengte × breedte) van een ATX-moederbord",
+                "hint": "Onderzoeksvraag: zoek de gestandaardiseerde lengte en breedte (in mm) van een volledig ATX-moederbord op."
+              }
+            ]
+          },
+          "camera": {
+            "position": [0.56, 0.42, 0.72],
+            "target": [0.0, 0.22, 0.0],
+            "duration": 0.85
+          },
+          "state": {
+            "isolatedSlot": "case",
+            "cpuDemoPose": "assembled",
+            "safetySafe": true,
+            "highlights": [
+              { "slot": "case", "inspectPointId": "case-front", "detailId": "case-front-io", "label": "Front I/O (kabelvrij)", "color": "#2563eb" },
+              { "slot": "case", "inspectPointId": "case-interior", "detailId": "case-mb-standoffs", "label": "6× M3 afstandsbusjes", "color": "#d97706" }
+            ]
+          },
+          "actions": [
+            { "type": "wait", "duration": 0.05 },
+            { "type": "camera", "camera": { "focusSlot": "case", "inspectPointId": "case-front", "duration": 0.85 } },
+            {
+              "type": "highlight",
+              "highlights": [
+                { "slot": "case", "inspectPointId": "case-front", "detailId": "case-front-io", "label": "Front I/O", "color": "#2563eb" },
+                { "slot": "case", "inspectPointId": "case-front", "detailId": "case-front-filter-fan", "label": "120 mm voorventilator & filter", "color": "#0d9488" }
+              ],
+              "duration": 1.35
+            },
+            { "type": "camera", "camera": { "focusSlot": "case", "inspectPointId": "case-rear", "duration": 0.9 } },
+            {
+              "type": "highlight",
+              "highlights": [
+                { "slot": "case", "inspectPointId": "case-rear", "detailId": "case-rear-fan", "label": "120 mm achterventilator", "color": "#2563eb" },
+                { "slot": "case", "inspectPointId": "case-rear", "detailId": "case-pcie-slots", "label": "4× PCIe-slots", "color": "#d97706" }
+              ],
+              "duration": 1.35
+            },
+            { "type": "camera", "camera": { "focusSlot": "case", "inspectPointId": "case-interior", "duration": 0.9 } },
+            {
+              "type": "highlight",
+              "highlights": [
+                { "slot": "case", "inspectPointId": "case-interior", "detailId": "case-mb-standoffs", "label": "6× M3 afstandsbusjes", "color": "#d97706" },
+                { "slot": "case", "inspectPointId": "case-interior", "detailId": "case-psu-shroud", "label": "Voedingstunnel", "color": "#2563eb" }
+              ],
+              "duration": 1.35
+            },
+            { "type": "camera", "camera": { "focusSlot": "case", "inspectPointId": "case-backside", "duration": 0.95 } },
+            {
+              "type": "highlight",
+              "highlights": [
+                { "slot": "case", "inspectPointId": "case-backside", "detailId": "case-ssd-bracket", "label": "2,5\"-SSD beugel", "color": "#16a34a" },
+                { "slot": "case", "inspectPointId": "case-backside", "detailId": "case-hdd-cage", "label": "Verplaatsbare HDD-kooi", "color": "#2563eb" }
+              ],
+              "duration": 1.3
+            },
+            { "type": "camera", "camera": { "position": [0.56, 0.42, 0.72], "target": [0.0, 0.22, 0.0], "duration": 0.85 } }
+          ]
+        },
+        {
+          "id": "3.2",
+          "number": "3.2",
+          "title": "Metalen zijpanelen (links & rechts)",
+          "summary": "Verschil tussen moederbordzijde met ventilatierooster en gesloten kabelzijde",
+          "body": [
+            "Beide metalen zijpanelen van de Sharkoon S1000 lijken op het eerste gezicht sterk op elkaar, maar hebben een eigen functie en pasvorm."
+          ],
+          "instructions": [
+            "Herken het linker zijpaneel (moederbordzijde) aan het geperforeerde 120 mm ventilatierooster met schroefgaten voor een optionele zijventilator.",
+            "Herken het rechter zijpaneel aan de volledig gesloten stalen plaat die de kabelruimte, de 2,5\"-SSD beugel en de voedingstunnel afschermt.",
+            "Bekijk achteraan op beide panelen de 2 gekartelde duimschroeven (thumbscrews) en de verzonken handgreep waarmee je de panelen zonder gereedschap losmaakt."
+          ],
+          "tip": "Zet verwijderde zijpanelen tijdens het labo altijd stabiel en veilig opzij zodat je er niet tegenaan stoot en de geleiderails niet verbuigen.",
+          "camera": {
+            "position": [0.0, 0.28, 1.16],
+            "target": [0.0, 0.21, 0.0],
+            "duration": 0.85
+          },
+          "state": {
+            "isolatedSlot": null,
+            "cpuDemoPose": "assembled",
+            "safetySafe": true,
+            "fasteners": {
+              "panel-left:panel_left_thumbscrew_top": "tightened",
+              "panel-left:panel_left_thumbscrew_bot": "tightened",
+              "panel-right:panel_right_thumbscrew_top": "tightened",
+              "panel-right:panel_right_thumbscrew_bot": "tightened"
+            },
+            "parts": {
+              "case": { "placement": "hidden" },
+              "panel-left": { "placement": "pose", "pose": { "position": [-0.23, 0.21, 0.0], "rotationDeg": [0, 10, 0] } },
+              "panel-right": { "placement": "pose", "pose": { "position": [0.23, 0.21, 0.0], "rotationDeg": [0, 170, 0] } },
+              "psu": { "placement": "hidden" },
+              "motherboard": { "placement": "hidden" },
+              "storage": { "placement": "hidden" },
+              "ram": { "placement": "hidden" },
+              "monitor": { "placement": "hidden" },
+              "keyboard": { "placement": "hidden" },
+              "screwdriver": { "placement": "hidden" },
+              "thermal-paste": { "placement": "hidden" },
+              "power-outlet": { "placement": "hidden" }
+            },
+            "cables": {
+              "cable-cpu-fan": { "connected": true, "visible": false },
+              "cable-sata-data": { "connected": false, "fromConnected": false, "toConnected": false, "visible": false },
+              "cable-psu-atx24": { "connected": false, "visible": false },
+              "cable-psu-atx12v": { "connected": false, "visible": false },
+              "cable-psu-sata-power": { "connected": false, "visible": false },
+              "cable-fpanel-pled": { "connected": false, "visible": false },
+              "cable-fpanel-pw": { "connected": false, "visible": false },
+              "cable-fpanel-hdd": { "connected": false, "visible": false },
+              "cable-fpanel-res": { "connected": false, "visible": false },
+              "cable-case-fu32": { "connected": false, "visible": false },
+              "cable-case-faudio": { "connected": false, "visible": false },
+              "cable-case-rear-fan": { "connected": false, "visible": false },
+              "cable-ext-ac-mains": { "connected": false, "visible": false },
+              "cable-ext-hdmi": { "connected": false, "fromConnected": false, "toConnected": false, "visible": false },
+              "cable-ext-usb-kb": { "connected": false, "visible": false }
+            },
+            "highlights": [
+              { "slot": "panel-left", "inspectPointId": "panel-left-overview", "detailId": "panel-left-vent", "label": "Links: 120 mm rooster", "color": "#2563eb" },
+              { "slot": "panel-right", "inspectPointId": "panel-right-overview", "detailId": "panel-right-plate", "label": "Rechts: gesloten plaat", "color": "#0d9488" }
+            ]
+          }
+        },
+        {
+          "id": "3.3",
+          "number": "3.3",
+          "title": "Voeding (PSU): aansluitingen, typeplaatje & spanningsrails",
+          "summary": "Schakelende ATX-voeding ({{part.psu.name}}), 80 PLUS Bronze & DC-rails",
+          "banner": {
+            "kind": "safety",
+            "title": "Open een voeding nooit!",
+            "text": "Primaire hoogspanningscondensatoren achter het honingraatrooster houden ook na het loskoppelen van 230 VAC nog gevaarlijke spanning vast."
+          },
+          "body": [
+            "Zet 100–240 VAC uit het stopcontact om naar gestabiliseerde gelijkspanningen (+3,3 V, +5 V en +12 V)."
+          ],
+          "instructions": [
+            "Bekijk achteraan de IEC C14 netentree (met verlengde randaarding PE), de I/O-hoofdschakelaar (0/I), het honingraatrooster en de 4 asymmetrische #6-32 ATX-schroefgaten.",
+            "Lees op het typeplaatje het totaalvermogen (600 W), het 80 PLUS Bronze-label en de uitgangsspanningen en stromen per rail (+12 V: 45 A / 540 W; +3,3 V & +5 V: max. 120 W) af.",
+            "Controleer onderaan de 120 mm aanzuigventilator en vooraan de vaste, niet-modulaire platte kabelbundels."
+          ],
+          "tip": "Draai het 3D-model of klik op het typeplaatje om alle uitgangsspanningen en stromen scherp af te lezen.",
+          "assignment": {
+            "section": "Voeding",
+            "photos": [
+              {
+                "id": "photo-psu",
+                "title": "Foto van de voeding met typeplaatje",
+                "criteria": "De voeding met het typeplaatje op de zijkant scherp en leesbaar in beeld (model, vermogen en de tabel met uitgangsspanningen en stromen).",
+                "labOnly": true,
+                "blocksProgress": true
+              }
+            ],
+            "tasks": [
+              {
+                "id": "task-psu-specs",
+                "topic": "Merk, model, vermogen en ATX-vormfactor",
+                "hint": "Lees merk, model en vermogen (W) af op het typeplaatje en verifieer de ATX-vormfactorstandaard in de datasheet.",
+                "datasheet": "ds-shp-bronze-en-07.pdf"
+              },
+              {
+                "id": "task-psu-efficiency",
+                "topic": "Belasting (%) waarbij de voeding het efficiëntst werkt",
+                "hint": "Zoek in de 80 PLUS Bronze-rendementsspecificaties bij welk belastingspercentage het rendement het hoogst ligt.",
+                "datasheet": "ds-shp-bronze-en-07.pdf"
+              },
+              {
+                "id": "task-psu-voltages",
+                "topic": "DC-uitgangsspanningen van de voeding",
+                "hint": "Lees alle gelijkspanningen af op het typeplaatje (inclusief −12 V, +3,3 V, +5 V, +12 V en let ook op de aparte stand-bylijn +5 VSB).",
+                "datasheet": "ds-shp-bronze-en-07.pdf"
+              }
+            ]
+          },
+          "camera": {
+            "position": [-0.24, 0.14, 0.24],
+            "target": [0.0, 0.043, 0.0],
+            "duration": 0.85
+          },
+          "state": {
+            "isolatedSlot": "psu",
+            "cpuDemoPose": "assembled",
+            "safetySafe": true,
+            "switches": { "psu:io_switch_paddle": "off" },
+            "highlights": [
+              { "slot": "psu", "inspectPointId": "psu-rear", "detailId": "psu-iec-c14", "label": "IEC C14 & I/O-schakelaar", "color": "#2563eb" },
+              { "slot": "psu", "inspectPointId": "psu-label", "detailId": "psu-label-rails", "label": "Typeplaatje & DC-rails", "color": "#d97706" }
+            ]
+          },
+          "actions": [
+            { "type": "camera", "camera": { "focusSlot": "psu", "inspectPointId": "psu-rear", "duration": 0.85 } },
+            {
+              "type": "highlight",
+              "highlights": [
+                { "slot": "psu", "inspectPointId": "psu-rear", "detailId": "psu-iec-c14", "label": "IEC C14 (100–240 VAC)", "color": "#2563eb" },
+                { "slot": "psu", "inspectPointId": "psu-rear", "detailId": "psu-io-switch", "label": "I/O-schakelaar (0/I)", "color": "#dc2626" }
+              ],
+              "duration": 1.35
+            },
+            { "type": "camera", "camera": { "focusSlot": "psu", "inspectPointId": "psu-label", "duration": 0.9 } },
+            {
+              "type": "highlight",
+              "highlights": [
+                { "slot": "psu", "inspectPointId": "psu-label", "detailId": "psu-label-rails", "label": "600 W • +12 V (45 A)", "color": "#d97706" }
+              ],
+              "duration": 1.4
+            },
+            { "type": "camera", "camera": { "position": [-0.24, 0.14, 0.24], "target": [0.0, 0.043, 0.0], "duration": 0.85 } }
+          ]
+        },
+        {
+          "id": "3.4",
+          "number": "3.4",
+          "title": "Moederbord — Achterpaneel (Rear I/O)",
+          "summary": "Alle 10 externe aansluitingen van de {{part.motherboard.shortName}}",
+          "body": [
+            "We starten het moederbord op het achterpaneel (Rear I/O), voor alle externe kabels (beeld, invoer, netwerk en geluid)."
+          ],
+          "instructions": [
+            "Onderscheid de klassieke en moderne invoerpoorten: PS/2 combo (paars/groen), 2× USB 2.0 (zwart) en 4× USB 3.2 Gen 1 (blauw, tot 5 Gbps).",
+            "Vergelijk de drie beelduitgangen van de geïntegreerde grafische kern: analoog VGA (D-Sub), digitaal DVI-D en HDMI 2.1 (beeld + geluid).",
+            "Bekijk Q-Flash Plus (BIOS-update zonder CPU/RAM) met QFLED, de 1 Gbps RJ-45 netwerkpoort en de 3 kleurgecodeerde 3,5 mm audiojacks."
+          ],
+          "assignment": {
+            "section": "Moederbord",
+            "photos": [
+              {
+                "id": "photo-motherboard",
+                "title": "Foto van het moederbord van bovenaf",
+                "criteria": "Het moederbord van bovenaf (in of uit de kast), met de koeler nog op de processor. Het opschrift A520M S2H tussen de DIMM-slots en het achterpaneel moet scherp leesbaar zijn.",
+                "labOnly": true,
+                "blocksProgress": true
+              }
+            ],
+            "tasks": [
+              {
+                "id": "task-mb-usb-visual",
+                "topic": "Visueel onderscheid USB 2.0 vs. USB 3.2",
+                "hint": "Let op zowel de kleur van het binnenstuk als het aantal contacten in de poort.",
+                "datasheet": "mb-manual-a520m-s2h-e-1301.pdf"
+              },
+              {
+                "id": "task-mb-lan",
+                "topic": "Netwerksnelheid (RJ-45) en betekenis van de LED-kleuren",
+                "hint": "Noteer de maximale snelheid van de netwerkkaart en zoek op waarvoor oranje, groen en uit staan bij de RJ-45 snelheids-LED.",
+                "datasheet": "mb-manual-a520m-s2h-e-1301.pdf"
+              },
+              {
+                "id": "task-mb-display",
+                "topic": "Beschikbare beeldschermaansluitingen",
+                "hint": "Bepaal welke video-uitgangen aanwezig zijn (VGA, digitale DVI-D, HDMI — géén DisplayPort!) en merk op dat ze enkel werken met een processor met ingebouwde GPU.",
+                "datasheet": "mb-manual-a520m-s2h-e-1301.pdf"
+              },
+              {
+                "id": "task-mb-ps2",
+                "topic": "Functie van de PS/2-combopoort",
+                "hint": "Noteer welke apparaten je op deze paars-groene PS/2-connector kan aansluiten.",
+                "datasheet": "mb-manual-a520m-s2h-e-1301.pdf"
+              }
+            ]
+          },
+          "camera": {
+            "focusSlot": "motherboard",
+            "inspectPointId": "rear-io",
+            "duration": 0.85
+          },
+          "state": {
+            "isolatedSlot": "motherboard",
+            "cpuDemoPose": "assembled",
+            "safetySafe": true,
+            "cables": {
+              "cable-cpu-fan": { "connected": true, "visible": true }
+            },
+            "highlights": [
+              { "slot": "motherboard", "inspectPointId": "rear-io", "detailId": "kb-usb2", "label": "2× USB 2.0", "color": "#475569" },
+              { "slot": "motherboard", "inspectPointId": "rear-io", "detailId": "kb-ps2", "label": "PS/2 combo", "color": "#7c3aed" },
+              { "slot": "motherboard", "inspectPointId": "rear-io", "detailId": "vga", "label": "VGA (D-Sub)", "color": "#2563eb" },
+              { "slot": "motherboard", "inspectPointId": "rear-io", "detailId": "dvi-d", "label": "DVI-D", "color": "#0284c7" },
+              { "slot": "motherboard", "inspectPointId": "rear-io", "detailId": "hdmi", "label": "HDMI 2.1", "color": "#0ea5e9" },
+              { "slot": "motherboard", "inspectPointId": "rear-io", "detailId": "u32-qflash", "label": "2× USB 3.2 (Q-Flash)", "color": "#1d4ed8" },
+              { "slot": "motherboard", "inspectPointId": "rear-io", "detailId": "qflash-plus", "label": "Q-Flash Plus", "color": "#dc2626" },
+              { "slot": "motherboard", "inspectPointId": "rear-io", "detailId": "rj45-lan", "label": "RJ-45 LAN (1 Gbps)", "color": "#0d9488" },
+              { "slot": "motherboard", "inspectPointId": "rear-io", "detailId": "u32-lan", "label": "2× USB 3.2 Gen 1", "color": "#1d4ed8" },
+              { "slot": "motherboard", "inspectPointId": "rear-io", "detailId": "audio-jacks", "label": "Audio (3× 3,5 mm)", "color": "#d97706" }
+            ]
+          }
+        },
+        {
+          "id": "3.5",
+          "number": "3.5",
+          "title": "Moederbord — Voeding, VRM & ventilatoren",
+          "summary": "ATX 24-pin, ATX_12V 8-pin, VRM-spanningsregeling en PWM-ventilatorheaders",
+          "body": [
+            "Rond de processor en langs de randen van het moederbord zitten de voedingsingangen, de spanningsregeling (VRM) en de drie 4-pins PWM-ventilatorheaders."
+          ],
+          "instructions": [
+            "Lokaliseer de grote ATX 24-pin hoofdvoeding rechts op het bord en de 8-pins ATX_12V CPU-voeding linksboven.",
+            "Bekijk de VRM-spanningsregeling (spoelen, MOSFET's en vaste condensatoren) rond Socket AM4 die 12 V omzet naar de stabiele kernspanning (~1,1–1,35 V) van de processor.",
+            "Onderscheid CPU_FAN (verplicht voor de processorkoeler met toerentalbewaking) van SYS_FAN1 en SYS_FAN2 (voor kastventilatoren)."
+          ],
+          "tip": "Onthoud de locatie van ATX_12V en CPU_FAN goed: die twee aansluitingen zorgen tijdens herassemblage het vaakst voor opstartfouten.",
+          "assignment": {
+            "section": "Moederbord",
+            "tasks": [
+              {
+                "id": "task-mb-identity",
+                "topic": "Merk, model, processorsocket en vormfactor (+ afmetingen)",
+                "hint": "Lees merk en model af op het moederbord en zoek de socket, vormfactor en exacte afmetingen (cm) op in de handleiding.",
+                "datasheet": "mb-manual-a520m-s2h-e-1301.pdf"
+              }
+            ]
+          },
+          "camera": {
+            "focusSlot": "motherboard",
+            "inspectPointId": "power-fans",
+            "duration": 0.85
+          },
+          "state": {
+            "isolatedSlot": "motherboard",
+            "cpuDemoPose": "assembled",
+            "safetySafe": true,
+            "cables": {
+              "cable-cpu-fan": { "connected": true, "visible": true }
+            },
+            "highlights": [
+              { "slot": "motherboard", "inspectPointId": "power-fans", "detailId": "atx-24pin", "label": "ATX 24-pin", "color": "#2563eb" },
+              { "slot": "motherboard", "inspectPointId": "power-fans", "detailId": "atx-12v-8pin", "label": "ATX_12V 8-pin", "color": "#dc2626" },
+              { "slot": "motherboard", "inspectPointId": "power-fans", "detailId": "vrm-stages", "label": "VRM-regeling", "color": "#d97706" },
+              { "slot": "motherboard", "inspectPointId": "power-fans", "detailId": "cpu-fan", "label": "CPU_FAN (PWM)", "color": "#16a34a" },
+              { "slot": "motherboard", "inspectPointId": "power-fans", "detailId": "sys-fan1", "label": "SYS_FAN1", "color": "#0d9488" },
+              { "slot": "motherboard", "inspectPointId": "power-fans", "detailId": "sys-fan2", "label": "SYS_FAN2", "color": "#0d9488" }
+            ]
+          }
+        },
+        {
+          "id": "3.6",
+          "number": "3.6",
+          "title": "Moederbord — Processor, koeler & koelpasta",
+          "summary": "Veilige 3D-demonstratie van koeler, Socket AM4 en het aanbrengen van koelpasta",
+          "banner": {
+            "kind": "demo-warning",
+            "title": "DEMO-STAP — Niet zelf uitvoeren in het fysieke labo",
+            "text": "In het echte labo blijven de processor en koeler ALTIJD op het moederbord zitten (hoog risico op ESD-schade en verbogen PGA-pinnen). Wil je dit in het labo toch eens bekijken, vraag dan altijd de hulp van een lector."
+          },
+          "body": [
+            "Deze veilige 3D-demo toont de processor (AMD Ryzen 3 4300G), koeler (Wraith Stealth) en het aanbrengen van koelpasta."
+          ],
+          "instructions": [
+            "Koeler los: het koelblok wordt van de processor getild nadat CPU_FAN losgekoppeld is.",
+            "Socket AM4 & oriëntatie: met de ZIF-hendel rechtop zakt de processor zonder druk in de 1331-pins socket — het gouden driehoekje op de hoek moet exact overeenkomen.",
+            "Koelpasta aanbrengen: breng één druppel ter grootte van een erwt aan in het midden van de metalen heatspreader (IHS).",
+            "Koelpasta verspreiden: wanneer het koelblok er recht op zakt, verspreidt die druppel zich gelijkmatig tot een dunne laag zonder luchtbellen.",
+            "Terugplaatsen: het koelblok gaat weer vast en CPU_FAN wordt opnieuw aangesloten."
+          ],
+          "assignment": {
+            "section": "Processor",
+            "photos": [
+              {
+                "id": "photo-cpu",
+                "title": "Foto van het moederbord met de processor in beeld",
+                "criteria": "Koeler en ventilator blijven gemonteerd op hun plaats, met de CPU_FAN-kabel in beeld. De processor zelf is dus niet zichtbaar, en dat hoort zo.",
+                "labOnly": true,
+                "blocksProgress": true
+              }
+            ],
+            "tasks": [
+              {
+                "id": "task-cpu-core-clock",
+                "topic": "Merk, model, aantal cores/threads en kloksnelheid (basis & turbo)",
+                "hint": "Zoek voor de AMD Ryzen 3 4300G het aantal cores/threads en zowel de basis- als turbokloksnelheid op.",
+                "datasheet": "amd-ryzen-3-4300g-socket-am4-processor-unlocked-wraith-stealth-boxed.pdf"
+              },
+              {
+                "id": "task-cpu-cache",
+                "topic": "L1-, L2- en L3-cachegeheugen",
+                "hint": "Zoek in de datasheet exact op hoeveel L1-, L2- en L3-cache deze processor heeft.",
+                "datasheet": "amd-ryzen-3-4300g-socket-am4-processor-unlocked-wraith-stealth-boxed.pdf"
+              },
+              {
+                "id": "task-cpu-ram-igpu-tdp",
+                "topic": "Compatibel werkgeheugen, ingebouwde grafische kaart (iGPU) en energieverbruik (TDP)",
+                "hint": "Noteer het ondersteunde DDR-type, of de processor een ingebouwde GPU heeft (en welke) en het nominale vermogen (W).",
+                "datasheet": "amd-ryzen-3-4300g-socket-am4-processor-unlocked-wraith-stealth-boxed.pdf"
+              }
+            ]
+          },
+          "camera": {
+            "position": [0.12, 0.135, 0.09],
+            "target": [0.004, 0.018, -0.042],
+            "duration": 0.85
+          },
+          "state": {
+            "isolatedSlot": "motherboard",
+            "cpuDemoPose": "assembled",
+            "safetySafe": true,
+            "cables": {
+              "cable-cpu-fan": { "connected": true, "visible": true }
+            },
+            "highlights": []
+          },
+          "actions": [
+            { "type": "disconnect-cable", "cableId": "cable-cpu-fan", "side": "to", "duration": 0.65 },
+            { "type": "cpu-demo-pose", "state": "cooler-lifted", "delay": 0.2, "duration": 1.05 },
+            { "type": "camera", "camera": { "position": [-0.082, 0.108, -0.108], "target": [0.002, 0.024, -0.042], "duration": 0.85 } },
+            { "type": "cpu-demo-pose", "state": "cpu-lifted", "duration": 1.05 },
+            { "type": "wait", "duration": 1.2 },
+            { "type": "camera", "camera": { "position": [0.072, 0.102, 0.042], "target": [0.004, 0.014, -0.042], "duration": 0.85 } },
+            { "type": "cpu-demo-pose", "state": "paste-apply", "duration": 2.2 },
+            { "type": "wait", "duration": 1.1 },
+            { "type": "camera", "camera": { "position": [0.062, 0.094, 0.032], "target": [0.004, 0.012, -0.042], "duration": 0.75 } },
+            { "type": "cpu-demo-pose", "state": "paste-closeup", "duration": 2.1 },
+            { "type": "wait", "duration": 1.2 },
+            { "type": "cpu-demo-pose", "state": "assembled", "duration": 1.05 },
+            { "type": "connect-cable", "cableId": "cable-cpu-fan", "side": "to", "delay": 0.15, "duration": 0.7 },
+            { "type": "camera", "camera": { "position": [0.125, 0.14, 0.09], "target": [0.004, 0.024, -0.042], "duration": 0.8 } }
+          ],
+          "widget": {
+            "kind": "cpu-demo-controls"
+          }
+        },
+        {
+          "id": "3.7",
+          "number": "3.7",
+          "title": "Moederbord — DDR4 DIMM-slots & vergrendeling",
+          "summary": "Twee 288-pins geheugenslots (DDR4_A1 & DDR4_B1), klemmen en asymmetrisch nokje",
+          "body": [
+            "Twee 288-pins DDR4 DIMM-slots (DDR4_A1 en DDR4_B1) verbinden het werkgeheugen rechtstreeks met de geheugencontroller van de CPU."
+          ],
+          "instructions": [
+            "Gebruik bij één enkele geheugenmodule het eerste slot (DDR4_A1); met twee identieke modules werkt het moederbord in Dual-Channel modus.",
+            "Bekijk de scharnierende vergrendelklemmen aan beide uiteinden van elk slot: open ze eerst voor je het werkgeheugen uitneemt of plaatst.",
+            "Zoek het asymmetrische dwarsnokje (4,4 mm uit het midden) in de gleuf dat foutief of omgekeerd plaatsen fysiek voorkomt."
+          ],
+          "assignment": {
+            "section": "Moederbord",
+            "tasks": [
+              {
+                "id": "task-mb-dimm",
+                "topic": "Aantal DIMM-slots en maximale totale RAM-capaciteit",
+                "hint": "Tel de DDR4-geheugenslots op het moederbord en zoek in de handleiding de maximale totale capaciteit (en het maximum per module) op.",
+                "datasheet": "mb-manual-a520m-s2h-e-1301.pdf"
+              }
+            ]
+          },
+          "camera": {
+            "focusSlot": "motherboard",
+            "inspectPointId": "dimm-slots",
+            "duration": 0.85
+          },
+          "state": {
+            "isolatedSlot": "motherboard",
+            "cpuDemoPose": "assembled",
+            "safetySafe": true,
+            "cables": {
+              "cable-cpu-fan": { "connected": true, "visible": true }
+            },
+            "highlights": [
+              { "slot": "motherboard", "inspectPointId": "dimm-slots", "detailId": "dimm-a1", "label": "DDR4_A1 (slot 1)", "color": "#2563eb" },
+              { "slot": "motherboard", "inspectPointId": "dimm-slots", "detailId": "dimm-b1", "label": "DDR4_B1 (slot 2)", "color": "#0284c7" },
+              { "slot": "motherboard", "inspectPointId": "dimm-slots", "detailId": "dimm-latches", "label": "Vergrendelklemmen", "color": "#0d9488" },
+              { "slot": "motherboard", "inspectPointId": "dimm-slots", "detailId": "dimm-notch", "label": "Asymmetrisch nokje", "color": "#d97706" }
+            ]
+          }
+        },
+        {
+          "id": "3.8",
+          "number": "3.8",
+          "title": "Moederbord — Uitbreidingsslots (PCIe), GPU & M.2",
+          "summary": "Geïntegreerde GPU (APU) vs. aparte videokaart op PCIEX16, PCIEX1 en M2A_CPU",
+          "body": [
+            "Onze processor is een APU met ingebouwde Radeon grafische kern (iGPU), waardoor de moederbord-beelduitgangen werken zonder aparte GPU (videokaart)."
+          ],
+          "instructions": [
+            "Inspecteer het grote PCIEX16-slot (PCIe 3.0 x16, rechtstreeks aan de CPU) voor een eventuele aparte grafische kaart (bv. voor zware 3D-CAD of simulaties).",
+            "Bekijk de twee kortere PCIEX1-slots (PCIEX1_1 en PCIEX1_2 via de chipset) voor insteekkaarten zoals een extra netwerk-, Wi-Fi- of meetkaart.",
+            "Lokaliseer boven PCIEX16 het M2A_CPU-slot (M.2 Socket 3, M-key) en de drie M.2-afstandsbusjes (lengtes 42 / 60 / 80 mm) voor snelle NVMe- of SATA M.2-SSD's."
+          ],
+          "assignment": {
+            "section": "Moederbord",
+            "tasks": [
+              {
+                "id": "task-mb-pcie-m2",
+                "topic": "Aantal M.2-, PCIe x1- en PCIe x16-slots",
+                "hint": "Tel het M.2-slot (M2A_CPU), de korte PCIe x1-slots en het grote PCIe x16-slot op het bord en verifieer met de handleiding.",
+                "datasheet": "mb-manual-a520m-s2h-e-1301.pdf"
+              }
+            ]
+          },
+          "camera": {
+            "focusSlot": "motherboard",
+            "inspectPointId": "model-silkscreen",
+            "duration": 0.85
+          },
+          "state": {
+            "isolatedSlot": "motherboard",
+            "cpuDemoPose": "assembled",
+            "safetySafe": true,
+            "cables": {
+              "cable-cpu-fan": { "connected": true, "visible": true }
+            },
+            "highlights": [
+              { "slot": "motherboard", "inspectPointId": "model-silkscreen", "detailId": "pcie-x16", "label": "PCIEX16 (externe GPU)", "color": "#2563eb" },
+              { "slot": "motherboard", "inspectPointId": "model-silkscreen", "detailId": "pcie-x1-1", "label": "PCIEX1_1", "color": "#7c3aed" },
+              { "slot": "motherboard", "inspectPointId": "model-silkscreen", "detailId": "pcie-x1-2", "label": "PCIEX1_2", "color": "#7c3aed" },
+              { "slot": "motherboard", "inspectPointId": "model-silkscreen", "detailId": "m2a-cpu", "label": "M2A_CPU (M.2 NVMe/SATA)", "color": "#16a34a" },
+              { "slot": "motherboard", "inspectPointId": "model-silkscreen", "detailId": "m2-standoffs", "label": "M.2-busjes (42/60/80)", "color": "#d97706" }
+            ]
+          }
+        },
+        {
+          "id": "3.9",
+          "number": "3.9",
+          "title": "Moederbord — Chipset & SATA III opslagpoorten",
+          "summary": "AMD A520 systeemchipset en de 4 SATA III (6 Gbps) datapoorten",
+          "body": [
+            "Rechtsonder op het moederbord zit het zwarte aluminium koelblok van de systeemchipset (PCH), vlak naast de vier SATA III aansluitingen voor opslagstations."
+          ],
+          "instructions": [
+            "Bekijk de AMD A520 Chipset onder het zwarte koelblok: dit centrale verkeersknooppunt beheert de SATA-poorten, USB-controllers, PCIe x1-slots, netwerk en audio.",
+            "Inspecteer de vier SATA III poorten (SATA3 0 t.e.m. SATA3 3, tot 6 Gbps) met hun L-vormige sleuteling tegen omgekeerd insteken.",
+            "Merk op dat in onze labo-PC de 2,5\" SSD op SATA3 0 (de onderste poort) wordt aangesloten."
+          ],
+          "assignment": {
+            "section": "Moederbord",
+            "tasks": [
+              {
+                "id": "task-mb-chipset-sata",
+                "topic": "Chipset en aantal SATA III-poorten",
+                "hint": "Noteer de chipset en tel alle SATA III-aansluitingen (SATA3 0 t.e.m. SATA3 3) langs de rechterrand.",
+                "datasheet": "mb-manual-a520m-s2h-e-1301.pdf"
+              }
+            ]
+          },
+          "camera": {
+            "focusSlot": "motherboard",
+            "inspectPointId": "sata-chipset",
+            "duration": 0.85
+          },
+          "state": {
+            "isolatedSlot": "motherboard",
+            "cpuDemoPose": "assembled",
+            "safetySafe": true,
+            "cables": {
+              "cable-cpu-fan": { "connected": true, "visible": true }
+            },
+            "highlights": [
+              { "slot": "motherboard", "inspectPointId": "sata-chipset", "detailId": "a520-chipset", "label": "AMD A520 Chipset", "color": "#2563eb" },
+              { "slot": "motherboard", "inspectPointId": "sata-chipset", "detailId": "sata3-3", "label": "SATA3 3", "color": "#d97706" },
+              { "slot": "motherboard", "inspectPointId": "sata-chipset", "detailId": "sata3-2", "label": "SATA3 2", "color": "#d97706" },
+              { "slot": "motherboard", "inspectPointId": "sata-chipset", "detailId": "sata3-1", "label": "SATA3 1", "color": "#d97706" },
+              { "slot": "motherboard", "inspectPointId": "sata-chipset", "detailId": "sata3-0", "label": "SATA3 0 (labo-SSD)", "color": "#dc2626" }
+            ]
+          }
+        },
+        {
+          "id": "3.10",
+          "number": "3.10",
+          "title": "Moederbord — BIOS, CMOS-batterij & hoofd-IC's",
+          "summary": "UEFI-flashchip, CR2032-knoopcel en Super I/O-, LAN- en audiocontrollers",
+          "body": [
+            "Naast de grote slots en de chipset zitten op het moederbord enkele cruciale geïntegreerde schakelingen (IC's) en de knoopcelbatterij."
+          ],
+          "instructions": [
+            "Lokaliseer de M_BIOS SPI-flashchip (bevat de AMI UEFI BIOS-firmware voor de POST-zelftest) en de 3 V CR2032-knoopcelbatterij voor klok (RTC) en CMOS-instellingen.",
+            "Bekijk de iTE IT8688E Super I/O-chip die sensoren (temperaturen, spanningen, ventilatortoerentallen), PS/2 en de seriële COM-poort beheert.",
+            "Herken de Realtek RTL8111H Gigabit LAN-controller en de Realtek HD Audio-codec met de 4 gouden audiocondensatoren."
+          ],
+          "camera": {
+            "focusSlot": "motherboard",
+            "inspectPointId": "bios-chips",
+            "duration": 0.85
+          },
+          "state": {
+            "isolatedSlot": "motherboard",
+            "cpuDemoPose": "assembled",
+            "safetySafe": true,
+            "cables": {
+              "cable-cpu-fan": { "connected": true, "visible": true }
+            },
+            "highlights": [
+              { "slot": "motherboard", "inspectPointId": "bios-chips", "detailId": "m-bios", "label": "M_BIOS (UEFI Flash)", "color": "#2563eb" },
+              { "slot": "motherboard", "inspectPointId": "bios-chips", "detailId": "cmos-bat", "label": "CR2032-batterij", "color": "#d97706" },
+              { "slot": "motherboard", "inspectPointId": "bios-chips", "detailId": "ite-superio", "label": "iTE Super I/O", "color": "#0d9488" },
+              { "slot": "motherboard", "inspectPointId": "bios-chips", "detailId": "realtek-lan", "label": "Realtek GbE LAN", "color": "#0284c7" },
+              { "slot": "motherboard", "inspectPointId": "bios-chips", "detailId": "realtek-audio", "label": "Realtek HD Audio", "color": "#7c3aed" }
+            ]
+          }
+        },
+        {
+          "id": "3.11",
+          "number": "3.11",
+          "title": "Moederbord — Interne pinheaders onderaan",
+          "summary": "Alle 12 interne headers langs de onderrand (van F_AUDIO tot F_PANEL en F_U32)",
+          "body": [
+            "Langs de onderrand staan twaalf interne pinheaders voor voorpaneel, interne USB, verlichting, seriële communicatie en diagnose."
+          ],
+          "instructions": [
+            "Bekijk de drie headers die we in de labo-PC aansluiten: F_AUDIO (linksonder), F_PANEL (de 9-pins header voor de 4 losse front-panel jumpers) en F_U32 (19-pins USB 3.2 front).",
+            "Let op de ontbrekende sleutelpin (keying) bij o.a. F_AUDIO (pin 8), F_USB1/2 (pin 9), COM (pin 10) en F_PANEL (pin 10) zodat stekkers niet verkeerd om passen.",
+            "Herken langs de onderrand ook de overige headers (D_LED1 5V ARGB vs. LED_C 12V RGB, TPM, COM RS-232, F_USB1/2, SPEAKER, Chassis Intrusion en CLR_CMOS)."
+          ],
+          "tip": "Verwar D_LED1 (5 V, 3-pin) en LED_C (12 V, 4-pin) nooit met elkaar, en sluit CLR_CMOS enkel kort wanneer de PC volledig spanningsloos is.",
+          "assignment": {
+            "section": "Moederbord",
+            "tasks": [
+              {
+                "id": "task-mb-usb-totals",
+                "topic": "Aantal USB 2.0- en USB 3.2-poorten: achteraan én totaal incl. interne headers",
+                "hint": "Tel de poorten op het achterpaneel op bij de interne headers onderaan (F_USB1/2 voor USB 2.0 en F_U32 voor USB 3.2 — elke header ondersteunt twee poorten) en controleer je totaal in de handleiding.",
+                "datasheet": "mb-manual-a520m-s2h-e-1301.pdf"
+              }
+            ]
+          },
+          "camera": {
+            "focusSlot": "motherboard",
+            "inspectPointId": "front-headers",
+            "duration": 0.85
+          },
+          "state": {
+            "isolatedSlot": "motherboard",
+            "cpuDemoPose": "assembled",
+            "safetySafe": true,
+            "cables": {
+              "cable-cpu-fan": { "connected": true, "visible": true }
+            },
+            "highlights": [
+              { "slot": "motherboard", "inspectPointId": "front-headers", "detailId": "f-audio", "label": "F_AUDIO", "color": "#0d9488" },
+              { "slot": "motherboard", "inspectPointId": "front-headers", "detailId": "d-led1", "label": "D_LED1 (5V)", "color": "#7c3aed" },
+              { "slot": "motherboard", "inspectPointId": "front-headers", "detailId": "led-c", "label": "LED_C (12V)", "color": "#9333ea" },
+              { "slot": "motherboard", "inspectPointId": "front-headers", "detailId": "tpm", "label": "TPM", "color": "#64748b" },
+              { "slot": "motherboard", "inspectPointId": "front-headers", "detailId": "com", "label": "COM (RS-232)", "color": "#475569" },
+              { "slot": "motherboard", "inspectPointId": "front-headers", "detailId": "f-usb2", "label": "F_USB2 (2× USB 2.0)", "color": "#0284c7" },
+              { "slot": "motherboard", "inspectPointId": "front-headers", "detailId": "f-usb1", "label": "F_USB1 (2× USB 2.0)", "color": "#0284c7" },
+              { "slot": "motherboard", "inspectPointId": "front-headers", "detailId": "speaker", "label": "SPEAKER", "color": "#d97706" },
+              { "slot": "motherboard", "inspectPointId": "front-headers", "detailId": "ci", "label": "CI", "color": "#64748b" },
+              { "slot": "motherboard", "inspectPointId": "front-headers", "detailId": "clr-cmos", "label": "CLR_CMOS", "color": "#b91c1c" },
+              { "slot": "motherboard", "inspectPointId": "front-headers", "detailId": "f-panel", "label": "F_PANEL (9-pin)", "color": "#dc2626" },
+              { "slot": "motherboard", "inspectPointId": "front-headers", "detailId": "f-u32", "label": "F_U32 (2× USB 3.2)", "color": "#2563eb" }
+            ]
+          }
+        },
+        {
+          "id": "3.12",
+          "number": "3.12",
+          "title": "Werkgeheugen (RAM): typeplaatje, SPD/XMP & inkeping",
+          "summary": "{{part.ram.name}} — capaciteit, kloksnelheden, DRAM-chips en 288-pin contactstrip",
+          "body": [
+            "Op de uitgenomen geheugenmodule bestudeer je zowel het typeplaatje en de BGA-geheugenchips als de mechanische bescherming tegen foutief plaatsen."
+          ],
+          "instructions": [
+            "Lees op het witte typeplaatje de modelcode (F4-3200C16S-8GIS), het type (DDR4 UDIMM) en de capaciteit (8 GB) af voor je inventaris.",
+            "Onderscheid de standaard JEDEC SPD-basissnelheid en -spanning (zonder BIOS-aanpassing) van het snellere XMP-profiel en bekijk de 8 BGA DRAM-chips.",
+            "Inspecteer onderaan de 288 vergulde contactvingers en de asymmetrische DDR4-inkeping (4,4 mm uit het midden)."
+          ],
+          "tip": "Houd werkgeheugen altijd enkel aan de korte zijkanten vast (raak de vergulde contactvingers niet aan).",
+          "assignment": {
+            "section": "Werkgeheugen (RAM)",
+            "photos": [
+              {
+                "id": "photo-ram",
+                "title": "Foto van de geheugenmodule met leesbaar etiket",
+                "criteria": "De geheugenmodule met het etiket (typeaanduiding) scherp en leesbaar in beeld. De module mag op het moederbord blijven zitten of op de werktafel liggen zolang het etiket leesbaar is.",
+                "labOnly": true,
+                "blocksProgress": true
+              }
+            ],
+            "tasks": [
+              {
+                "id": "task-ram-identity",
+                "topic": "Merk, model, DDR-type en capaciteit",
+                "hint": "Lees merk, exact modelnummer, DDR-generatie en capaciteit (GB) af van het etiket.",
+                "datasheet": "gskill-aegis-8gb.pdf"
+              },
+              {
+                "id": "task-ram-spd",
+                "topic": "Standaard snelheid en spanning (JEDEC SPD, niet XMP!)",
+                "hint": "Zoek in de datasheet de standaard SPD-snelheid (MT/s) en standaard spanning (V) op — verwar die niet met het hogere XMP-profiel op het etiket.",
+                "datasheet": "gskill-aegis-8gb.pdf"
+              },
+              {
+                "id": "task-ram-max-mb",
+                "topic": "Maximaal te installeren werkgeheugen op dit moederbord",
+                "hint": "Verifieer hoeveel GB RAM de Gigabyte A520M S2H maximaal ondersteunt (totaal en per DIMM-slot).",
+                "datasheet": "mb-manual-a520m-s2h-e-1301.pdf"
+              }
+            ]
+          },
+          "camera": {
+            "focusSlot": "ram",
+            "inspectPointId": "ram-sticker",
+            "duration": 0.8
+          },
+          "state": {
+            "isolatedSlot": "ram",
+            "cpuDemoPose": "assembled",
+            "safetySafe": true,
+            "highlights": [
+              { "slot": "ram", "inspectPointId": "ram-sticker", "detailId": "ram-model", "label": "Typeplaatje & SPD/XMP", "color": "#2563eb" },
+              { "slot": "ram", "inspectPointId": "ram-sticker", "detailId": "ram-dram-ics", "label": "8× BGA DRAM-chips", "color": "#0d9488" },
+              { "slot": "ram", "inspectPointId": "ram-notch", "detailId": "ram-key-notch", "label": "Asymmetrische DDR4-inkeping", "color": "#d97706" },
+              { "slot": "ram", "inspectPointId": "ram-notch", "detailId": "ram-gold-fingers", "label": "288-pin contacten", "color": "#ca8a04" }
+            ]
+          }
+        },
+        {
+          "id": "3.13",
+          "number": "3.13",
+          "title": "Opslagschijf (SSD): vormfactoren, SATA III & typeplaatje",
+          "summary": "{{part.storage.name}} — 2,5\" SSD vergeleken met M.2 en 3,5\" HDD",
+          "body": [
+            "Stille 2,5\" SATA III SSD zonder bewegende delen. Onderscheid altijd de fysieke vormfactor (M.2, 2,5\", 3,5\") van het dataprotocol (SATA III vs. PCIe NVMe)."
+          ],
+          "instructions": [
+            "Vergelijk in het vormfactor-overzicht de drie formaten (M.2, 2,5\" SSD en 3,5\" HDD) en hun typische snelheidsorde.",
+            "Inspecteer aan de kopse kant de brede 15-pin SATA-voedingsconnector (+5 V) naast de smalle 7-pin SATA III dataconnector, elk met een L-vormige sleuteling.",
+            "Draai de SSD om in 3D om artikelnummer 3812430, EAN-code, voedingsspanning, duurzaamheid (60 TBW) en de M3-montagegaten (SFF-8201) te bekijken."
+          ],
+          "tip": "Let bij het fotograferen op een scherpe focus op het etiket zodat merk, capaciteit en vormfactor goed te lezen zijn.",
+          "assignment": {
+            "section": "Opslagschijf (SSD)",
+            "photos": [
+              {
+                "id": "photo-ssd",
+                "title": "Foto van de opslagschijf met leesbaar etiket",
+                "criteria": "De schijf met het etiket naar boven zodat merk, capaciteit en vormfactor leesbaar zijn (de SATA-aansluiting mag mee in beeld).",
+                "labOnly": true,
+                "blocksProgress": true
+              }
+            ],
+            "tasks": [
+              {
+                "id": "task-ssd-identity",
+                "topic": "Merk, capaciteit, type (SSD), protocol (SATA III) en vormfactor (2,5\")",
+                "hint": "Lees merk, capaciteit en vormfactor af op de schijf en noteer het type opslag en het SATA III-dataprotocol.",
+                "datasheet": "ssd-intern-25-top.pdf"
+              },
+              {
+                "id": "task-ssd-speeds",
+                "topic": "Maximale lees- en schrijfsnelheid",
+                "hint": "Zoek de opgegeven sequentiële lees- en schrijfsnelheid (MB/s) voor deze 128 GB-uitvoering op in de datasheet.",
+                "datasheet": "ssd-intern-25-top.pdf"
+              }
+            ]
+          },
+          "camera": {
+            "focusSlot": "storage",
+            "inspectPointId": "ssd-top",
+            "duration": 0.8
+          },
+          "state": {
+            "isolatedSlot": "storage",
+            "cpuDemoPose": "assembled",
+            "safetySafe": true,
+            "highlights": [
+              { "slot": "storage", "inspectPointId": "ssd-connectors", "detailId": "ssd-sata-power", "label": "SATA-voeding (15-pin)", "color": "#d97706" },
+              { "slot": "storage", "inspectPointId": "ssd-connectors", "detailId": "ssd-sata-data", "label": "SATA III data (7-pin)", "color": "#16a34a" }
+            ]
+          },
+          "widget": {
+            "kind": "storage-formfactors"
+          }
+        },
+        {
+          "id": "3.14",
+          "number": "3.14",
+          "title": "Alle kabels & aansluitingen (overzicht)",
+          "summary": "Volledig overzicht van de 12 interne en 3 externe kabels in onze labo-PC",
+          "body": [
+            "Overzicht van alle 15 interne en externe kabels vóór herassemblage (beide zijpanelen zijn weggelaten voor vrij zicht)."
+          ],
+          "instructions": [
+            "Klik op een kabel in de kabelcatalogus — of rechtstreeks in 3D — om meteen op die connector in te zoomen.",
+            "Let bij de voedingskabels op de samengeklikte ATX 20+4-pin (▶◀), de aparte 4+4-pin ATX_12V voor de CPU en de brede 15-pin SATA-voeding.",
+            "Bekijk het verschil tussen de 4 losse F_PANEL-jumpers (2× LED met +/- polariteit en 2× drukknop), de 19-pin F_U32, F_AUDIO en de drie externe kabels (IEC C13 blijft los tot na de controle door de lector)."
+          ],
+          "tip": "Klik op 'Overzicht' in de kabelkaart om weer uit te zoomen naar de volledige open behuizing.",
+          "camera": {
+            "position": [0.12, 0.34, 0.96],
+            "target": [-0.08, 0.21, -0.02],
+            "duration": 0.9
+          },
+          "state": {
+            "isolatedSlot": null,
+            "cpuDemoPose": "assembled",
+            "safetySafe": true,
+            "switches": { "psu:io_switch_paddle": "off" },
+            "leds": { "case:case_front_io_power_led": "off" },
+            "screens": { "monitor": "off" },
+            "latches": {
+              "motherboard:mount_dimm_a1": "closed",
+              "motherboard:mount_dimm_b1": "closed"
+            },
+            "parts": {
+              "case": { "placement": "installed" },
+              "panel-left": { "placement": "hidden" },
+              "panel-right": { "placement": "hidden" },
+              "psu": { "placement": "installed", "mountSlot": "case", "mountNode": "mount_psu" },
+              "motherboard": { "placement": "installed", "mountSlot": "case", "mountNode": "mount_motherboard" },
+              "storage": { "placement": "installed", "mountSlot": "case", "mountNode": "mount_ssd_rear" },
+              "ram": { "placement": "installed", "mountSlot": "motherboard", "mountNode": "mount_dimm_a1" },
+              "monitor": { "placement": "installed" },
+              "keyboard": { "placement": "installed" },
+              "screwdriver": { "placement": "hidden" },
+              "thermal-paste": { "placement": "hidden" },
+              "power-outlet": { "placement": "installed" }
+            },
+            "cables": {
+              "cable-cpu-fan": { "connected": true, "visible": true },
+              "cable-sata-data": { "connected": true, "fromConnected": true, "toConnected": true, "visible": true },
+              "cable-psu-atx24": { "connected": true, "splitJoined": true, "visible": true },
+              "cable-psu-atx12v": { "connected": true, "visible": true },
+              "cable-psu-sata-power": { "connected": true, "visible": true },
+              "cable-fpanel-pled": { "connected": true, "visible": true },
+              "cable-fpanel-pw": { "connected": true, "visible": true },
+              "cable-fpanel-hdd": { "connected": true, "visible": true },
+              "cable-fpanel-res": { "connected": true, "visible": true },
+              "cable-case-fu32": { "connected": true, "visible": true },
+              "cable-case-faudio": { "connected": true, "visible": true },
+              "cable-case-rear-fan": { "connected": true, "visible": true },
+              "cable-ext-ac-mains": { "connected": false, "visible": true },
+              "cable-ext-hdmi": { "connected": true, "fromConnected": true, "toConnected": true, "visible": true },
+              "cable-ext-usb-kb": { "connected": true, "visible": true }
+            },
+            "highlights": []
+          },
+          "widget": {
+            "kind": "cable-catalog",
+            "title": "Alle 15 kabels & aansluitingen",
+            "note": "De 230 VAC netspanningskabel (IEC C13) ligt bewust nog los naast de voeding omdat de kast geopend is.",
+            "groups": [
+              {
+                "title": "Voedingskabels (vanaf de PSU)",
+                "items": [
+                  {
+                    "cableId": "cable-psu-atx24",
+                    "summary": "Hoofdvoeding van het moederbord (+3,3 V, +5 V, +12 V en +5 VSB). Bestaat uit een 20-pin en 4-pin deel die je eerst samenklikt (pijltjes ▶◀) voor je ze recht op ATX 24-pin drukt."
+                  },
+                  {
+                    "cableId": "cable-psu-atx12v",
+                    "summary": "Aparte 12 V-voeding (4+4-pin) linksboven op het moederbord voor de VRM's van de processor. Vaakst vergeten kabel: zonder deze stekker start de PC niet op."
+                  },
+                  {
+                    "cableId": "cable-psu-sata-power",
+                    "summary": "Brede 15-pins SATA-voedingskabel met L-vormige inkeping. Voorziet de 2,5\" Intenso SSD achter de moederbordplaat van +5 V gelijkspanning."
+                  }
+                ]
+              },
+              {
+                "title": "Data- & ventilatorkabels (intern)",
+                "items": [
+                  {
+                    "cableId": "cable-cpu-fan",
+                    "summary": "4-pins PWM-kabel van de Wraith Stealth processorkoeler naar CPU_FAN. Het moederbord bewaakt hier het toerental; blijft in het fysieke labo aangesloten."
+                  },
+                  {
+                    "cableId": "cable-case-rear-fan",
+                    "summary": "Kabel van de achterste 120 mm uitblaasventilator van de Sharkoon S1000 naar SYS_FAN1 (of SYS_FAN2) — nooit op CPU_FAN."
+                  },
+                  {
+                    "cableId": "cable-sata-data",
+                    "summary": "Rode platte 7-pins SATA III datakabel (tot 6 Gbps) met L-sleuteling tussen de 2,5\" SSD en SATA3 0 rechtsonder op het moederbord."
+                  }
+                ]
+              },
+              {
+                "title": "Front-panel kabels (behuizing → moederbord)",
+                "items": [
+                  {
+                    "cableId": "cable-fpanel-pled",
+                    "summary": "Blauwe 2-pin jumper voor de aan/uit-LED op het voorpaneel: F_PANEL pin 2 (PLED+) en pin 4 (PLED-). Polariteit (+ / -) moet kloppen!"
+                  },
+                  {
+                    "cableId": "cable-fpanel-pw",
+                    "summary": "Groene 2-pin jumper voor de aan/uit-drukknop op het voorpaneel: F_PANEL pin 6 (PW+) en pin 8 (PW-). Zonder deze jumper reageert de aan/uit-knop niet."
+                  },
+                  {
+                    "cableId": "cable-fpanel-hdd",
+                    "summary": "Rode 2-pin jumper voor de schijfactiviteits-LED op het voorpaneel: F_PANEL pin 1 (HD+) en pin 3 (HD-). Let strikt op de + / - polariteit!"
+                  },
+                  {
+                    "cableId": "cable-fpanel-res",
+                    "summary": "Oranje 2-pin jumper voor de reset-drukknop op het voorpaneel: F_PANEL pin 5 (RES-) en pin 7 (RES+), links van de ongebruikte pin 9 (NC)."
+                  },
+                  {
+                    "cableId": "cable-case-fu32",
+                    "summary": "Dikke blauwe 19-pins kabel (pin 20 ontbreekt + sleutelnokje) die de twee USB 3.0 poorten op het voorpaneel verbindt met F_U32."
+                  },
+                  {
+                    "cableId": "cable-case-faudio",
+                    "summary": "9-pins HD Audio kabel (pin 8 geblokkeerd) die de koptelefoon- en microfoonaansluitingen vooraan op de behuizing verbindt met F_AUDIO."
+                  }
+                ]
+              },
+              {
+                "title": "Externe aansluitkabels",
+                "items": [
+                  {
+                    "cableId": "cable-ext-ac-mains",
+                    "summary": "3-aderige 230 VAC netspanningskabel (IEC C13 met randaarding PE) tussen stopcontact en IEC C14 op de voeding. Pas aansluiten na goedkeuring door de lector!"
+                  },
+                  {
+                    "cableId": "cable-ext-hdmi",
+                    "summary": "Digitale HDMI-beeldschermkabel tussen het 24\" laboscherm en de HDMI 2.1 poort op het achterpaneel (Rear I/O) van het moederbord."
+                  },
+                  {
+                    "cableId": "cable-ext-usb-kb",
+                    "summary": "USB Type-A kabel van het AZERTY-labotoetsenbord naar één van de USB-poorten op het achterpaneel (Rear I/O)."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "3.15",
+          "number": "3.15",
+          "title": "Inventarisatie & foto's voor je verslag",
+          "summary": "Volledige merk- en modelcodes voor Opdracht Inventaris",
+          "body": [
+            "Controleer vóór de herassemblage (Fase 4) of je alle 7 verplichte labofoto's hebt genomen."
+          ],
+          "instructions": [
+            "Check eerst de 7 verplichte labofoto's in de checklist: zodra de kast dicht zit kan je geen detailfoto's van typeplaatjes meer nemen.",
+            "De verslag- en datasheetpunten werk je nu of thuis met de datasheets af — je vinkjes blijven bewaard.",
+            "Ontbreekt er iets? Klik op de stapknop naast een item om er direct in 3D heen te springen."
+          ],
+          "tip": "Zodra alle 7 verplichte labofoto's op je toestel staan en leesbaar zijn, ben je klaar om de computer in Fase 4 opnieuw te assembleren.",
+          "camera": {
+            "position": [0.14, 0.86, 1.18],
+            "target": [-0.04, 0.08, -0.04],
+            "duration": 0.85
+          },
+          "state": {
+            "isolatedSlot": null,
+            "cpuDemoPose": "assembled",
+            "safetySafe": true,
+            "switches": { "psu:io_switch_paddle": "off" },
+            "leds": { "case:case_front_io_power_led": "off" },
+            "screens": { "monitor": "off" },
+            "highlights": [],
+            "parts": {
+              "case": { "placement": "workbench" },
+              "panel-left": { "placement": "workbench" },
+              "panel-right": { "placement": "workbench" },
+              "psu": { "placement": "workbench" },
+              "motherboard": { "placement": "workbench" },
+              "storage": { "placement": "workbench" },
+              "ram": { "placement": "workbench" },
+              "monitor": { "placement": "installed" },
+              "keyboard": { "placement": "installed" },
+              "screwdriver": { "placement": "workbench" },
+              "thermal-paste": { "placement": "hidden" },
+              "power-outlet": { "placement": "installed" }
+            },
+            "cables": {
+              "cable-cpu-fan": { "connected": true, "visible": true },
+              "cable-sata-data": { "connected": false, "fromConnected": false, "toConnected": false, "visible": false },
+              "cable-psu-atx24": { "connected": false, "visible": false },
+              "cable-psu-atx12v": { "connected": false, "visible": false },
+              "cable-psu-sata-power": { "connected": false, "visible": false },
+              "cable-fpanel-pled": { "connected": false, "visible": false },
+              "cable-fpanel-pw": { "connected": false, "visible": false },
+              "cable-fpanel-hdd": { "connected": false, "visible": false },
+              "cable-fpanel-res": { "connected": false, "visible": false },
+              "cable-case-fu32": { "connected": false, "visible": false },
+              "cable-case-faudio": { "connected": false, "visible": false },
+              "cable-case-rear-fan": { "connected": false, "visible": false },
+              "cable-ext-ac-mains": { "connected": false, "visible": true },
+              "cable-ext-hdmi": { "connected": false, "fromConnected": false, "toConnected": false, "visible": true },
+              "cable-ext-usb-kb": { "connected": false, "visible": true }
+            }
+          },
+          "widget": {
+            "kind": "assignment-summary",
+            "title": "Overzicht Opdracht Inventaris",
+            "photoHeading": "1. Labo-fotocheck vóór herassemblage",
+            "taskHeading": "2. Verslag- & datasheetchecklist per onderdeel",
+            "note": "Je voortgang wordt automatisch in je browser bewaard. Klik op een stapknop naast een item om meteen naar die 3D-stap te springen."
+          }
+        }
+      ]
+    },
+    {
+      "id": "fase-4-herassemblage",
+      "number": 4,
+      "title": "Fase 4 — Assemblage",
+      "shortTitle": "4. Assemblage",
+      "steps": [
+        {
+          "id": "4.1",
+          "number": "4.1",
+          "title": "Voeding (PSU) terugplaatsen in de voedingstunnel",
+          "summary": "Vanaf de open rechterzijde inschuiven (ventilator omlaag) en 4 vijzen vastzetten",
+          "banner": {
+            "kind": "safety",
+            "title": "Netspanning blijft los!",
+            "text": "Controleer dat de I/O-schakelaar op stand 0 staat en sluit de 230 VAC netspanningskabel tijdens de volledige herassemblage nog NIET aan."
+          },
+          "body": [
+            "We bouwen de computer nu in omgekeerde volgorde terug op en starten met de voeding onderaan in de behuizing."
+          ],
+          "instructions": [
+            "Plaats de voeding met de 120 mm aanzuigventilator omlaag (boven het bodemstoffilter) voor de open rechterzijde van de voedingstunnel.",
+            "Schuif de voeding recht in de tunnel tot ze vlak tegen de achterwand aansluit.",
+            "Lijn de vier asymmetrische #6-32 schroefgaten uit en draai alle vier vijzen stevig vast."
+          ],
+          "camera": {
+            "position": [-0.36, 0.24, -0.60],
+            "target": [-0.14, 0.07, -0.04],
+            "duration": 0.85
+          },
+          "prepState": {
+            "isolatedSlot": null,
+            "safetySafe": true,
+            "switches": { "psu:io_switch_paddle": "off" },
+            "fasteners": {
+              "panel-left:panel_left_thumbscrew_top": "loosened",
+              "panel-left:panel_left_thumbscrew_bot": "loosened",
+              "panel-right:panel_right_thumbscrew_top": "loosened",
+              "panel-right:panel_right_thumbscrew_bot": "loosened"
+            },
+            "parts": {
+              "case": { "placement": "installed" },
+              "panel-left": { "placement": "pose", "pose": { "position": [0.49, 0.014, -0.06], "rotationDeg": [-90, 0, 0] } },
+              "panel-right": { "placement": "pose", "pose": { "position": [0.49, 0.193, -0.34], "rotationDeg": [0, 0, 0] } },
+              "psu": { "placement": "pose", "pose": { "position": [-0.155, 0.024, -0.20], "rotationDeg": [0, 0, 0] } },
+              "motherboard": { "placement": "pose", "pose": { "position": [0.02, 0.002, 0.28], "rotationDeg": [0, 0, 0] } },
+              "storage": { "placement": "pose", "pose": { "position": [0.30, 0.002, 0.36], "rotationDeg": [0, 0, 0] } },
+              "ram": { "placement": "pose", "pose": { "position": [0.22, 0.003, 0.28], "rotationDeg": [0, 0, 90] } },
+              "screwdriver": { "placement": "pose", "pose": { "position": [0.38, 0.015, 0.18], "rotationDeg": [90, 0, -25] } }
+            },
+            "cables": {
+              "cable-cpu-fan": { "connected": true, "visible": true },
+              "cable-psu-atx24": { "connected": false, "splitJoined": false, "visible": false },
+              "cable-psu-atx12v": { "connected": false, "visible": false },
+              "cable-psu-sata-power": { "connected": false, "visible": false },
+              "cable-sata-data": { "connected": false, "fromConnected": false, "toConnected": false, "visible": false },
+              "cable-fpanel-pled": { "connected": false, "visible": false },
+              "cable-fpanel-pw": { "connected": false, "visible": false },
+              "cable-fpanel-hdd": { "connected": false, "visible": false },
+              "cable-fpanel-res": { "connected": false, "visible": false },
+              "cable-case-fu32": { "connected": false, "visible": false },
+              "cable-case-faudio": { "connected": false, "visible": false },
+              "cable-case-rear-fan": { "connected": false, "visible": false }
+            }
+          },
+          "state": {
+            "isolatedSlot": null,
+            "safetySafe": true,
+            "switches": { "psu:io_switch_paddle": "off" },
+            "parts": {
+              "case": { "placement": "installed" },
+              "panel-left": { "placement": "pose", "pose": { "position": [0.49, 0.014, -0.06], "rotationDeg": [-90, 0, 0] } },
+              "panel-right": { "placement": "pose", "pose": { "position": [0.49, 0.193, -0.34], "rotationDeg": [0, 0, 0] } },
+              "psu": { "placement": "installed", "mountSlot": "case", "mountNode": "mount_psu" },
+              "motherboard": { "placement": "pose", "pose": { "position": [0.02, 0.002, 0.28], "rotationDeg": [0, 0, 0] } },
+              "storage": { "placement": "pose", "pose": { "position": [0.30, 0.002, 0.36], "rotationDeg": [0, 0, 0] } },
+              "ram": { "placement": "pose", "pose": { "position": [0.22, 0.003, 0.28], "rotationDeg": [0, 0, 90] } },
+              "screwdriver": { "placement": "pose", "pose": { "position": [0.38, 0.015, 0.18], "rotationDeg": [90, 0, -25] } }
+            },
+            "cables": {
+              "cable-cpu-fan": { "connected": true, "visible": true },
+              "cable-psu-atx24": { "connected": false, "splitJoined": false, "visible": true },
+              "cable-psu-atx12v": { "connected": false, "visible": true },
+              "cable-psu-sata-power": { "connected": false, "visible": true },
+              "cable-sata-data": { "connected": false, "fromConnected": false, "toConnected": false, "visible": true },
+              "cable-fpanel-pled": { "connected": false, "visible": true },
+              "cable-fpanel-pw": { "connected": false, "visible": true },
+              "cable-fpanel-hdd": { "connected": false, "visible": true },
+              "cable-fpanel-res": { "connected": false, "visible": true },
+              "cable-case-fu32": { "connected": false, "visible": true },
+              "cable-case-faudio": { "connected": false, "visible": true },
+              "cable-case-rear-fan": { "connected": false, "visible": true }
+            }
+          },
+          "actions": [
+            { "type": "move-part", "slot": "psu", "placement": "installed", "mountSlot": "case", "mountNode": "mount_psu", "duration": 1.35 },
+            { "type": "camera", "camera": { "position": [-0.54, 0.15, -0.26], "target": [-0.21, 0.065, 0.01], "duration": 0.85 }, "delay": 0.2 },
+            {
+              "type": "screwdriver",
+              "toolSlot": "screwdriver",
+              "slot": "psu",
+              "direction": "tighten",
+              "screwOffsets": [
+                [-0.072, 0.006, -0.069],
+                [-0.072, 0.006, 0.069],
+                [-0.072, 0.080, 0.069],
+                [-0.072, 0.064, -0.069]
+              ],
+              "duration": 1.5
+            }
+          ]
+        },
+        {
+          "id": "4.2",
+          "number": "4.2",
+          "title": "Moederbord terugplaatsen op de afstandsbusjes",
+          "summary": "Achterpaneel uitlijnen en 6 M3-vijzen vastdraaien op de messing standoffs",
+          "body": [
+            "Plaats het moederbord terug op de zes messing afstandsbusjes (standoffs) in de behuizing."
+          ],
+          "instructions": [
+            "Controleer dat geen enkele losse kabel onder het moederbord gekneld zit.",
+            "Lijn het achterpaneel (Rear I/O) netjes uit in de uitsparing achteraan zodat alle zes schroefgaten boven de messing standoffs vallen.",
+            "Draai alle zes M3-vijzen handvast (niet forceren!)."
+          ],
+          "tip": "De messing standoffs houden de soldeerpunten op de achterkant van het moederbord elektrisch geïsoleerd van de stalen kast zodat er geen kortsluiting ontstaat.",
+          "camera": {
+            "position": [0.20, 0.34, 0.68],
+            "target": [-0.05, 0.22, -0.01],
+            "duration": 0.85
+          },
+          "state": {
+            "parts": {
+              "motherboard": { "placement": "installed", "mountSlot": "case", "mountNode": "mount_motherboard" },
+              "screwdriver": { "placement": "pose", "pose": { "position": [0.38, 0.015, 0.18], "rotationDeg": [90, 0, -25] } }
+            }
+          },
+          "actions": [
+            { "type": "move-part", "slot": "motherboard", "placement": "installed", "mountSlot": "case", "mountNode": "mount_motherboard", "duration": 1.25 },
+            {
+              "type": "screwdriver",
+              "toolSlot": "screwdriver",
+              "slot": "motherboard",
+              "direction": "tighten",
+              "screwOffsets": [
+                [-0.076, 0.002, -0.112],
+                [0.068, 0.002, -0.112],
+                [-0.086, 0.002, 0.042],
+                [0.065, 0.002, 0.042],
+                [-0.093, 0.002, 0.112],
+                [0.065, 0.002, 0.103]
+              ],
+              "delay": 0.2,
+              "duration": 1.85
+            }
+          ]
+        },
+        {
+          "id": "4.3",
+          "number": "4.3",
+          "title": "Opslagschijf (SSD) terugplaatsen",
+          "summary": "2,5\"-SSD monteren op de beugel achter de moederbordplaat",
+          "body": [
+            "Monteer de 2,5\"-SSD opnieuw op de montagebeugel aan de rechterzijde van de behuizing."
+          ],
+          "instructions": [
+            "Positioneer de SSD met de SATA-aansluitingen naar onderen richting de kabelgoot.",
+            "Schuif de SSD netjes op de montagebeugel achter de moederbordplaat.",
+            "Zet de bevestigingsvijs terug vast zodat de schijf stevig op haar plaats zit."
+          ],
+          "camera": {
+            "position": [-0.18, 0.25, -0.54],
+            "target": [-0.10, 0.16, -0.08],
+            "duration": 0.85
+          },
+          "state": {
+            "parts": {
+              "storage": { "placement": "installed", "mountSlot": "case", "mountNode": "mount_ssd_rear" },
+              "screwdriver": { "placement": "pose", "pose": { "position": [0.38, 0.015, 0.18], "rotationDeg": [90, 0, -25] } }
+            }
+          },
+          "actions": [
+            { "type": "move-part", "slot": "storage", "placement": "installed", "mountSlot": "case", "mountNode": "mount_ssd_rear", "duration": 1.15 },
+            {
+              "type": "screwdriver",
+              "toolSlot": "screwdriver",
+              "slot": "storage",
+              "direction": "tighten",
+              "screwOffsets": [[0, 0.012, -0.045]],
+              "delay": 0.2,
+              "duration": 0.85
+            }
+          ]
+        },
+        {
+          "id": "4.4",
+          "number": "4.4",
+          "title": "Werkgeheugen (RAM) recht omlaag plaatsen in DDR4_A1",
+          "summary": "Inkeping uitlijnen, recht indrukken en beide klemmen laten vastklikken",
+          "body": [
+            "Plaats het werkgeheugen (RAM) terug in het eerste geheugenslot (DDR4_A1, dichtst bij de processor)."
+          ],
+          "instructions": [
+            "Controleer dat de grijze vergrendelklemmen aan beide uiteinden van DDR4_A1 open staan.",
+            "Lijn de asymmetrische DDR4-inkeping van de module exact uit met het nokje in het slot.",
+            "Positioneer de module recht voor het slot en druk ze recht en gelijkmatig naar binnen tot beide klemmen hoorbaar dichtklikken."
+          ],
+          "camera": {
+            "position": [0.16, 0.31, 0.38],
+            "target": [-0.04, 0.28, -0.03],
+            "duration": 0.85
+          },
+          "state": {
+            "parts": {
+              "ram": { "placement": "installed", "mountSlot": "motherboard", "mountNode": "mount_dimm_a1" }
+            },
+            "latches": {
+              "motherboard:mount_dimm_a1": "closed"
+            }
+          },
+          "actions": [
+            { "type": "set-latch", "slot": "motherboard", "node": "mount_dimm_a1", "state": "open", "duration": 0.45 },
+            { "type": "move-part", "slot": "ram", "placement": "installed", "mountSlot": "motherboard", "mountNode": "mount_dimm_a1", "delay": 0.25, "duration": 1.4 },
+            { "type": "set-latch", "slot": "motherboard", "node": "mount_dimm_a1", "state": "closed", "delay": 0.1, "duration": 0.5 }
+          ]
+        },
+        {
+          "id": "4.5",
+          "number": "4.5",
+          "title": "Hoofdvoeding (ATX 20+4-pin) samenklikken & aansluiten",
+          "summary": "Pijltjes ▶◀ in elkaar klikken en recht op de 24-pins ATX-header drukken",
+          "banner": {
+            "kind": "info",
+            "title": "Let op de 20+4-pin pijltjes (▶◀)",
+            "text": "De ATX-hoofdvoeding bestaat uit een 20-pin en een los 4-pin blokje. Klik eerst beide delen in elkaar tot de pijltjes (▶◀) naar elkaar wijzen voordat je de stekker op het moederbord drukt."
+          },
+          "body": [
+            "We sluiten nu de interne kabels één per één rustig aan. Start met de brede hoofdvoedingskabel."
+          ],
+          "instructions": [
+            "Breng de 20-pin en 4-pin delen naast elkaar en klik ze stevig in elkaar (pijltjes ▶◀ tegenover elkaar).",
+            "Lijn de vergrendelklem uit met het nokje aan de buitenzijde van de ATX-header rechts op het moederbord.",
+            "Druk de 24-pins stekker recht en diep aan tot de klem vastklikt."
+          ],
+          "camera": {
+            "position": [0.16, 0.31, 0.38],
+            "target": [-0.02, 0.28, -0.05],
+            "duration": 0.85
+          },
+          "state": {
+            "cables": {
+              "cable-psu-atx24": { "connected": true, "splitJoined": true, "visible": true }
+            }
+          },
+          "actions": [
+            { "type": "join-split-cable", "cableId": "cable-psu-atx24", "state": "joined", "duration": 0.7 },
+            { "type": "connect-cable", "cableId": "cable-psu-atx24", "side": "to", "delay": 0.3, "duration": 1.0 }
+          ]
+        },
+        {
+          "id": "4.6",
+          "number": "4.6",
+          "title": "CPU-voeding (ATX_12V 8-pin) aansluiten",
+          "summary": "De vaakst vergeten kabel: +12 V voeding linksboven op het moederbord",
+          "banner": {
+            "kind": "safety",
+            "title": "Vaakst vergeten kabel bij herassemblage!",
+            "text": "Zonder de 8-pins ATX_12V-kabel draaien de ventilatoren vaak wel, maar krijgt de processor geen +12 V en blijft het scherm zwart."
+          },
+          "body": [
+            "Sluit nu de 4+4-pins CPU-voedingskabel aan in de linkerbovenhoek van het moederbord."
+          ],
+          "instructions": [
+            "Leid de 8-pins CPU-voedingskabel netjes via de bovenste doorvoeropening naar de ATX_12V-header.",
+            "Controleer dat de vergrendelclip aan de juiste zijde zit.",
+            "Druk de stekker recht aan tot hij hoorbaar vastklikt."
+          ],
+          "camera": {
+            "position": [-0.02, 0.37, 0.36],
+            "target": [-0.16, 0.35, -0.05],
+            "duration": 0.85
+          },
+          "state": {
+            "highlights": [
+              { "slot": "motherboard", "inspectPointId": "power-fans", "detailId": "atx-12v-8pin", "label": "ATX_12V (8-pin)", "color": "#dc2626" }
+            ],
+            "cables": {
+              "cable-psu-atx12v": { "connected": true, "visible": true }
+            }
+          },
+          "actions": [
+            { "type": "connect-cable", "cableId": "cable-psu-atx12v", "side": "to", "duration": 1.0 }
+          ]
+        },
+        {
+          "id": "4.7",
+          "number": "4.7",
+          "title": "SATA-voedingskabel (15-pin) aansluiten op de SSD",
+          "summary": "Brede 15-pins SATA-voeding van de voeding aansluiten op de SSD",
+          "body": [
+            "Een 2,5\" SATA SSD heeft altijd twee aparte L-vormige kabels nodig. Sluit eerst de brede 15-pins voedingskabel aan."
+          ],
+          "instructions": [
+            "Lijn de L-vormige inkeping van de brede 15-pins SATA-voedingsstekker uit met de linker connector van de SSD.",
+            "Druk de stekker recht en stevig op de SSD zonder zijdelings te buigen.",
+            "Controleer dat de stekker vlak aansluit tegen het SSD-huis."
+          ],
+          "camera": {
+            "position": [-0.18, 0.23, -0.46],
+            "target": [-0.10, 0.15, -0.08],
+            "duration": 0.85
+          },
+          "state": {
+            "highlights": [],
+            "cables": {
+              "cable-psu-sata-power": { "connected": true, "visible": true }
+            }
+          },
+          "actions": [
+            { "type": "connect-cable", "cableId": "cable-psu-sata-power", "side": "to", "duration": 0.95 }
+          ]
+        },
+        {
+          "id": "4.8",
+          "number": "4.8",
+          "title": "SATA-datakabel (7-pin, rood) aansluiten tussen SSD en SATA3 0",
+          "summary": "Rode 7-pins SATA III datakabel verbinden met de SSD én met SATA3 0 op het moederbord",
+          "body": [
+            "Verbind nu de SSD met het moederbord via de platte rode 7-pins SATA III datakabel."
+          ],
+          "instructions": [
+            "Klik het ene uiteinde van de rode 7-pins SATA-datakabel recht vast op de rechter L-connector van de SSD.",
+            "Leid de kabel door de kabeldoorvoer naar de moederbordzijde.",
+            "Klik het andere uiteinde recht vast op poort SATA3 0 rechtsonder op het moederbord."
+          ],
+          "camera": {
+            "position": [-0.18, 0.23, -0.46],
+            "target": [-0.10, 0.15, -0.08],
+            "duration": 0.85
+          },
+          "state": {
+            "cables": {
+              "cable-sata-data": { "connected": true, "fromConnected": true, "toConnected": true, "visible": true }
+            }
+          },
+          "actions": [
+            { "type": "connect-cable", "cableId": "cable-sata-data", "side": "from", "duration": 0.85 },
+            { "type": "camera", "camera": { "position": [0.14, 0.22, 0.38], "target": [-0.03, 0.15, -0.05], "duration": 0.85 }, "delay": 0.2 },
+            { "type": "connect-cable", "cableId": "cable-sata-data", "side": "to", "delay": 0.15, "duration": 0.9 }
+          ]
+        },
+        {
+          "id": "4.9",
+          "number": "4.9",
+          "title": "Achterste kastventilator (SYS_FAN1) aansluiten & controle CPU_FAN",
+          "summary": "Kastventilator op SYS_FAN1 klikken en controleren dat CPU_FAN stevig vastzit",
+          "body": [
+            "Sluit de achterste 120 mm kastventilator aan en controleer meteen of de processorkoeler nog stevig op CPU_FAN zit."
+          ],
+          "instructions": [
+            "Klik de kabel van de achterste kastventilator recht op de SYS_FAN1-header links-midden op het moederbord.",
+            "Controleer dat de 4-pins kabel van de processorkoeler stevig op CPU_FAN rechtsboven zit (nooit op SYS_FAN!).",
+            "Zorg dat de ventilatorkabels niet in de buurt van de bladen hangen."
+          ],
+          "camera": {
+            "position": [-0.04, 0.28, 0.42],
+            "target": [-0.12, 0.25, -0.05],
+            "duration": 0.85
+          },
+          "state": {
+            "highlights": [
+              { "slot": "motherboard", "inspectPointId": "power-fans", "detailId": "cpu-fan", "label": "CPU_FAN (controleer!)", "color": "#16a34a" }
+            ],
+            "cables": {
+              "cable-cpu-fan": { "connected": true, "visible": true },
+              "cable-case-rear-fan": { "connected": true, "visible": true }
+            }
+          },
+          "actions": [
+            { "type": "connect-cable", "cableId": "cable-case-rear-fan", "side": "to", "duration": 0.95 }
+          ]
+        },
+        {
+          "id": "4.10",
+          "number": "4.10",
+          "title": "Front-panel jumper-draadjes (F_PANEL) één voor één aansluiten",
+          "summary": "POWER LED (+/-), POWER SW, HDD LED (+/-) en RESET SW op de juiste F_PANEL pinnen steken",
+          "banner": {
+            "kind": "info",
+            "title": "Nauwkeurig werken — Let op polariteit (+ / -) bij de LED's!",
+            "text": "Steek elk klein jumper-draadje op de exacte pinnen volgens het F_PANEL pinout-schema. Voor POWER LED en HDD LED moet + op de juiste pin (anders brandt de LED niet); voor de schakelaars POWER SW en RESET SW maakt de richting niet uit."
+          },
+          "body": [
+            "Steek de vier losse jumper-stekkertjes van het voorpaneel één voor één op de 2×5-pins F_PANEL header."
+          ],
+          "instructions": [
+            "Oriënteer je eerst op pin 10 (de ontbrekende sleutelpin rechtsboven op F_PANEL) en pin 9 (NC rechtsonder).",
+            "Bovenste rij: steek POWER LED (+/-) links op pin 2 (+) en pin 4 (-), en steek POWER SW rechts daarnaast op pin 6 en pin 8.",
+            "Onderste rij: steek HDD LED (+/-) links op pin 1 (+) en pin 3 (-), en steek RESET SW rechts daarnaast op pin 5 en pin 7."
+          ],
+          "tip": "Op elk zwart stekkertje staat een klein pijltje (▲) of een '+' dat de positieve draad aanduidt. Twijfel je? Raadpleeg altijd pagina 16 van de moederbordhandleiding.",
+          "camera": {
+            "position": [-0.075, 0.19, 0.21],
+            "target": [-0.095, 0.145, -0.055],
+            "duration": 0.85
+          },
+          "state": {
+            "highlights": [
+              { "slot": "motherboard", "inspectPointId": "front-headers", "detailId": "f-panel", "label": "F_PANEL (2×5 header)", "color": "#7c3aed" }
+            ],
+            "cables": {
+              "cable-fpanel-pled": { "connected": true, "visible": true },
+              "cable-fpanel-pw": { "connected": true, "visible": true },
+              "cable-fpanel-hdd": { "connected": true, "visible": true },
+              "cable-fpanel-res": { "connected": true, "visible": true }
+            }
+          },
+          "actions": [
+            { "type": "connect-cable", "cableId": "cable-fpanel-pled", "side": "to", "duration": 0.8 },
+            { "type": "connect-cable", "cableId": "cable-fpanel-pw", "side": "to", "delay": 0.25, "duration": 0.8 },
+            { "type": "connect-cable", "cableId": "cable-fpanel-hdd", "side": "to", "delay": 0.25, "duration": 0.8 },
+            { "type": "connect-cable", "cableId": "cable-fpanel-res", "side": "to", "delay": 0.25, "duration": 0.8 }
+          ],
+          "widget": {
+            "kind": "pinout-diagram",
+            "title": "F_PANEL pinout (Gigabyte A520M S2H, p. 16)",
+            "rows": [
+              [
+                { "pin": 2, "label": "PLED+", "group": "pled", "color": "#2563eb" },
+                { "pin": 4, "label": "PLED-", "group": "pled", "color": "#2563eb" },
+                { "pin": 6, "label": "PW+", "group": "pw", "color": "#16a34a" },
+                { "pin": 8, "label": "PW-", "group": "pw", "color": "#16a34a" },
+                { "pin": 10, "label": "LEEG", "missing": true }
+              ],
+              [
+                { "pin": 1, "label": "HD+", "group": "hdd", "color": "#dc2626" },
+                { "pin": 3, "label": "HD-", "group": "hdd", "color": "#dc2626" },
+                { "pin": 5, "label": "RES-", "group": "res", "color": "#d97706" },
+                { "pin": 7, "label": "RES+", "group": "res", "color": "#d97706" },
+                { "pin": 9, "label": "NC", "nc": true }
+              ]
+            ],
+            "legend": [
+              { "name": "POWER LED", "pins": "Pin 2 & 4", "polarity": "+/- belangrijk!", "color": "#2563eb", "description": "Blauwe Power-LED rond de aan/uit-knop (+ links op pin 2)." },
+              { "name": "POWER SW", "pins": "Pin 6 & 8", "polarity": "schakelaar", "color": "#16a34a", "description": "Aan/uit-drukknop op het voorpaneel (polariteit niet kritisch)." },
+              { "name": "HDD LED", "pins": "Pin 1 & 3", "polarity": "+/- belangrijk!", "color": "#dc2626", "description": "Rode schijfactiviteits-LED (+ links op pin 1)." },
+              { "name": "RESET SW", "pins": "Pin 5 & 7", "polarity": "schakelaar", "color": "#d97706", "description": "Resetknop op het voorpaneel (naast ongebruikte pin 9 NC)." }
+            ],
+            "note": "Controleer vóór je verdergaat dat POWER SW zeker op pin 6 & 8 zit (direct links van de lege pin 10) — anders start de PC niet op."
+          }
+        },
+        {
+          "id": "4.11",
+          "number": "4.11",
+          "title": "Front USB 3.0 kabel (F_U32, 19-pin) aansluiten",
+          "summary": "19-pins USB 3.0 stekker met sleutelnokje bovenaan recht indrukken",
+          "body": [
+            "Sluit nu de brede 19-pins kabel voor de twee USB 3.0 poorten vooraan aan op F_U32."
+          ],
+          "instructions": [
+            "Controleer het kunststof sleutelnokje bovenaan de 19-pins stekker en lijn het uit met de uitsparing in de zwarte F_U32-header.",
+            "Controleer dat alle 19 dunne pinnen recht staan.",
+            "Druk de stekker recht en gelijkmatig aan tot hij volledig zit."
+          ],
+          "camera": {
+            "position": [-0.04, 0.21, 0.27],
+            "target": [-0.07, 0.145, -0.055],
+            "duration": 0.85
+          },
+          "state": {
+            "highlights": [],
+            "cables": {
+              "cable-case-fu32": { "connected": true, "visible": true }
+            }
+          },
+          "actions": [
+            { "type": "connect-cable", "cableId": "cable-case-fu32", "side": "to", "duration": 0.9 }
+          ]
+        },
+        {
+          "id": "4.12",
+          "number": "4.12",
+          "title": "Front Audio kabel (F_AUDIO) aansluiten",
+          "summary": "HD Audio stekker met geblokkeerde pin 8 aansluiten linksonder",
+          "body": [
+            "Als laatste interne kabel sluit je de Front Audio kabel aan voor de koptelefoon- en microfoonaansluitingen vooraan."
+          ],
+          "instructions": [
+            "Lijn de geblokkeerde pin 8 van de HD Audio stekker uit met de ontbrekende pin op F_AUDIO linksonder.",
+            "Druk de stekker recht op de pinnen zonder te forceren.",
+            "Alle interne kabels zitten nu op hun plaats."
+          ],
+          "camera": {
+            "position": [-0.18, 0.21, 0.28],
+            "target": [-0.20, 0.145, -0.055],
+            "duration": 0.85
+          },
+          "state": {
+            "cables": {
+              "cable-case-faudio": { "connected": true, "visible": true }
+            }
+          },
+          "actions": [
+            { "type": "connect-cable", "cableId": "cable-case-faudio", "side": "to", "duration": 0.9 }
+          ]
+        },
+        {
+          "id": "4.13",
+          "number": "4.13",
+          "title": "STOP — Controle door de lector",
+          "summary": "Zelfcheck uitvoeren en de lector roepen vóór je de netspanning aansluit",
+          "body": [
+            "Alle interne onderdelen en kabels zitten opnieuw op hun plaats. Sluit de netspanning nog NIET aan."
+          ],
+          "instructions": [
+            "Loop de vier punten van de zelfcheck rustig na aan je eigen PC.",
+            "Controleer extra goed de vier losse F_PANEL jumper-draadjes en of geen enkele kabel een ventilator kan raken.",
+            "Roep nu de lector bij je werktafel voor een fysieke eindcontrole vóór je doorgaat naar Fase 5."
+          ],
+          "camera": {
+            "position": [0.22, 0.30, 0.52],
+            "target": [-0.05, 0.23, 0.0],
+            "duration": 0.85
+          },
+          "state": {
+            "safetySafe": true,
+            "highlights": []
+          },
+          "actions": [
+            { "type": "camera", "camera": { "position": [-0.14, 0.30, 0.46], "target": [-0.08, 0.24, -0.02], "duration": 0.95 } },
+            { "type": "wait", "duration": 0.7 },
+            { "type": "camera", "camera": { "position": [0.24, 0.28, 0.48], "target": [-0.02, 0.22, 0.0], "duration": 0.95 } }
+          ],
+          "widget": {
+            "kind": "lector-stop",
+            "checklist": [
+              "De 230 VAC netspanningskabel ligt nog los en de voedingsschakelaar staat op stand 0.",
+              "Voeding (4 vijzen), moederbord (6 vijzen op standoffs), SSD en RAM (klemmen dicht) zitten stevig vast.",
+              "Alle interne kabels zitten recht en diep vast: ATX 20+4-pin (▶◀), ATX_12V 8-pin, CPU_FAN, SYS_FAN1, SATA-voeding & -data, de 4 F_PANEL-jumpers (PLED, PW, HDD, RES), F_U32 en F_AUDIO.",
+              "Alle ventilatoren (processor en behuizing) kunnen volledig vrij draaien."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "fase-5-post",
+      "number": 5,
+      "title": "Fase 5 — Opstarttest (POST) & Foutopsporing",
+      "shortTitle": "5. POST & Fouten",
+      "steps": [
+        {
+          "id": "5.1",
+          "number": "5.1",
+          "title": "Linker metalen zijpaneel terugplaatsen & vastdraaien",
+          "summary": "Linker zijpaneel op de kast schuiven en beide duimschroeven vastdraaien",
+          "body": [
+            "Heeft de lector jouw opstelling goedgekeurd? Dan sluit je eerst het linker metalen zijpaneel (moederbordzijde)."
+          ],
+          "instructions": [
+            "Haak het linker metalen zijpaneel netjes in de schuifranden van de behuizing en schuif het naar voren dicht.",
+            "Draai beide gekartelde duimschroeven achteraan met de hand stevig vast.",
+            "Zorg dat er geen kabel tussen de zijplaat en het chassis gekneld zit."
+          ],
+          "camera": {
+            "position": [0.60, 0.42, 0.94],
+            "target": [0.06, 0.20, -0.04],
+            "duration": 0.85
+          },
+          "prepState": {
+            "parts": {
+              "monitor": { "placement": "installed" },
+              "keyboard": { "placement": "installed" },
+              "power-outlet": { "placement": "installed" },
+              "screwdriver": { "placement": "hidden" }
+            },
+            "cables": {
+              "cable-ext-hdmi": { "connected": false, "fromConnected": true, "toConnected": false, "visible": true },
+              "cable-ext-usb-kb": { "connected": false, "visible": true },
+              "cable-ext-ac-mains": { "connected": false, "visible": true }
+            },
+            "fasteners": {
+              "panel-left:panel_left_thumbscrew_top": "loosened",
+              "panel-left:panel_left_thumbscrew_bot": "loosened",
+              "panel-right:panel_right_thumbscrew_top": "loosened",
+              "panel-right:panel_right_thumbscrew_bot": "loosened"
+            }
+          },
+          "state": {
+            "parts": {
+              "case": { "placement": "installed" },
+              "panel-left": { "placement": "installed", "mountSlot": "case", "mountNode": "mount_sidepanel_left" },
+              "monitor": { "placement": "installed" },
+              "keyboard": { "placement": "installed" },
+              "power-outlet": { "placement": "installed" },
+              "screwdriver": { "placement": "hidden" }
+            },
+            "cables": {
+              "cable-ext-hdmi": { "connected": false, "fromConnected": true, "toConnected": false, "visible": true },
+              "cable-ext-usb-kb": { "connected": false, "visible": true },
+              "cable-ext-ac-mains": { "connected": false, "visible": true }
+            },
+            "fasteners": {
+              "panel-left:panel_left_thumbscrew_top": "tightened",
+              "panel-left:panel_left_thumbscrew_bot": "tightened"
+            }
+          },
+          "actions": [
+            { "type": "move-part", "slot": "panel-left", "placement": "installed", "mountSlot": "case", "mountNode": "mount_sidepanel_left", "duration": 1.05 },
+            { "type": "camera", "camera": { "position": [-0.64, 0.23, 0.38], "target": [-0.21, 0.20, 0.07], "duration": 0.8 }, "delay": 0.15 },
+            {
+              "type": "turn-fastener",
+              "slot": "panel-left",
+              "nodes": ["panel_left_thumbscrew_top", "panel_left_thumbscrew_bot"],
+              "direction": "tighten",
+              "axis": [-1, 0, 0],
+              "distance": 0.015,
+              "turns": 2.2,
+              "duration": 1.35
+            }
+          ]
+        },
+        {
+          "id": "5.2",
+          "number": "5.2",
+          "title": "Rechter metalen zijpaneel terugplaatsen & vastdraaien",
+          "summary": "Rechter zijpaneel op de kast schuiven en beide duimschroeven vastdraaien",
+          "body": [
+            "Sluit nu ook het rechter metalen zijpaneel achter de kabelgoot en de SSD."
+          ],
+          "instructions": [
+            "Let op dat de kabels in de kabelgoot vlak liggen zodat het paneel vlot sluit.",
+            "Schuif het rechter metalen zijpaneel naar voren dicht op het chassis.",
+            "Draai beide gekartelde duimschroeven achteraan handvast."
+          ],
+          "camera": {
+            "position": [0.58, 0.38, -0.92],
+            "target": [0.10, 0.20, -0.10],
+            "duration": 0.85
+          },
+          "state": {
+            "parts": {
+              "panel-right": { "placement": "installed", "mountSlot": "case", "mountNode": "mount_sidepanel_right" }
+            },
+            "fasteners": {
+              "panel-right:panel_right_thumbscrew_top": "tightened",
+              "panel-right:panel_right_thumbscrew_bot": "tightened"
+            }
+          },
+          "actions": [
+            { "type": "move-part", "slot": "panel-right", "placement": "installed", "mountSlot": "case", "mountNode": "mount_sidepanel_right", "duration": 1.05 },
+            { "type": "camera", "camera": { "position": [-0.64, 0.23, -0.38], "target": [-0.21, 0.20, -0.07], "duration": 0.8 }, "delay": 0.15 },
+            {
+              "type": "turn-fastener",
+              "slot": "panel-right",
+              "nodes": ["panel_right_thumbscrew_top", "panel_right_thumbscrew_bot"],
+              "direction": "tighten",
+              "axis": [-1, 0, 0],
+              "distance": 0.015,
+              "turns": 2.2,
+              "duration": 1.35
+            }
+          ]
+        },
+        {
+          "id": "5.3",
+          "number": "5.3",
+          "title": "Beeldscherm aansluiten (HDMI-kabel)",
+          "summary": "HDMI-kabel opnieuw op het achterpaneel van het moederbord aansluiten",
+          "body": [
+            "Nu beide zijpanelen dicht zijn, sluit je het laboscherm opnieuw aan."
+          ],
+          "instructions": [
+            "Steek de HDMI-beeldschermkabel recht in de HDMI-poort op het achterpaneel.",
+            "Controleer dat de stekker diep en recht in de poort zit.",
+            "De netspanning blijft nog even losgekoppeld tot het toetsenbord ook aangesloten is."
+          ],
+          "camera": {
+            "position": [-0.48, 0.32, 0.32],
+            "target": [-0.22, 0.25, -0.03],
+            "duration": 0.85
+          },
+          "state": {
+            "cables": {
+              "cable-ext-hdmi": { "connected": true, "fromConnected": true, "toConnected": true, "visible": true }
+            }
+          },
+          "actions": [
+            { "type": "connect-cable", "cableId": "cable-ext-hdmi", "side": "to", "duration": 0.9 }
+          ]
+        },
+        {
+          "id": "5.4",
+          "number": "5.4",
+          "title": "Toetsenbord aansluiten (USB-kabel)",
+          "summary": "USB-kabel van het toetsenbord opnieuw op het achterpaneel aansluiten",
+          "body": [
+            "Sluit nu het AZERTY-toetsenbord opnieuw aan op een USB-poort aan de achterzijde."
+          ],
+          "instructions": [
+            "Steek de USB Type-A stekker van het toetsenbord recht in het achterpaneel.",
+            "Zet scherm en toetsenbord weer op een comfortabele plek op de labotafel.",
+            "Klik op 'Volgende' om de 230 VAC netspanning aan te sluiten."
+          ],
+          "camera": {
+            "position": [-0.48, 0.32, 0.32],
+            "target": [-0.22, 0.25, -0.03],
+            "duration": 0.85
+          },
+          "state": {
+            "cables": {
+              "cable-ext-usb-kb": { "connected": true, "visible": true }
+            }
+          },
+          "actions": [
+            { "type": "connect-cable", "cableId": "cable-ext-usb-kb", "side": "to", "duration": 0.9 }
+          ]
+        },
+        {
+          "id": "5.5",
+          "number": "5.5",
+          "title": "Netspanning aansluiten & voedingsschakelaar (0 → 1)",
+          "summary": "IEC C13 netspanningskabel insteken en voedingsschakelaar aanzetten",
+          "body": [
+            "Nu de behuizing dicht is en door de lector goedgekeurd, mag je de netspanning opnieuw inschakelen."
+          ],
+          "instructions": [
+            "Steek de 230 VAC netspanningskabel (IEC C13) recht in de voeding én in het stopcontact.",
+            "Zet de I/O-tuimelschakelaar op de achterzijde van de voeding van stand 0 naar stand 1 (aan).",
+            "De voeding levert nu +5 VSB stand-byspanning aan het moederbord zodat de aan/uit-knop werkt."
+          ],
+          "camera": {
+            "position": [-0.46, 0.20, 0.30],
+            "target": [-0.22, 0.075, -0.01],
+            "duration": 0.85
+          },
+          "state": {
+            "cables": {
+              "cable-ext-ac-mains": { "connected": true, "visible": true }
+            },
+            "switches": { "psu:io_switch_paddle": "on" },
+            "safetySafe": false
+          },
+          "actions": [
+            { "type": "connect-cable", "cableId": "cable-ext-ac-mains", "side": "to", "duration": 0.9 },
+            { "type": "toggle-switch", "slot": "psu", "node": "io_switch_paddle", "state": "on", "delay": 0.3, "duration": 0.65 }
+          ]
+        },
+        {
+          "id": "5.6",
+          "number": "5.6",
+          "title": "PC opstarten (aan/uit-knop) & POST-opstarttest",
+          "summary": "Aan/uit-knop indrukken, Power-LED licht op en POST-zelftest vergelijken met de nulmeting",
+          "banner": {
+            "kind": "success",
+            "title": "Geslaagde POST-zelftest!",
+            "text": "De PC start op zonder biepcodes of hardwarefouten en bereikt opnieuw exact hetzelfde schermbeeld als tijdens de nulmeting (Stap 1.5). Omdat de labo-SSD leeg is (geen besturingssysteem), toont het scherm de normale melding om een opstartmedium te selecteren."
+          },
+          "body": [
+            "Druk op de aan/uit-knop op het voorpaneel en volg de Power-On Self-Test (POST) op het scherm."
+          ],
+          "instructions": [
+            "Druk kort op de aan/uit-knop rechtsboven op het voorpaneel.",
+            "Controleer dat de blauwe Power-LED rond de knop oplicht en de ventilatoren rustig beginnen draaien.",
+            "Bekijk de POST-zelftest op het laboscherm: verschijnt opnieuw 'Reboot and Select proper Boot device' zoals tijdens je nulmeting in Stap 1.5, dan is al je hardware herkend!"
+          ],
+          "camera": {
+            "position": [0.46, 0.43, 0.16],
+            "target": [0.226, 0.375, -0.038],
+            "duration": 0.85
+          },
+          "state": {
+            "leds": { "case:case_front_io_power_led": "on" },
+            "screens": { "monitor": "boot-device" },
+            "safetySafe": false
+          },
+          "actions": [
+            { "type": "press-button", "slot": "case", "node": "case_front_io_power_btn", "ledNode": "case_front_io_power_led", "state": "on", "duration": 0.95 },
+            { "type": "set-screen", "slot": "monitor", "state": "post-running", "delay": 0.2 },
+            { "type": "camera", "camera": { "position": [-0.72, 0.29, 0.82], "target": [-0.80, 0.24, -0.14], "duration": 0.95 }, "delay": 0.2 },
+            { "type": "wait", "duration": 1.6 },
+            { "type": "set-screen", "slot": "monitor", "state": "boot-device" },
+            { "type": "wait", "duration": 0.9 },
+            { "type": "camera", "camera": { "position": [-0.32, 0.56, 1.94], "target": [-0.36, 0.21, -0.04], "duration": 0.9 } }
+          ]
+        },
+        {
+          "id": "5.7",
+          "number": "5.7",
+          "title": "Foutopsporing: biepcodes & meest voorkomende fouten",
+          "summary": "Interactieve diagnosechecklist gekoppeld aan de 3D-componenten en het scherm",
+          "body": [
+            "Start je PC niet op, blijft het scherm zwart of hoor je biepcodes? Meestal zit één stekker, jumper of module net niet goed vast."
+          ],
+          "instructions": [
+            "Klik een symptoom in de foutopsporingschecklist aan om het schermbeeld én de oorzaak in 3D te bekijken.",
+            "Schakel in het echte labo altijd eerst spanningsloos vóór je een stekker, jumper of RAM-module aandrukt.",
+            "Blijft de fout bestaan? Roep dan je lector erbij om samen de bekabeling en POST-melding na te kijken."
+          ],
+          "camera": {
+            "position": [-0.32, 0.42, 1.72],
+            "target": [-0.42, 0.22, -0.04],
+            "duration": 0.85
+          },
+          "state": {
+            "parts": {
+              "panel-left": { "placement": "hidden" },
+              "screwdriver": { "placement": "hidden" }
+            },
+            "screens": { "monitor": "boot-device" }
+          },
+          "widget": {
+            "kind": "troubleshoot-checklist",
+            "faults": [
+              {
+                "id": "fault-atx12v",
+                "title": "1. 8-pins CPU-voeding (ATX_12V) vergeten",
+                "beepCode": "Geen beeld / ventilatoren draaien, systeem start niet door",
+                "symptom": "De vaakst vergeten kabel: het moederbord krijgt wel 24-pin voeding, maar de processor krijgt geen +12 V.",
+                "fix": "Schakel eerst spanningsloos en klik de 4+4-pin ATX_12V stekker volledig vast linksboven op het moederbord.",
+                "focusSlot": "motherboard",
+                "inspectPointId": "power-fans",
+                "detailId": "atx-12v-8pin",
+                "screenState": "error-cpu-power"
+              },
+              {
+                "id": "fault-atx24",
+                "title": "2. ATX 24-pin of POWER SW-jumper (F_PANEL) los/verkeerd",
+                "beepCode": "PC reageert helemaal niet op de aan/uit-knop",
+                "symptom": "De 20+4-pin stekker zat niet samengeklikt (▶◀), de voedingsschakelaar staat op 0, of het POWER SW-jumpertje zit op de verkeerde F_PANEL pinnen.",
+                "fix": "Controleer ATX 20+4-pin, zet de voedingsschakelaar op 1 en controleer dat POWER SW op pin 6 & 8 van F_PANEL zit (links van de lege pin 10).",
+                "focusSlot": "motherboard",
+                "inspectPointId": "front-headers",
+                "detailId": "f-panel",
+                "extraHighlights": [
+                  { "slot": "motherboard", "inspectPointId": "power-fans", "detailId": "atx-24pin", "label": "ATX 24-pin", "color": "#f59e0b" }
+                ],
+                "screenState": "off"
+              },
+              {
+                "id": "fault-ram",
+                "title": "3. Werkgeheugen (RAM) niet volledig vastgeklikt",
+                "beepCode": "AMI UEFI: 3 lange bieps of aanhoudend piepen, zwart scherm",
+                "symptom": "Eén van beide DIMM-klemmen staat nog half open waardoor contactvingers geen goed contact maken.",
+                "fix": "Schakel spanningsloos, duw de module recht en gelijkmatig in DDR4_A1 tot beide klemmen hoorbaar dichtklikken.",
+                "focusSlot": "motherboard",
+                "inspectPointId": "dimm-slots",
+                "detailId": "dimm-a1",
+                "screenState": "error-ram"
+              },
+              {
+                "id": "fault-cpu-fan",
+                "title": "4. CPU_FAN los of op SYS_FAN aangesloten",
+                "beepCode": "Foutmelding 'CPU Fan Error!' op scherm of automatische uitschakeling",
+                "symptom": "Het moederbord meet geen toerental op CPU_FAN en beschermt de processor tegen oververhitting.",
+                "fix": "Verplaats de 4-pins kabel van de processorkoeler naar de header met opschrift CPU_FAN rechtsboven.",
+                "focusSlot": "motherboard",
+                "inspectPointId": "power-fans",
+                "detailId": "cpu-fan",
+                "screenState": "error-cpu-fan"
+              },
+              {
+                "id": "fault-pcie-hdmi",
+                "title": "5. HDMI-kabel of PCIe-uitbreidingskaart los",
+                "beepCode": "Monitor toont 'NO SIGNAL' terwijl de PC wel draait",
+                "symptom": "HDMI-stekker zit niet diep in het achterpaneel, scherm staat op verkeerde ingang, of een externe GPU zit scheef in PCIEX16.",
+                "fix": "Controleer de HDMI-aansluiting op zowel moederbord als scherm en druk een eventuele PCIe-kaart recht aan tot de clip klikt.",
+                "focusSlot": "motherboard",
+                "inspectPointId": "model-silkscreen",
+                "detailId": "pcie-x16",
+                "extraHighlights": [
+                  { "slot": "motherboard", "inspectPointId": "rear-io", "detailId": "hdmi", "label": "HDMI-poort", "color": "#ef4444" }
+                ],
+                "screenState": "error-no-signal"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

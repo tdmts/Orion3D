@@ -1,0 +1,51 @@
+{
+  "id": "sharkoon-s1000-panel-right",
+  "name": "Sharkoon S1000 — Rechter metalen zijpaneel",
+  "shortName": "Rechter zijpaneel (S1000)",
+  "category": "case",
+  "model": "model.glb",
+  "dimensionsMm": {
+    "width": 423,
+    "height": 382,
+    "depth": 14
+  },
+  "summary": "Afneembaar matzwart metalen rechter zijpaneel van de Sharkoon S1000 dat de kabelruimte, de 2,5\"-SSD montagebeugel en de zijdelingse toegang tot de voedingstunnel afsluit.",
+  "datasheet": {
+    "title": "Sharkoon S1000 Datasheet",
+    "file": "ds-s1000-en-02.pdf"
+  },
+  "plugsInto": {
+    "interface": "case-sidepanel-right",
+    "anchorNode": "anchor_sidepanel_right",
+    "keyingHint": "Schuif het rechter zijpaneel langs de achterzijde van de moederbordplaat (-Z) in de rails en zet het vast met de 2 duimschroeven."
+  },
+  "inspectPoints": [
+    {
+      "id": "panel-right-overview",
+      "node": "inspect_panel_right_main",
+      "title": "Metalen rechter zijpaneel (kabel- & SSD-zijde)",
+      "hint": "Verwijder dit paneel in de praktijk om aan de 2,5\"-SSD achter de moederbordplaat, de kabelgeleiding en de voeding te kunnen.",
+      "cameraOffset": [0.24, 0.16, -0.56],
+      "details": [
+        {
+          "id": "panel-right-plate",
+          "node": "inspect_panel_right_main",
+          "label": "Gesloten stalen zijpaneel (achterzijde)",
+          "badge": "Staal • Kabelruimte",
+          "description": "Volledig gesloten matzwarte stalen plaat aan de rechterzijde van de Sharkoon S1000. Verbergt het kabelmanagement achter de moederbordplaat en geeft toegang tot de 2,5\"-SSD en de voedingstunnel.",
+          "cameraOffset": [0.22, 0.14, -0.50],
+          "hitNodes": ["grp_panel_right_body"]
+        },
+        {
+          "id": "panel-right-thumbscrews",
+          "node": "inspect_panel_right_screws",
+          "label": "2× Gekartelde duimschroeven (thumbscrews)",
+          "badge": "Gereedschapsloos",
+          "description": "Twee zwarte duimschroeven aan de achterzijde van het paneel die je met de hand losdraait om het paneel via de verzonken handgreep open te schuiven.",
+          "cameraOffset": [-0.14, 0.02, -0.14],
+          "hitNodes": ["grp_panel_right_thumbscrews"]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,272 @@
+{
+  "id": "sharkoon-s1000",
+  "name": "Sharkoon S1000 (Micro-ATX Behuizing, metalen zijpaneel)",
+  "shortName": "Behuizing Sharkoon S1000",
+  "category": "case",
+  "model": "model.glb",
+  "dimensionsMm": {
+    "width": 195,
+    "height": 402,
+    "depth": 453
+  },
+  "summary": "Compacte zwarte Micro-ATX behuizing (453 × 195 × 402 mm, 5,5 kg, EAN 4044951013937) met gesloten bovenpaneel, voedingstunnel, 2× voorgemonteerde 120 mm ventilatoren, uitneembare stoffilters en 2,5\"-SSD montagebeugel achter de moederbordplaat.",
+  "datasheet": {
+    "title": "Sharkoon S1000 Datasheet",
+    "file": "ds-s1000-en-02.pdf"
+  },
+  "provides": [
+    {
+      "node": "mount_motherboard",
+      "kind": "mount",
+      "interface": "motherboard-matx",
+      "label": "Moederbordpositie (Micro-ATX)",
+      "description": "6 messing afstandsbusjes (standoffs) uitgelijnd op de Gigabyte A520M S2H en het Rear I/O-paneel.",
+      "allowedOrientations": [0],
+      "insertAxis": [0, 1, 0],
+      "insertDistance": 0.08
+    },
+    {
+      "node": "mount_psu",
+      "kind": "mount",
+      "interface": "psu-bay-atx",
+      "label": "Voedingspositie (PSU-tunnel)",
+      "description": "Ontkoppelde montage onderaan in de voedingstunnel (max. 24 cm PSU-lengte) met 4× #6-32 ATX-schroefgaten achteraan.",
+      "allowedOrientations": [0],
+      "insertAxis": [0, 0, -1],
+      "insertDistance": 0.21
+    },
+    {
+      "node": "mount_ssd_rear",
+      "kind": "mount",
+      "interface": "drive-bay-25",
+      "label": "2,5\"-SSD montagebeugel (achterzijde)",
+      "description": "Stalen 2,5\"-beugel achter de moederbordplaat (vastgezet met 1 duimschroef), geschikt voor 2,5\" SATA SSD's.",
+      "allowedOrientations": [0],
+      "insertAxis": [0, 1, 0],
+      "insertDistance": 0.06
+    },
+    {
+      "node": "mount_sidepanel_left",
+      "kind": "mount",
+      "interface": "case-sidepanel-left",
+      "label": "Linker zijpaneel (moederbordzijde)",
+      "description": "Bevestiging voor het afneembare metalen linker zijpaneel met 2 duimschroeven achteraan.",
+      "allowedOrientations": [0],
+      "insertAxis": [0, 0, 1],
+      "insertDistance": 0.09
+    },
+    {
+      "node": "mount_sidepanel_right",
+      "kind": "mount",
+      "interface": "case-sidepanel-right",
+      "label": "Rechter zijpaneel (kabel- & SSD-zijde)",
+      "description": "Bevestiging voor het afneembare metalen rechter zijpaneel met 2 duimschroeven achteraan.",
+      "allowedOrientations": [0],
+      "insertAxis": [0, 0, -1],
+      "insertDistance": 0.09
+    },
+    {
+      "node": "port_case_f_panel_origin",
+      "kind": "port",
+      "interface": "front-panel-source",
+      "label": "Front-panel kabelbundel"
+    },
+    {
+      "node": "port_case_fpanel_pled_origin",
+      "kind": "port",
+      "interface": "fpanel-pled-source",
+      "label": "Jumper POWER LED +/-"
+    },
+    {
+      "node": "port_case_fpanel_pw_origin",
+      "kind": "port",
+      "interface": "fpanel-pw-source",
+      "label": "Jumper POWER SW"
+    },
+    {
+      "node": "port_case_fpanel_hdd_origin",
+      "kind": "port",
+      "interface": "fpanel-hdd-source",
+      "label": "Jumper HDD LED +/-"
+    },
+    {
+      "node": "port_case_fpanel_res_origin",
+      "kind": "port",
+      "interface": "fpanel-res-source",
+      "label": "Jumper RESET SW"
+    },
+    {
+      "node": "port_case_f_u32_origin",
+      "kind": "port",
+      "interface": "usb3-19pin-source",
+      "label": "Front USB 3.0 19-pin kabel"
+    },
+    {
+      "node": "port_case_f_audio_origin",
+      "kind": "port",
+      "interface": "hd-audio-front-source",
+      "label": "Front HD Audio kabel"
+    },
+    {
+      "node": "port_case_rear_fan_origin",
+      "kind": "port",
+      "interface": "fan-4pin-pwm-source",
+      "label": "Achterste 120 mm kastventilator"
+    }
+  ],
+  "inspectPoints": [
+    {
+      "id": "case-front",
+      "node": "inspect_case_front",
+      "title": "Voorpaneel, Front I/O & voor-koeling",
+      "hint": "Klik op het Front I/O-paneel, het voorpaneel, de 5,25\"-bay of het uitneembare voor-stoffilter voor details.",
+      "cameraOffset": [0.42, 0.06, 0.22],
+      "details": [
+        {
+          "id": "case-front-io",
+          "node": "inspect_case_front_io",
+          "label": "Front I/O-paneel (kabelvrij ontwerp)",
+          "badge": "2× USB 3.0 • Audio",
+          "description": "Bovenaan het voorpaneel: 2× 3,5 mm audiojacks (koptelefoon & microfoon), 2× blauwe USB 3.0 Type-A poorten, rode HDD-activiteits-LED, resetknop en aan/uit-knop met blauwe LED. Dankzij het 'Cableless Front Panel Design' zit de I/O-print vast aan het stalen frame.",
+          "cameraOffset": [0.22, 0.04, 0.10],
+          "hitNodes": ["grp_front_io"]
+        },
+        {
+          "id": "case-front-bezel",
+          "node": "inspect_case_front",
+          "label": "Voorpaneel met zijdelingse luchtinlaten",
+          "badge": "S1000 • 453×195×402 mm",
+          "description": "Strak zwart voorpaneel van de Sharkoon S1000 (EAN 4044951013937, 5,5 kg) met verticale luchtinlaatsleuven langs beide zijkanten en een afneembare 5,25\"/3,5\" klep bovenaan.",
+          "cameraOffset": [0.36, 0.02, 0.22],
+          "hitNodes": ["grp_front_bezel"]
+        },
+        {
+          "id": "case-front-filter-fan",
+          "node": "inspect_case_front_filter",
+          "label": "120 mm voorventilator & stoffilter",
+          "badge": "1× 120 mm incl.",
+          "description": "Achter het voorpaneel zit een uitneembaar fijnmazig stoffilter en 1 voorgemonteerde 120 mm aanzuigventilator (uitbreidbaar tot 2× 120 mm, 2× 140 mm of een 280 mm radiator tot 5,9 cm diep).",
+          "cameraOffset": [0.28, 0.02, 0.24],
+          "hitNodes": ["grp_front_dust_filter", "grp_front_fan_bay"]
+        },
+        {
+          "id": "case-bay-525",
+          "node": "inspect_case_bay525",
+          "label": "Verwijderbare 5,25\" drive-bay",
+          "badge": "1× 5,25\" / 3,5\"",
+          "description": "Externe 5,25\"-inbouwkooi bovenaan voor een optische drive of 3,5\"-frontmodule; volledig uitneembaar wanneer je een grote frontradiator wilt plaatsen.",
+          "cameraOffset": [0.14, 0.02, 0.24],
+          "hitNodes": ["grp_bay_525"]
+        }
+      ]
+    },
+    {
+      "id": "case-rear",
+      "node": "inspect_case_rear",
+      "title": "Achterzijde: Rear I/O, ventilator, PCIe & PSU",
+      "hint": "Bekijk de uitsparingen voor het moederbord, de 120 mm achterventilator, de 4 uitbreidingsslots en de voeding.",
+      "cameraOffset": [-0.42, 0.06, 0.18],
+      "details": [
+        {
+          "id": "case-rear-io",
+          "node": "inspect_case_rear_io",
+          "label": "Rear I/O-shield uitsparing",
+          "badge": "ATX I/O",
+          "description": "Standaard ATX achterpaneel-uitsparing waarin het I/O-schild van de Gigabyte A520M S2H exact klikt, zodat alle USB-, video-, netwerk- en audiopoorten bereikbaar zijn.",
+          "cameraOffset": [-0.24, 0.02, -0.04],
+          "hitNodes": ["grp_rear_io_cutout"]
+        },
+        {
+          "id": "case-rear-fan",
+          "node": "inspect_case_rear_fan",
+          "label": "120 mm achterventilator & honingraatrooster",
+          "badge": "Uitblaas • SYS_FAN",
+          "description": "Eén van de twee voorgemonteerde 120 mm ventilatoren van de Sharkoon S1000 (voorin aanzuig, achterin uitblaas achter het open honingraatrooster). In het labo sluit je deze achterste kastventilator aan op SYS_FAN1 of SYS_FAN2.",
+          "cameraOffset": [-0.24, 0.02, 0.08],
+          "hitNodes": ["grp_rear_fan_120"]
+        },
+        {
+          "id": "case-pcie-slots",
+          "node": "inspect_case_pcie_slots",
+          "label": "4× Micro-ATX uitbreidingsslots",
+          "badge": "4 slots • max. 40 cm GPU",
+          "description": "Vier geventileerde uitbreidingsslot-plaatjes voor PCI Express insteekkaarten (bv. externe grafische kaart tot 40 cm lang of netwerkkaart), uitgelijnd op de PCIe-slots van het moederbord.",
+          "cameraOffset": [-0.24, 0.0, 0.06],
+          "hitNodes": ["grp_expansion_slots"]
+        },
+        {
+          "id": "case-psu-cutout",
+          "node": "inspect_case_psu_cutout",
+          "label": "PSU-uitsparing & 4× #6-32 schroefgaten",
+          "badge": "ATX onderaan",
+          "description": "Achterste uitsparing voor de ATX-voeding met de 4 asymmetrische #6-32 schroefgaten (conform Intel ATX-standaard) waarmee de Sharkoon SHP Bronze 600 W stevig wordt vastgevezen.",
+          "cameraOffset": [-0.26, -0.01, 0.06],
+          "hitNodes": ["grp_case_rear"]
+        }
+      ]
+    },
+    {
+      "id": "case-interior",
+      "node": "inspect_case_interior",
+      "title": "Interieur: standoffs, PSU-tunnel & stoffilter",
+      "hint": "Inspecteer de messing afstandsbusjes op de moederbordplaat, de voedingstunnel en het bodemstoffilter.",
+      "cameraOffset": [0.06, 0.06, 0.44],
+      "details": [
+        {
+          "id": "case-mb-standoffs",
+          "node": "inspect_case_standoffs",
+          "label": "6× Messing afstandsbusjes (M3 standoffs)",
+          "badge": "Mini-ITX / Micro-ATX",
+          "description": "Messing afstandsbusjes (6,5 mm) houden het moederbord elektrisch geïsoleerd van de stalen moederbordplaat en voorkomen kortsluiting van soldeerpunten. Exact uitgelijnd op de 6 gaten van de A520M S2H (max. CPU-koelerhoogte 15,5 cm).",
+          "cameraOffset": [0.04, 0.04, 0.28],
+          "hitNodes": ["grp_mb_standoffs"]
+        },
+        {
+          "id": "case-psu-shroud",
+          "node": "inspect_case_psu_shroud",
+          "label": "Voedingstunnel (PSU-shroud) met koelsleuven",
+          "badge": "Max. 24 cm PSU",
+          "description": "Gesloten stalen voedingstunnel die de voeding, overtollige kabels en de HDD-kooi netjes uit het zicht houdt. De sleuven bovenaan zorgen voor extra luchtstroom rond de schijven.",
+          "cameraOffset": [0.04, 0.06, 0.30],
+          "hitNodes": ["grp_psu_shroud", "grp_case_chassis"]
+        },
+        {
+          "id": "case-bottom-filter",
+          "node": "inspect_case_bottom_filter",
+          "label": "Afneembaar bodemstoffilter (PSU-inlaat)",
+          "badge": "Onderzijde",
+          "description": "Uitschuifbaar fijnmazig stoffilter onder de 120 mm aanzuigventilator van de voeding. Houdt stof buiten de voeding en laat zich makkelijk reinigen.",
+          "cameraOffset": [-0.14, -0.22, 0.10],
+          "hitNodes": ["grp_bottom_dust_filter"]
+        }
+      ]
+    },
+    {
+      "id": "case-backside",
+      "node": "inspect_case_backside",
+      "title": "Achterzijde moederbordplaat: SSD-beugel & HDD-kooi",
+      "hint": "Bekijk de 2,5\"-SSD montagebeugel, de kabeldoorvoeren en de verplaatsbare HDD-kooi langs de rechterzijde.",
+      "cameraOffset": [0.02, 0.04, -0.42],
+      "details": [
+        {
+          "id": "case-ssd-bracket",
+          "node": "inspect_case_ssd_bracket",
+          "label": "2,5\"-SSD montagebeugel (tot 2× 2,5\")",
+          "badge": "2,5\" SFF-8201",
+          "description": "Stalen SSD-beugel achter de moederbordplaat (plaats voor tot twee 2,5\"-schijven, vastgezet met duimschroeven). Hier monteer je de Intenso TOP 128 GB 2,5\" SATA SSD zodat de SATA-aansluitingen netjes naar de kabelgoot wijzen.",
+          "cameraOffset": [-0.02, 0.02, -0.24],
+          "hitNodes": ["grp_ssd_bracket"]
+        },
+        {
+          "id": "case-hdd-cage",
+          "node": "inspect_case_hdd_cage",
+          "label": "Verplaatsbare HDD-kooi (2× 3,5\" / 2,5\")",
+          "badge": "Ontkoppeld",
+          "description": "Verplaatsbare schijfkooi in de voedingstunnel voor tot twee 3,5\" HDD's of 2,5\" SSD's. Kan verschoven worden om extra ruimte vrij te maken voor langere voedingen of een frontradiator.",
+          "cameraOffset": [0.04, 0.03, -0.26],
+          "hitNodes": ["grp_hdd_cage"]
+        }
+      ]
+    }
+  ]
+}

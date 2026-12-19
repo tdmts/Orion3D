@@ -1,0 +1,42 @@
+{
+  "id": "lab-power-outlet",
+  "name": "Labo-contactdoos 230 VAC (Type E, randaarding)",
+  "shortName": "Contactdoos 230 VAC",
+  "category": "peripheral",
+  "model": "model.glb",
+  "dimensionsMm": {
+    "width": 112,
+    "height": 42,
+    "depth": 64
+  },
+  "summary": "Belgische 230 VAC Type E tafelcontactdoos met aardingspen als netspanningspunt voor het voedingssnoer.",
+  "provides": [
+    {
+      "node": "port_ac_outlet",
+      "kind": "port",
+      "interface": "iec-c14-ac",
+      "label": "230 VAC Stopcontact (Type E)",
+      "description": "Netspanningsaansluiting (230 VAC / 50 Hz) voor de IEC C13-voedingskabel."
+    }
+  ],
+  "inspectPoints": [
+    {
+      "id": "outlet-ac",
+      "node": "inspect_power_outlet",
+      "title": "Netspanning 230 VAC (Type E)",
+      "hint": "Trek altijd eerst de voedingskabel uit zowel de computer als het stopcontact vóór je de behuizing opent.",
+      "cameraOffset": [0.06, 0.14, 0.16],
+      "details": [
+        {
+          "id": "outlet-safety",
+          "node": "inspect_power_outlet",
+          "label": "Stopcontact 230 VAC",
+          "badge": "Veiligheid",
+          "description": "Belgisch Type E stopcontact met aardingspen. Koppel altijd spanningsloos vóór demontage.",
+          "cameraOffset": [0.04, 0.12, 0.14],
+          "hitNodes": ["grp_power_outlet"]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,485 @@
+{
+  "id": "icees-labo-pc-glossary",
+  "title": "Begrippen & Afkortingen — Labo Assemblage (ICEES)",
+  "version": "1.0.0",
+  "entries": [
+    {
+      "term": "POST",
+      "fullName": "Power-On Self-Test",
+      "category": "Basis & Opstarten",
+      "explanation": "Automatische zelftest die het moederbord meteen na het aanzetten uitvoert om processor, werkgeheugen, beeld en opslag te controleren."
+    },
+    {
+      "term": "BIOS",
+      "fullName": "Basic Input/Output System",
+      "category": "Basis & Opstarten",
+      "explanation": "Basissoftware (firmware) op een chip op het moederbord die de hardware initialiseert en het besturingssysteem opstart."
+    },
+    {
+      "term": "UEFI",
+      "fullName": "Unified Extensible Firmware Interface",
+      "category": "Basis & Opstarten",
+      "explanation": "Moderne opvolger van het klassieke BIOS met grafische interface, muisondersteuning en ondersteuning voor grote schijven."
+    },
+    {
+      "term": "CMOS",
+      "fullName": "Complementary Metal-Oxide-Semiconductor",
+      "category": "Basis & Opstarten",
+      "explanation": "Zuinig geheugen op het moederbord (gevoed door de CR2032-knoopcel) dat BIOS-instellingen en de klok bijhoudt als de spanning uit staat."
+    },
+    {
+      "term": "RTC",
+      "fullName": "Real-Time Clock",
+      "category": "Basis & Opstarten",
+      "explanation": "Interne hardwareklok op het moederbord die dankzij de CR2032-batterij datum en tijd blijft bijhouden zonder netspanning."
+    },
+    {
+      "term": "OS",
+      "fullName": "Operating System (besturingssysteem)",
+      "category": "Basis & Opstarten",
+      "explanation": "Hoofdsoftware zoals Windows of Linux die de hardware aanstuurt en programma's laat draaien; op onze lege labo-SSD staat bewust geen OS."
+    },
+    {
+      "term": "TPM",
+      "fullName": "Trusted Platform Module",
+      "category": "Basis & Opstarten",
+      "explanation": "Beveiligingschip of -module voor veilige opslag van encryptiesleutels (o.a. vereist voor Windows 11 en schijfversleuteling)."
+    },
+    {
+      "term": "ESD",
+      "fullName": "Electrostatic Discharge (elektrostatische ontlading)",
+      "category": "Voeding & Elektrische Veiligheid",
+      "explanation": "Plotselinge ontlading van statische elektriciteit die gevoelige halfgeleiders onzichtbaar kan beschadigen; houd printplaten en RAM daarom enkel aan de randen vast."
+    },
+    {
+      "term": "PSU",
+      "fullName": "Power Supply Unit (computervoeding)",
+      "category": "Voeding & Elektrische Veiligheid",
+      "explanation": "Zet 230 V wisselspanning uit het stopcontact om naar gestabiliseerde gelijkspanningen (+12 V, +5 V en +3,3 V) voor alle PC-onderdelen."
+    },
+    {
+      "term": "ATX",
+      "fullName": "Advanced Technology eXtended",
+      "category": "Voeding & Elektrische Veiligheid",
+      "explanation": "Standaard voor vormfactoren, montagegaten en voedingsconnectoren (zoals de 24-pins hoofdvoeding en 4+4-pins CPU-voeding) van desktop-PC's."
+    },
+    {
+      "term": "AC",
+      "fullName": "Alternating Current (wisselspanning / wisselstroom)",
+      "category": "Voeding & Elektrische Veiligheid",
+      "explanation": "Elektrische spanning waarvan de polariteit periodiek wisselt, zoals de 230 V / 50 Hz netspanning uit het stopcontact."
+    },
+    {
+      "term": "VAC",
+      "fullName": "Volt Alternating Current (wisselspanning in volt)",
+      "category": "Voeding & Elektrische Veiligheid",
+      "explanation": "Eenheid voor wisselspanning; in Europa levert het lichtnet nominaal 230 VAC."
+    },
+    {
+      "term": "DC",
+      "fullName": "Direct Current (gelijkspanning / gelijkstroom)",
+      "category": "Voeding & Elektrische Veiligheid",
+      "explanation": "Constante elektrische spanning met vaste plus- en minpool (+3,3 V, +5 V, +12 V) waarmee elektronische schakelingen in een PC werken."
+    },
+    {
+      "term": "IEC C13",
+      "aliases": ["IEC C14", "C13", "C14"],
+      "fullName": "IEC 60320 C13 / C14 netspanningsconnector",
+      "category": "Voeding & Elektrische Veiligheid",
+      "explanation": "Standaard 3-polige netstekker (fase, nul en aarding) tussen stopcontactkabel (C13) en voedingstoestel (C14)."
+    },
+    {
+      "term": "PE",
+      "fullName": "Protective Earth (veiligheidsaarding)",
+      "category": "Voeding & Elektrische Veiligheid",
+      "explanation": "De middelste aardingspen in de netentree die metalen behuizingsdelen met aarde verbindt voor elektrische veiligheid."
+    },
+    {
+      "term": "GND",
+      "fullName": "Ground (massa / 0 V-referentie)",
+      "category": "Voeding & Elektrische Veiligheid",
+      "explanation": "Gemeenschappelijk nulpotentiaal (retourleiding) voor gelijkspanningscircuits op het moederbord en in kabels."
+    },
+    {
+      "term": "+5VSB",
+      "aliases": ["+5 VSB"],
+      "fullName": "+5 V Standby",
+      "category": "Voeding & Elektrische Veiligheid",
+      "explanation": "Altijd actieve +5 V hulpspanning zolang de netkabel aangesloten is en de voedingsschakelaar op 1 staat (o.a. voor de aan/uit-knop)."
+    },
+    {
+      "term": "PS_ON#",
+      "fullName": "Power Supply On (inschakelsignaal)",
+      "category": "Voeding & Elektrische Veiligheid",
+      "explanation": "Stuursignaal op de 24-pins ATX-stekker waarmee het moederbord de hoofdrails van de voeding inschakelt na het drukken op de aan/uit-knop."
+    },
+    {
+      "term": "PFC",
+      "fullName": "Power Factor Correction (arbeidsfactorcorrectie)",
+      "category": "Voeding & Elektrische Veiligheid",
+      "explanation": "Schakeling in de voeding die ervoor zorgt dat stroom en spanning op het lichtnet mooi in fase lopen, wat verliezen beperkt."
+    },
+    {
+      "term": "OVP",
+      "fullName": "Over Voltage Protection (overspanningsbeveiliging)",
+      "category": "Voeding & Elektrische Veiligheid",
+      "explanation": "Beveiliging in de voeding die direct uitschakelt als een uitgangsspanning te hoog oploopt."
+    },
+    {
+      "term": "UVP",
+      "fullName": "Under Voltage Protection (onderspanningsbeveiliging)",
+      "category": "Voeding & Elektrische Veiligheid",
+      "explanation": "Beveiliging die de voeding uitschakelt als een uitgangsspanning onder de veilige grens zakt."
+    },
+    {
+      "term": "SCP",
+      "fullName": "Short Circuit Protection (kortsluitbeveiliging)",
+      "category": "Voeding & Elektrische Veiligheid",
+      "explanation": "Beveiliging die de voeding onmiddellijk uitschakelt bij een kortsluiting op één van de spanningsrails."
+    },
+    {
+      "term": "OPP",
+      "fullName": "Over Power Protection (overbelastingsbeveiliging)",
+      "category": "Voeding & Elektrische Veiligheid",
+      "explanation": "Beveiliging die schade voorkomt wanneer de aangesloten componenten meer vermogen vragen dan de voeding veilig kan leveren."
+    },
+    {
+      "term": "ErP",
+      "fullName": "Energy-related Products (Europese ecodesign-richtlijn)",
+      "category": "Voeding & Elektrische Veiligheid",
+      "explanation": "Europese norm die het maximale sluimerverbruik van elektronische toestellen in stand-by beperkt (bv. max. 0,3 W)."
+    },
+    {
+      "term": "VRM",
+      "fullName": "Voltage Regulator Module (spanningsregelaarmodule)",
+      "category": "Processor & Geheugen",
+      "explanation": "Groep spoelen, MOSFET's en condensatoren rond de CPU-socket die +12 V omzet naar een zeer stabiele lage kernspanning (~1,1–1,35 V)."
+    },
+    {
+      "term": "MOSFET",
+      "fullName": "Metal-Oxide-Semiconductor Field-Effect Transistor",
+      "category": "Processor & Geheugen",
+      "explanation": "Snelle elektronische schakeltransistor die in VRM-fasen wordt gebruikt om grote stromen efficiënt te regelen."
+    },
+    {
+      "term": "CPU",
+      "fullName": "Central Processing Unit (centrale processor)",
+      "category": "Processor & Geheugen",
+      "explanation": "Het rekencentrum van de computer dat programma-instructies uitvoert en berekeningen aanstuurt."
+    },
+    {
+      "term": "APU",
+      "fullName": "Accelerated Processing Unit",
+      "category": "Processor & Geheugen",
+      "explanation": "AMD-benaming voor een processor waarin zowel CPU-rekenkernen als een geïntegreerde grafische processor (iGPU) op één chip zitten."
+    },
+    {
+      "term": "GPU",
+      "fullName": "Graphics Processing Unit (grafische processor)",
+      "category": "Processor & Geheugen",
+      "explanation": "Gespecialiseerde processor die pixels, video en 3D-beelden parallel berekent en naar het beeldscherm stuurt."
+    },
+    {
+      "term": "iGPU",
+      "fullName": "Integrated Graphics Processing Unit",
+      "category": "Processor & Geheugen",
+      "explanation": "Grafische kern die rechtstreeks in de processor is ingebouwd, waardoor geen aparte grafische insteekkaart nodig is."
+    },
+    {
+      "term": "IHS",
+      "fullName": "Integrated Heat Spreader (metalen warmteverdeler)",
+      "category": "Processor & Geheugen",
+      "explanation": "De vernikkelde koperen kap bovenop de processor die de chip beschermt en warmte gelijkmatig overdraagt aan de koelpasta en koeler."
+    },
+    {
+      "term": "PGA",
+      "fullName": "Pin Grid Array",
+      "category": "Processor & Geheugen",
+      "explanation": "Sockettype (zoals AMD AM4) waarbij de fijne contactpinnen aan de onderzijde van de processor zelf zitten; buigen heel snel bij verkeerd vastpakken."
+    },
+    {
+      "term": "ZIF",
+      "fullName": "Zero Insertion Force",
+      "category": "Processor & Geheugen",
+      "explanation": "Socketmechanisme met een hendel waardoor de processor zonder enige kracht in de contactgaatjes valt en pas bij het sluiten wordt vastgeklemd."
+    },
+    {
+      "term": "TDP",
+      "fullName": "Thermal Design Power (thermisch ontwerpvermogen)",
+      "category": "Processor & Geheugen",
+      "explanation": "Richtwaarde in watt (bv. 65 W) voor de maximale hoeveelheid warmte die een koeloplossing continu moet kunnen afvoeren."
+    },
+    {
+      "term": "PWM",
+      "fullName": "Pulse-Width Modulation (pulsbreedtemodulatie)",
+      "category": "Processor & Geheugen",
+      "explanation": "4-pins regeltechniek waarmee het moederbord het toerental van een ventilator nauwkeurig regelt op basis van temperatuur."
+    },
+    {
+      "term": "RPM",
+      "fullName": "Revolutions Per Minute (omwentelingen per minuut)",
+      "category": "Processor & Geheugen",
+      "explanation": "Maat voor de draaisnelheid van een ventilator, gemeten via de 3e pin (tachosignaal) op CPU_FAN of SYS_FAN."
+    },
+    {
+      "term": "RAM",
+      "fullName": "Random Access Memory (werkgeheugen)",
+      "category": "Processor & Geheugen",
+      "explanation": "Snel, vluchtig werkgeheugen waarin actieve programma's en gegevens staan zolang de computer aan staat."
+    },
+    {
+      "term": "DDR4",
+      "fullName": "Double Data Rate 4",
+      "category": "Processor & Geheugen",
+      "explanation": "Vierde generatie DDR-werkgeheugen (288 contacten, 1,20 V standaard) met een eigen asymmetrische inkeping zodat het niet in DDR3/DDR5 past."
+    },
+    {
+      "term": "DIMM",
+      "fullName": "Dual In-line Memory Module",
+      "category": "Processor & Geheugen",
+      "explanation": "Standaard langwerpige geheugenmodule voor desktopcomputers met aparte contactrijen aan voor- en achterzijde."
+    },
+    {
+      "term": "UDIMM",
+      "fullName": "Unbuffered DIMM",
+      "category": "Processor & Geheugen",
+      "explanation": "Standaard ongebufferd desktop-werkgeheugen zonder extra bufferchip (in tegenstelling tot server-RDIMM)."
+    },
+    {
+      "term": "SPD",
+      "fullName": "Serial Presence Detect",
+      "category": "Processor & Geheugen",
+      "explanation": "Klein geheugenchipje op een RAM-module waaruit het moederbord bij opstarten automatisch de veilige basisinstellingen (bv. 2133 MT/s) uitleest."
+    },
+    {
+      "term": "JEDEC",
+      "fullName": "Joint Electron Device Engineering Council",
+      "category": "Processor & Geheugen",
+      "explanation": "Internationale standaardisatieorganisatie die de veilige basissnelheden en spanningen voor DDR-geheugen vastlegt."
+    },
+    {
+      "term": "XMP",
+      "fullName": "Extreme Memory Profile",
+      "category": "Processor & Geheugen",
+      "explanation": "Vooraf getest snelheidsprofiel op de RAM-module (bv. 3200 MT/s @ 1,35 V) dat je in het BIOS/UEFI kan inschakelen."
+    },
+    {
+      "term": "MT/s",
+      "fullName": "Megatransfers per seconde",
+      "category": "Processor & Geheugen",
+      "explanation": "Aantal miljoenen gegevensoverdrachten per seconde op een geheugenbus (vaak losjes aangeduid als 'MHz', bv. DDR4-3200 = 3200 MT/s)."
+    },
+    {
+      "term": "SSD",
+      "fullName": "Solid State Drive",
+      "category": "Opslag & Uitbreiding",
+      "explanation": "Snelle, stille en schokbestendige opslagschijf op basis van flashgeheugen zonder bewegende onderdelen."
+    },
+    {
+      "term": "HDD",
+      "fullName": "Hard Disk Drive (magnetische harde schijf)",
+      "category": "Opslag & Uitbreiding",
+      "explanation": "Mechanische opslagschijf met ronddraaiende magnetische schijven en lees-/schrijfkoppen; trager dan een SSD maar goedkoop per GB."
+    },
+    {
+      "term": "SATA",
+      "fullName": "Serial Advanced Technology Attachment",
+      "category": "Opslag & Uitbreiding",
+      "explanation": "Standaard aansluiting voor 2,5\" SSD's en 3,5\" HDD's met een 15-pins voedingsstekker en 7-pins datakabel (SATA III tot 6 Gbps)."
+    },
+    {
+      "term": "NVMe",
+      "fullName": "Non-Volatile Memory Express",
+      "category": "Opslag & Uitbreiding",
+      "explanation": "Modern, razendsnel opslagprotocol dat flashgeheugen rechtstreeks over de PCI Express-bus aanspreekt (veel sneller dan SATA)."
+    },
+    {
+      "term": "M.2",
+      "fullName": "M.2 vormfactor (Next Generation Form Factor)",
+      "category": "Opslag & Uitbreiding",
+      "explanation": "Compacte insteekvormfactor rechtstreeks op het moederbord (bv. 22 × 80 mm = 2280) voor NVMe- of SATA-SSD's zonder kabels."
+    },
+    {
+      "term": "PCIe",
+      "aliases": ["PCI Express"],
+      "fullName": "Peripheral Component Interconnect Express",
+      "category": "Opslag & Uitbreiding",
+      "explanation": "Snelle seriële uitbreidingsbus op het moederbord voor insteekkaarten zoals grafische kaarten (x16) of netwerk-/uitbreidingskaarten (x1)."
+    },
+    {
+      "term": "SLC",
+      "fullName": "Single-Level Cell",
+      "category": "Opslag & Uitbreiding",
+      "explanation": "Snelle flashgeheugentechniek (1 bit per cel) die SSD's als tijdelijke schrijfcache gebruiken om pieksnelheden hoog te houden."
+    },
+    {
+      "term": "3D-NAND",
+      "fullName": "3D NAND Flashgeheugen",
+      "category": "Opslag & Uitbreiding",
+      "explanation": "Niet-vluchtig flashgeheugen waarbij geheugencellen verticaal in meerdere lagen op elkaar gestapeld zijn voor hogere capaciteit en levensduur."
+    },
+    {
+      "term": "SMART",
+      "fullName": "Self-Monitoring, Analysis and Reporting Technology",
+      "category": "Opslag & Uitbreiding",
+      "explanation": "Ingebouwd diagnosesysteem in SSD's en HDD's dat slijtage, temperatuur en lees-/schrijffouten bijhoudt."
+    },
+    {
+      "term": "TRIM",
+      "fullName": "TRIM-commando (flash-optimalisatie)",
+      "category": "Opslag & Uitbreiding",
+      "explanation": "Signaal van het besturingssysteem aan een SSD om gewiste gegevensblokken op voorhand op te ruimen zodat de schrijfsnelheid hoog blijft."
+    },
+    {
+      "term": "MTBF",
+      "fullName": "Mean Time Between Failures",
+      "category": "Opslag & Uitbreiding",
+      "explanation": "Statistische gemiddelde bedrijfstijd tussen storingen (uitgedrukt in uren) als betrouwbaarheidsindicator uit de datasheet."
+    },
+    {
+      "term": "TBW",
+      "fullName": "Terabytes Written",
+      "category": "Opslag & Uitbreiding",
+      "explanation": "Totale hoeveelheid gegevens (in terabyte) die gegarandeerd naar een SSD geschreven kan worden binnen de opgegeven levensduur."
+    },
+    {
+      "term": "RAID",
+      "fullName": "Redundant Array of Independent Disks",
+      "category": "Opslag & Uitbreiding",
+      "explanation": "Techniek om meerdere opslagschijven te combineren voor hogere snelheid (RAID 0) en/of fouttolerantie via spiegeling (RAID 1/10)."
+    },
+    {
+      "term": "I/O",
+      "fullName": "Input/Output (in- en uitvoer)",
+      "category": "Poorten & Interfaces",
+      "explanation": "Verzamelnaam voor alle externe en interne aansluitingen (poorten en schakelaars) waarlangs gegevens of signalen binnen- en buitengaan."
+    },
+    {
+      "term": "HDMI",
+      "fullName": "High-Definition Multimedia Interface",
+      "category": "Poorten & Interfaces",
+      "explanation": "Digitale beeld- en geluidskabel tussen computer en monitor of televisie (op de A520M S2H tot 4K @ 60 Hz)."
+    },
+    {
+      "term": "HDCP",
+      "fullName": "High-bandwidth Digital Content Protection",
+      "category": "Poorten & Interfaces",
+      "explanation": "Digitale kopieerbeveiliging over HDMI/DVI voor beschermde video-inhoud."
+    },
+    {
+      "term": "VGA",
+      "fullName": "Video Graphics Array (15-pins D-Sub)",
+      "category": "Poorten & Interfaces",
+      "explanation": "Klassieke blauwe analoge beeldschermaansluiting met 15 pinnen en twee schroefjes."
+    },
+    {
+      "term": "DVI-D",
+      "fullName": "Digital Visual Interface — Digital only",
+      "category": "Poorten & Interfaces",
+      "explanation": "Witte digitale beeldschermpoort zonder analoge pinnen rond het platte sleufcontact."
+    },
+    {
+      "term": "USB",
+      "fullName": "Universal Serial Bus",
+      "category": "Poorten & Interfaces",
+      "explanation": "Universele aansluiting voor randapparatuur en gegevensoverdracht (zwart = USB 2.0, blauw = USB 3.2 Gen 1 tot 5 Gbps)."
+    },
+    {
+      "term": "LAN",
+      "fullName": "Local Area Network (lokaal netwerk)",
+      "category": "Poorten & Interfaces",
+      "explanation": "Bekabeld lokaal computernetwerk via Ethernet (op ons moederbord 1 Gigabit per seconde)."
+    },
+    {
+      "term": "GbE",
+      "fullName": "Gigabit Ethernet (1000 Mbps)",
+      "category": "Poorten & Interfaces",
+      "explanation": "Netwerkstandaard voor bekabelde Ethernet-verbindingen met een doorvoersnelheid tot 1000 Mbps (1 Gbps)."
+    },
+    {
+      "term": "RJ-45",
+      "fullName": "Registered Jack 45 (8P8C netwerkconnector)",
+      "category": "Poorten & Interfaces",
+      "explanation": "De standaard 8-polige modulaire klikstekker voor bekabelde Ethernet-netwerkkabels."
+    },
+    {
+      "term": "MAC",
+      "fullName": "Media Access Control (fysiek netwerkadres)",
+      "category": "Poorten & Interfaces",
+      "explanation": "Uniek 48-bits hardwareadres (bv. B42E993DEADD) van de netwerkkaart, afgedrukt op de barcodesticker boven de LAN-poort."
+    },
+    {
+      "term": "PS/2",
+      "fullName": "Personal System/2 (6-pins Mini-DIN)",
+      "category": "Poorten & Interfaces",
+      "explanation": "Klassieke ronde paars-groene combopoort voor oudere bedrade toetsenborden of muizen."
+    },
+    {
+      "term": "COM",
+      "aliases": ["RS-232"],
+      "fullName": "Communicatiepoort (RS-232 serieel)",
+      "category": "Poorten & Interfaces",
+      "explanation": "Klassieke seriële interface die in industriële automatisering nog vaak wordt gebruikt om PLC's, regelaars of meettoestellen aan te sluiten."
+    },
+    {
+      "term": "LED",
+      "fullName": "Light-Emitting Diode (lichtgevende diode)",
+      "category": "Hardware & Praktijk",
+      "explanation": "Zuinig lichtlampje gebruikt als statusindicator (bv. Power-LED, HDD-activiteit of Q-Flash status)."
+    },
+    {
+      "term": "ARGB",
+      "fullName": "Addressable RGB (5 V digitaal aanstuurbare LED's)",
+      "category": "Hardware & Praktijk",
+      "explanation": "5 V LED-verlichting waarbij elke LED afzonderlijk van kleur kan veranderen; nooit verwisselen met 12 V RGB!"
+    },
+    {
+      "term": "PCB",
+      "fullName": "Printed Circuit Board (printplaat)",
+      "category": "Hardware & Praktijk",
+      "explanation": "De meerlaagse isolerende dragerplaat met koperen geleidingsbanen waarop alle elektronische componenten gesoldeerd zijn."
+    },
+    {
+      "term": "IC",
+      "fullName": "Integrated Circuit (geïntegreerde schakeling / chip)",
+      "category": "Hardware & Praktijk",
+      "explanation": "Elektronische chip waarin duizenden tot miljarden transistors op één klein stukje silicium zijn ondergebracht."
+    },
+    {
+      "term": "SPI",
+      "fullName": "Serial Peripheral Interface",
+      "category": "Hardware & Praktijk",
+      "explanation": "Snelle seriële communicatiebus op korte afstand op printplaten, o.a. gebruikt voor de BIOS-flashchip."
+    },
+    {
+      "term": "EAN",
+      "fullName": "European Article Number (13-cijferige barcode)",
+      "category": "Hardware & Praktijk",
+      "explanation": "Uniek Europees productnummer op verpakkingen en typeplaatjes, handig om tijdens Opdracht Inventaris exact het juiste model te verifiëren."
+    },
+    {
+      "term": "PH2",
+      "fullName": "Phillips maat 2 (kruiskopschroevendraaier)",
+      "category": "Hardware & Praktijk",
+      "explanation": "De standaard kruiskopmaat die op nagenoeg alle PC-vijzen past (zowel M3-moederbordvijzen als #6-32 voedingsvijzen)."
+    },
+    {
+      "term": "SFF-8201",
+      "fullName": "Small Form Factor 8201 (2,5\" schijfstandaard)",
+      "category": "Hardware & Praktijk",
+      "explanation": "Industriële maatstandaard die de exacte buitenmaten (100 × 70 mm) en M3-schroefgaten van 2,5\"-schijven vastlegt."
+    },
+    {
+      "term": "Hz",
+      "fullName": "Hertz (cycli per seconde)",
+      "category": "Hardware & Praktijk",
+      "explanation": "Eenheid voor frequentie: bij monitoren het aantal beeldverversingen per seconde (bv. 60 Hz) en bij wisselspanning de netfrequentie (50 Hz)."
+    },
+    {
+      "term": "fps",
+      "fullName": "Frames Per Second (beelden per seconde)",
+      "category": "Hardware & Praktijk",
+      "explanation": "Aantal volledige beelden dat de grafische processor elke seconde berekent en naar het scherm stuurt."
+    }
+  ]
+}

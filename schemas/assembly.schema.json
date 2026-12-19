@@ -1,0 +1,329 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://orion3d.local/schemas/assembly.schema.json",
+  "title": "Orion3D Assembly Definition",
+  "description": "Beschrijving van een volledige opstelling met onderdelen, kabels, blokkades en controles.",
+  "type": "object",
+  "required": ["id", "title", "version", "domain", "camera", "instances"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "title": { "type": "string", "minLength": 1 },
+    "subtitle": { "type": "string" },
+    "version": { "type": "string" },
+    "domain": {
+      "type": "string",
+      "enum": ["pc-hardware", "networking", "industrial", "embedded", "mechanics"]
+    },
+    "camera": {
+      "type": "object",
+      "required": ["position", "target"],
+      "additionalProperties": false,
+      "properties": {
+        "position": {
+          "type": "array",
+          "items": { "type": "number" },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "target": {
+          "type": "array",
+          "items": { "type": "number" },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "minDistance": { "type": "number", "exclusiveMinimum": 0 },
+        "maxDistance": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "workbenchCamera": {
+      "type": "object",
+      "required": ["position", "target"],
+      "additionalProperties": false,
+      "properties": {
+        "position": {
+          "type": "array",
+          "items": { "type": "number" },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "target": {
+          "type": "array",
+          "items": { "type": "number" },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "minDistance": { "type": "number", "exclusiveMinimum": 0 },
+        "maxDistance": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "walkthrough": {
+      "type": "string",
+      "description": "Optioneel relatief pad naar een walkthrough.json bestand in dezelfde assembly-map.",
+      "pattern": "\\.json$"
+    },
+    "glossary": {
+      "type": "string",
+      "description": "Optioneel relatief pad naar een glossary.json bestand met afkortingen en begripsverklaringen.",
+      "pattern": "\\.json$"
+    },
+    "safetyChecks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "safeLabel", "unsafeLabel", "initialSafe", "warning"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" },
+          "safeLabel": { "type": "string" },
+          "unsafeLabel": { "type": "string" },
+          "initialSafe": { "type": "boolean" },
+          "warning": { "type": "string" }
+        }
+      }
+    },
+    "instances": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "part", "role", "initialState"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "slot": {
+            "type": "string",
+            "description": "Herbruikbare rolnaam voor walkthroughs en templates (bv. motherboard, ram, storage, psu, case, monitor).",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "label": { "type": "string" },
+          "part": { "type": "string", "minLength": 1 },
+          "modes": {
+            "type": "array",
+            "description": "Optionele lijst van modi waarin deze instantie zichtbaar/actief is (standaard alle modi).",
+            "items": { "type": "string", "enum": ["inspect", "demo", "practice"] },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "role": {
+            "type": "string",
+            "enum": ["base", "removable", "locked"]
+          },
+          "lockedReason": { "type": "string" },
+          "initialState": {
+            "type": "string",
+            "enum": ["installed", "tray"]
+          },
+          "position": {
+            "type": "array",
+            "items": { "type": "number" },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "rotationDeg": {
+            "type": "array",
+            "items": { "type": "number" },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "allowedMounts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["instanceId", "node"],
+              "additionalProperties": false,
+              "properties": {
+                "instanceId": { "type": "string" },
+                "node": { "type": "string" }
+              }
+            }
+          },
+          "initialMount": {
+            "type": "object",
+            "required": ["instanceId", "node"],
+            "additionalProperties": false,
+            "properties": {
+              "instanceId": { "type": "string" },
+              "node": { "type": "string" }
+            }
+          },
+          "blockedBy": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "workbenchPose": {
+            "type": "object",
+            "required": ["position"],
+            "additionalProperties": false,
+            "properties": {
+              "position": {
+                "type": "array",
+                "items": { "type": "number" },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "rotationDeg": {
+                "type": "array",
+                "items": { "type": "number" },
+                "minItems": 3,
+                "maxItems": 3
+              }
+            }
+          },
+          "workbenchRole": {
+            "type": "string",
+            "enum": ["fixed", "removable"]
+          },
+          "missingOnPostMessage": { "type": "string" }
+        }
+      }
+    },
+    "cables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "interface", "color", "radiusMm", "from", "to", "initialConnected"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "label": { "type": "string" },
+          "modes": {
+            "type": "array",
+            "description": "Optionele lijst van modi waarin deze kabel actief is (standaard alle modi).",
+            "items": { "type": "string", "enum": ["inspect", "demo", "practice"] },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "interface": { "type": "string" },
+          "connectorLabel": { "type": "string" },
+          "color": { "type": "string" },
+          "profile": {
+            "type": "string",
+            "enum": ["round", "flat"]
+          },
+          "radiusMm": { "type": "number", "exclusiveMinimum": 0 },
+          "flatWidthMm": { "type": "number", "exclusiveMinimum": 0 },
+          "flatThicknessMm": { "type": "number", "exclusiveMinimum": 0 },
+          "from": {
+            "type": "object",
+            "required": ["instanceId", "node", "fixed"],
+            "additionalProperties": false,
+            "properties": {
+              "instanceId": { "type": "string" },
+              "node": { "type": "string" },
+              "fixed": { "type": "boolean" },
+              "plugRotationDeg": {
+                "type": "array",
+                "items": { "type": "number" },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "leadOffset": {
+                "type": "array",
+                "items": { "type": "number" },
+                "minItems": 3,
+                "maxItems": 3
+              }
+            }
+          },
+          "to": {
+            "type": "object",
+            "required": ["instanceId", "node"],
+            "additionalProperties": false,
+            "properties": {
+              "instanceId": { "type": "string" },
+              "node": { "type": "string" },
+              "plugRotationDeg": {
+                "type": "array",
+                "items": { "type": "number" },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "leadOffset": {
+                "type": "array",
+                "items": { "type": "number" },
+                "minItems": 3,
+                "maxItems": 3
+              }
+            }
+          },
+          "allowedToNodes": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "initialConnected": { "type": "boolean" },
+          "waypoints": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": { "type": "number" },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          },
+          "detachedStart": {
+            "type": "array",
+            "items": { "type": "number" },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "detachedEnd": {
+            "type": "array",
+            "items": { "type": "number" },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "workbenchRoute": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "waypoints": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": { "type": "number" },
+                  "minItems": 3,
+                  "maxItems": 3
+                }
+              },
+              "detachedStart": {
+                "type": "array",
+                "items": { "type": "number" },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "detachedEnd": {
+                "type": "array",
+                "items": { "type": "number" },
+                "minItems": 3,
+                "maxItems": 3
+              }
+            }
+          },
+          "blockedBy": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "connectedFeedback": { "type": "string" },
+          "missingOnPostMessage": { "type": "string" },
+          "wrongPortHint": { "type": "string" },
+          "splitConnector": {
+            "type": "object",
+            "required": ["label", "initialJoined"],
+            "additionalProperties": false,
+            "properties": {
+              "label": { "type": "string" },
+              "initialJoined": { "type": "boolean" },
+              "unjoinedWarning": { "type": "string" },
+              "joinedFeedback": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "id": "intenso-top-ssd-128gb",
+  "name": "Intenso 2,5\" SSD SATA III TOP (128 GB)",
+  "shortName": "SSD Intenso TOP 128 GB",
+  "category": "storage",
+  "model": "model.glb",
+  "dimensionsMm": {
+    "width": 70,
+    "height": 7,
+    "depth": 100
+  },
+  "summary": "2,5-inch SATA III Solid State Drive van 128 GB (art. 3812430, 100 × 70 × 7 mm, 33 g) met 3D-NAND + SLC-cache en SATA III-interface (6 Gbps).",
+  "datasheet": {
+    "title": "Intenso 2,5\" SSD SATA III TOP",
+    "file": "ssd-intern-25-top.pdf"
+  },
+  "provides": [
+    {
+      "node": "port_sata_power",
+      "kind": "port",
+      "interface": "sata-power",
+      "label": "SATA-voeding (15-pin)",
+      "description": "Brede 15-pins SATA-voedingsconnector met L-vormige inkeping (voeding vanaf de ATX-voeding)."
+    },
+    {
+      "node": "port_sata_data",
+      "kind": "port",
+      "interface": "sata-data",
+      "label": "SATA III data (7-pin)",
+      "description": "Smalle 7-pins SATA III dataconnector (6 Gbps) met L-vormige inkeping naar een SATA-poort op het moederbord."
+    }
+  ],
+  "plugsInto": {
+    "interface": "drive-bay-25",
+    "anchorNode": "anchor_ssd_mount",
+    "keyingHint": "Lijn de vier onderste M3-schroefgaten uit op de 2,5\"-montagebeugel met de SATA-connectoren vrij toegankelijk voor de kabels."
+  },
+  "inspectPoints": [
+    {
+      "id": "ssd-top",
+      "node": "inspect_ssd_top",
+      "title": "Bovenzijde & vormfactor (2,5\")",
+      "hint": "Klik op het label of de behuizing om de afmetingen, capaciteit en SSD-eigenschappen te bekijken.",
+      "cameraOffset": [0.0, 0.145, 0.055],
+      "details": [
+        {
+          "id": "ssd-model-capacity",
+          "node": "inspect_ssd_model",
+          "label": "Model & 2,5\" vormfactor",
+          "badge": "128 GB • 2,5\"",
+          "description": "Intenso 2,5\" SSD (Solid State Drive) SATA III TOP (128 GB, art. 3812430). Compacte 2,5-inch behuizing (100 × 70 × 7 mm, 33 g) met 3D-NAND flashgeheugen en SLC-cache (Single-Level Cell snelle schrijfbuffer): volledig stil (0 dB) en schokbestendig tot 1500 G / 0,5 ms.",
+          "cameraOffset": [0.0, 0.115, 0.035],
+          "hitNodes": ["ssd_top_sticker", "ssd_top_shell"]
+        },
+        {
+          "id": "ssd-performance",
+          "node": "inspect_ssd_perf",
+          "label": "SATA III prestaties & TBW",
+          "badge": "SATA III 6 Gbps",
+          "description": "Gebruikt het SATA III-protocol (Serial ATA, 6 Gbps) zonder bewegende onderdelen. Ondersteunt SMART (zelfdiagnose) en TRIM (opruimcommando voor flashgeheugen); MTBF (gemiddelde levensduur) 2.000.000 uur en schrijfduurzaamheid 60 TBW (Terabytes Written). Zoek de exacte maximale lees- en schrijfsnelheid op in de Intenso-datasheet.",
+          "cameraOffset": [0.04, 0.10, 0.06],
+          "hitNodes": ["ssd_main_lower", "ssd_seam_band", "ssd_rear_pillar_left", "ssd_rear_pillar_right"]
+        }
+      ]
+    },
+    {
+      "id": "ssd-connectors",
+      "node": "inspect_ssd_connectors",
+      "title": "SATA-aansluitingen (15-pin + 7-pin)",
+      "hint": "Bekijk de brede voedingsconnector en de smalle dataconnector met hun asymmetrische L-vorm.",
+      "cameraOffset": [-0.015, 0.025, 0.095],
+      "details": [
+        {
+          "id": "ssd-sata-power",
+          "node": "inspect_ssd_sata_power",
+          "label": "SATA-voeding (15-pin)",
+          "badge": "15-pin Power",
+          "description": "Brede 15-pins SATA-voedingsaansluiting (links bij label naar boven) met L-vormige keying-nok aan de buitenzijde. Voorziet de SSD van +5 V gelijkspanning vanaf de voeding; de iets langere massapinnen zorgen voor veilige contactvolgorde.",
+          "cameraOffset": [-0.02, 0.018, 0.065],
+          "hitNodes": ["grp_sata_power"]
+        },
+        {
+          "id": "ssd-sata-data",
+          "node": "inspect_ssd_sata_data",
+          "label": "SATA III data (7-pin)",
+          "badge": "7-pin Data",
+          "description": "Smalle 7-pins SATA III dataconnector (rechts bij label naar boven) met L-vormige keying-nok. Verbindt de SSD via een SATA-datakabel met één van de SATA3-poorten op het moederbord (tot 6 Gbps).",
+          "cameraOffset": [0.02, 0.018, 0.065],
+          "hitNodes": ["grp_sata_data"]
+        }
+      ]
+    },
+    {
+      "id": "ssd-bottom",
+      "node": "inspect_ssd_bottom",
+      "title": "Typeplaatje & M3-montagegaten",
+      "hint": "Draai de SSD om en lees artikelnummer, EAN en voedingsspecificaties af voor de inventarisatie.",
+      "cameraOffset": [0.0, -0.145, -0.045],
+      "details": [
+        {
+          "id": "ssd-spec-label",
+          "node": "inspect_ssd_label_back",
+          "label": "Typeplaatje (inventaris)",
+          "badge": "Art. 3812430",
+          "description": "Technisch etiket op de onderzijde met capaciteit (128 GB), artikelnummer 3812430, EAN-code 4 034303 016679, voedingsspanning (DC +5 V / 1,0 A) en duurzaamheid (60 TBW).",
+          "cameraOffset": [0.0, -0.115, -0.032],
+          "hitNodes": ["ssd_bottom_label"]
+        },
+        {
+          "id": "ssd-m3-holes",
+          "node": "inspect_ssd_mounts",
+          "label": "M3-montagegaten (SFF-8201)",
+          "badge": "4+4× M3",
+          "description": "Vier onderste (61,72 × 76,60 mm) en vier zijdelingse M3-schroefgaten volgens de 2,5\" SFF-8201 standaard voor montage op de SSD-beugel achter de moederbordplaat of in een 2,5\"-slede.",
+          "cameraOffset": [0.055, -0.055, -0.045],
+          "hitNodes": ["grp_ssd_mount_bottom", "grp_ssd_mount_sides"]
+        }
+      ]
+    }
+  ]
+}

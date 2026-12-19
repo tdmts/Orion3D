@@ -1,0 +1,159 @@
+{
+  "id": "sharkoon-shp-bronze-600w",
+  "name": "Sharkoon SHP Bronze 600 W (ATX 2.3 Voeding)",
+  "shortName": "Voeding SHP Bronze 600 W",
+  "category": "psu",
+  "model": "model.glb",
+  "dimensionsMm": {
+    "width": 150,
+    "height": 86,
+    "depth": 140
+  },
+  "summary": "ATX 2.3 schakelende voeding van 600 W met 80 PLUS Bronze-certificering, Active PFC, stille 120 mm ventilator met draadrooster, enkele +12 V rail (45 A / 540 W) en vaste zwarte platte kabels.",
+  "datasheet": {
+    "title": "Sharkoon SHP Bronze Datasheet",
+    "file": "ds-shp-bronze-en-07.pdf"
+  },
+  "provides": [
+    {
+      "node": "port_iec_c14",
+      "kind": "port",
+      "interface": "iec-c14-ac",
+      "label": "IEC C14 netentree (100–240 VAC)",
+      "description": "3-pins netspanningsingang (fase, nul en randaarding PE) voor de voedingskabel vanuit het stopcontact."
+    },
+    {
+      "node": "port_psu_atx24_origin",
+      "kind": "port",
+      "interface": "atx-24pin-source",
+      "label": "Uitgang 20+4-pin ATX hoofdvoeding"
+    },
+    {
+      "node": "port_psu_atx12v_origin",
+      "kind": "port",
+      "interface": "atx-12v-8pin-source",
+      "label": "Uitgang 4+4-pin ATX_12V CPU-voeding"
+    },
+    {
+      "node": "port_psu_sata_power_origin",
+      "kind": "port",
+      "interface": "sata-power-source",
+      "label": "Uitgang 15-pin SATA-voeding"
+    }
+  ],
+  "plugsInto": {
+    "interface": "psu-bay-atx",
+    "anchorNode": "anchor_psu_mount",
+    "keyingHint": "Plaats de voeding met de 120 mm ventilator naar beneden boven het bodemfilter en lijn de 4 asymmetrische #6-32 ATX-schroefgaten uit op de achterzijde van de behuizing."
+  },
+  "inspectPoints": [
+    {
+      "id": "psu-rear",
+      "node": "inspect_psu_rear",
+      "title": "Achterzijde: netentree, schakelaar & honingraat",
+      "hint": "Klik op de IEC C14-ingang, de I/O-schakelaar, het honingraatrooster of de ATX-schroefgaten voor uitleg.",
+      "cameraOffset": [-0.24, 0.035, 0.02],
+      "details": [
+        {
+          "id": "psu-iec-c14",
+          "node": "inspect_psu_iec",
+          "label": "IEC 60320 C14 netentree",
+          "badge": "100–240 VAC",
+          "description": "Driepolige apparatensteker voor wisselspanning (100–240 VAC, 47–63 Hz, 10 A / 5 A bij 110/230 V, Active PFC). De iets langere middelste pin (PE) verbindt eerst de randaarding met de metalen behuizing.",
+          "cameraOffset": [-0.14, 0.01, -0.02],
+          "hitNodes": ["iec_c14"]
+        },
+        {
+          "id": "psu-io-switch",
+          "node": "inspect_psu_switch",
+          "label": "I/O-netschakelaar",
+          "badge": "0 = UIT / I = AAN",
+          "description": "Hoofdschakelaar op de netspanning. Zet deze schakelaar in het labo altijd eerst op stand 0 (uit) en trek daarna de netspanningskabel los voor je de PC-behuizing opent.",
+          "cameraOffset": [-0.13, 0.015, -0.02],
+          "hitNodes": ["io_switch"]
+        },
+        {
+          "id": "psu-honeycomb",
+          "node": "inspect_psu_honeycomb",
+          "label": "Honingraatventilatie & interne hoogspanning",
+          "badge": "Niet openen!",
+          "description": "Zeshoekig uitblaasrooster voor warme lucht met lage luchtweerstand. Erachter zie je de koperen PFC-spoel en primaire elco's: open een voeding nooit — condensatoren houden ook na uitschakelen gevaarlijke spanning vast.",
+          "cameraOffset": [-0.16, 0.01, 0.02],
+          "hitNodes": ["psu_honeycomb", "grp_psu_internals"]
+        },
+        {
+          "id": "psu-mounting-holes",
+          "node": "inspect_psu_mounts",
+          "label": "4× ATX-schroefgaten (#6-32)",
+          "badge": "Asymmetrisch",
+          "description": "Vier #6-32 schroefgaten volgens het Intel ATX-patroon (één gat zit asymmetrisch verschoven) waarmee de voeding met 4 vijzen stevig aan de achterkant van de Sharkoon S1000 wordt vastgezet.",
+          "cameraOffset": [-0.15, 0.03, 0.04],
+          "hitNodes": ["grp_psu_mount_holes"]
+        }
+      ]
+    },
+    {
+      "id": "psu-label",
+      "node": "inspect_psu_label",
+      "title": "Typeplaatje & DC-spanningsrails (600 W)",
+      "hint": "Lees op het typeplaatje het totaalvermogen, het 80 PLUS Bronze-label en de uitgangsspanningen en stromen per rail af.",
+      "cameraOffset": [0.0, 0.01, 0.25],
+      "details": [
+        {
+          "id": "psu-label-model",
+          "node": "inspect_psu_label_model",
+          "label": "SHP Bronze 600 W behuizing & 80 PLUS Bronze",
+          "badge": "600 W • ATX 2.3",
+          "description": "Sharkoon SHP Bronze 600 W (EAN 4044951028962, ATX 2.3, 140 × 150 × 86 mm, MTBF min. 100.000 uur). 80 PLUS Bronze-gecertificeerd (bekijk de rendementswaarden bij 20 %, 50 % en 100 % belasting in ds-shp-bronze-en-07.pdf), ErP stand-byverbruik max. 0,3 W en OVP/UVP/SCP/OPP-beveiliging (over-/onderspanning, kortsluiting en overbelasting).",
+          "cameraOffset": [0.0, -0.02, 0.25],
+          "hitNodes": ["grp_psu_casing"]
+        },
+        {
+          "id": "psu-label-rails",
+          "node": "inspect_psu_label_rails",
+          "label": "Typeplaatje & DC-spanningsrails",
+          "badge": "+12 V: 45 A (540 W)",
+          "description": "Lees de volledige Output (DC)-tabel rechtstreeks af op het typeplaatje: een enkele +12 V rail van 45 A (max. 540 W) voor processor, grafische kaart en ventilatoren, +3,3 V (20 A) en +5 V (20 A) samen max. 120 W voor moederbordlogica, USB en SSD, plus de negatieve rail (−12 V, 0,3 A) en de aparte stand-bylijn (+5 VSB, 2,5 A) die actief blijft zodra de stekker in het stopcontact zit.",
+          "cameraOffset": [0.015, 0.036, 0.245],
+          "hitNodes": ["psu_label_sticker"]
+        }
+      ]
+    },
+    {
+      "id": "psu-fan",
+      "node": "inspect_psu_fan",
+      "title": "120 mm ventilator & draadrooster",
+      "hint": "Bekijk de onderzijde van de voeding met de stille 120 mm aanzuigventilator en het zwarte draadrooster.",
+      "cameraOffset": [0.0, -0.24, -0.055],
+      "details": [
+        {
+          "id": "psu-fan-120",
+          "node": "inspect_psu_fan",
+          "label": "120 mm ventilator (Sleeve Bearing)",
+          "badge": "120 mm",
+          "description": "Stille 120 mm axiaalventilator beschermd door een zwart cirkelvormig draadrooster (finger guard). In de Sharkoon S1000 wijst dit rooster naar beneden om koele buitenlucht door het afneembare bodemstoffilter aan te zuigen.",
+          "cameraOffset": [0.0, -0.21, -0.045],
+          "hitNodes": ["psu_fan_120"]
+        }
+      ]
+    },
+    {
+      "id": "psu-cables",
+      "node": "inspect_psu_cables",
+      "title": "Vaste zwarte kabelbundels",
+      "hint": "Bekijk de kabeldoorvoer aan de voorzijde van de voeding (20+4-pin ATX, 4+4-pin CPU en SATA-voeding).",
+      "cameraOffset": [0.22, 0.04, 0.08],
+      "details": [
+        {
+          "id": "psu-cable-exit",
+          "node": "inspect_psu_cables",
+          "label": "Vaste platte kabels & trekontlasting",
+          "badge": "Non-modulair",
+          "description": "De SHP Bronze 600 W is niet-modulair en heeft vaste zwarte platte kabels (max. kabellengte 88 cm) met rubberen doorvoertule: 1× 20+4-pin ATX (55 cm), 1× 8-pin + 1× 4+4-pin CPU (60+15 cm), 2× 6+2-pin PCIe (55+15 cm), 6× SATA-voeding en 3× IDE/Molex. In de 3D-weergave zie je de drie hoofd-labokabels (20+4-pin, 4+4-pin en SATA-voeding).",
+          "cameraOffset": [0.16, 0.025, 0.06],
+          "hitNodes": ["grp_psu_cable_grommet"]
+        }
+      ]
+    }
+  ]
+}

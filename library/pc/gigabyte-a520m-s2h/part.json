@@ -1,0 +1,653 @@
+{
+  "id": "gigabyte-a520m-s2h",
+  "name": "Gigabyte A520M S2H (met Ryzen 3 4300G + Wraith Stealth)",
+  "shortName": "Moederbord A520M S2H",
+  "category": "motherboard",
+  "model": "model.glb",
+  "dimensionsMm": {
+    "width": 205,
+    "height": 50,
+    "depth": 244
+  },
+  "summary": "Micro-ATX moederbord met Socket AM4, A520-chipset, twee DDR4 DIMM-slots en voorgemonteerde AMD Ryzen 3 4300G met Wraith Stealth koeler.",
+  "datasheet": {
+    "title": "Gigabyte A520M S2H User's Manual",
+    "file": "mb-manual-a520m-s2h-e-1301.pdf"
+  },
+  "plugsInto": {
+    "interface": "motherboard-matx",
+    "anchorNode": "anchor_mb_mount",
+    "keyingHint": "Lijn het achterpaneel (Rear I/O) uit op de achterste uitsparing van de behuizing en laat de 6 schroefgaten op de messing afstandsbusjes rusten."
+  },
+  "provides": [
+    {
+      "node": "mount_dimm_a1",
+      "kind": "mount",
+      "interface": "ddr4-dimm",
+      "label": "DIMM-slot DDR4_A1",
+      "description": "Eerste DDR4-geheugenslot (dichtst bij de processor).",
+      "latchNodes": ["latch_dimm_a1_top", "latch_dimm_a1_bottom"],
+      "allowedOrientations": [0],
+      "insertAxis": [0, 1, 0],
+      "insertDistance": 0.055,
+      "preferred": true
+    },
+    {
+      "node": "mount_dimm_b1",
+      "kind": "mount",
+      "interface": "ddr4-dimm",
+      "label": "DIMM-slot DDR4_B1",
+      "description": "Tweede DDR4-geheugenslot.",
+      "latchNodes": ["latch_dimm_b1_top", "latch_dimm_b1_bottom"],
+      "allowedOrientations": [0],
+      "insertAxis": [0, 1, 0],
+      "insertDistance": 0.055,
+      "preferred": false
+    },
+    {
+      "node": "port_cpu_fan",
+      "kind": "port",
+      "interface": "fan-4pin-pwm",
+      "label": "CPU_FAN (4-pin)",
+      "description": "Ventilatoraansluiting voor de processorkoeler; het moederbord meet hier het toerental."
+    },
+    {
+      "node": "port_sys_fan1",
+      "kind": "port",
+      "interface": "fan-4pin-pwm",
+      "label": "SYS_FAN1 (4-pin)",
+      "description": "Aansluiting voor een kastventilator (niet voor de processorkoeler)."
+    },
+    {
+      "node": "port_sys_fan2",
+      "kind": "port",
+      "interface": "fan-4pin-pwm",
+      "label": "SYS_FAN2 (4-pin)",
+      "description": "Tweede aansluiting voor een kastventilator."
+    },
+    {
+      "node": "port_cooler_fan_origin",
+      "kind": "port",
+      "interface": "fan-4pin-pwm-source",
+      "label": "Wraith Stealth kabeluitgang"
+    },
+    {
+      "node": "port_atx24",
+      "kind": "port",
+      "interface": "atx-24pin",
+      "label": "ATX 24-pin hoofdvoeding"
+    },
+    {
+      "node": "port_atx12v_8pin",
+      "kind": "port",
+      "interface": "atx-12v-8pin",
+      "label": "ATX_12V 8-pin CPU-voeding"
+    },
+    {
+      "node": "port_sata3_0",
+      "kind": "port",
+      "interface": "sata-data",
+      "label": "SATA3 0"
+    },
+    {
+      "node": "port_sata3_1",
+      "kind": "port",
+      "interface": "sata-data",
+      "label": "SATA3 1"
+    },
+    {
+      "node": "port_sata3_2",
+      "kind": "port",
+      "interface": "sata-data",
+      "label": "SATA3 2"
+    },
+    {
+      "node": "port_sata3_3",
+      "kind": "port",
+      "interface": "sata-data",
+      "label": "SATA3 3"
+    },
+    {
+      "node": "port_f_panel",
+      "kind": "port",
+      "interface": "front-panel",
+      "label": "F_PANEL (2×5 header)"
+    },
+    {
+      "node": "port_fpanel_pled",
+      "kind": "port",
+      "interface": "fpanel-pled",
+      "label": "F_PANEL: PLED +/- (pin 2–4)"
+    },
+    {
+      "node": "port_fpanel_pw",
+      "kind": "port",
+      "interface": "fpanel-pw",
+      "label": "F_PANEL: POWER SW (pin 6–8)"
+    },
+    {
+      "node": "port_fpanel_hdd",
+      "kind": "port",
+      "interface": "fpanel-hdd",
+      "label": "F_PANEL: HDD LED +/- (pin 1–3)"
+    },
+    {
+      "node": "port_fpanel_res",
+      "kind": "port",
+      "interface": "fpanel-res",
+      "label": "F_PANEL: RESET SW (pin 5–7)"
+    },
+    {
+      "node": "port_f_u32",
+      "kind": "port",
+      "interface": "usb3-19pin",
+      "label": "F_U32 (USB 3.2 Gen 1 front)"
+    },
+    {
+      "node": "port_f_audio",
+      "kind": "port",
+      "interface": "hd-audio-front",
+      "label": "F_AUDIO (Front Panel Audio)"
+    },
+    {
+      "node": "port_hdmi",
+      "kind": "port",
+      "interface": "hdmi",
+      "label": "HDMI 2.1 (Rear I/O)"
+    },
+    {
+      "node": "port_usb2_top",
+      "kind": "port",
+      "interface": "usb-a",
+      "label": "USB 2.0 (Toetsenbord / Rear I/O)"
+    }
+  ],
+  "inspectPoints": [
+    {
+      "id": "rear-io",
+      "node": "inspect_rear_usb",
+      "title": "Achterpaneel (Rear I/O)",
+      "hint": "Klik op een genummerde poort in 3D of in de lijst rechts voor een close-up en uitleg per aansluiting.",
+      "cameraOffset": [-0.22, 0.042, 0.0],
+      "details": [
+        {
+          "id": "kb-usb2",
+          "node": "port_usb2_top",
+          "label": "2× USB 2.0",
+          "badge": "KB_MS_USB",
+          "description": "Twee USB 2.0/1.1 Type-A poorten (zwart binnenstuk, 4 contacten, tot 480 Mbps) bovenaan het blok. Geschikt voor toetsenbord, muis of algemene randapparatuur.",
+          "cameraOffset": [-0.075, 0.012, 0.016],
+          "hitNodes": ["port_usb2_top", "port_usb2_bottom"]
+        },
+        {
+          "id": "kb-ps2",
+          "node": "port_ps2_combo",
+          "label": "PS/2 combo",
+          "badge": "KB_MS_USB",
+          "description": "6-pins Mini-DIN combo-poort (half paars, half groen) onderaan het blok voor een klassiek PS/2-toetsenbord of PS/2-muis. Niet hot-pluggable.",
+          "cameraOffset": [-0.075, 0.01, 0.016]
+        },
+        {
+          "id": "vga",
+          "node": "port_vga_dsub",
+          "label": "VGA (D-Sub)",
+          "badge": "VGA",
+          "description": "Analoge 15-pins D-Sub (DE-15, blauw) beeldschermaansluiting met schroefvergrendeling (tot 1920×1200 @ 60 Hz via de geïntegreerde GPU van de Ryzen 3 4300G).",
+          "cameraOffset": [-0.085, 0.014, 0.016]
+        },
+        {
+          "id": "dvi-d",
+          "node": "port_dvi_d",
+          "label": "DVI-D",
+          "badge": "DVI",
+          "description": "Digitale 24-pins DVI-D Dual-Link beeldschermaansluiting (wit, met platte sleuf maar zonder de 4 analoge C1–C4 pinnen; tot 1920×1200 @ 60 Hz).",
+          "cameraOffset": [-0.085, 0.012, 0.016]
+        },
+        {
+          "id": "hdmi",
+          "node": "port_hdmi",
+          "label": "HDMI 2.1",
+          "badge": "HDMI",
+          "description": "Digitale beeld- en geluidsaansluiting (19-pins, karakteristieke afgeschuinde onderhoeken). Ondersteunt tot 4096×2160 @ 60 Hz en HDCP 2.3.",
+          "cameraOffset": [-0.075, 0.012, 0.014]
+        },
+        {
+          "id": "u32-qflash",
+          "node": "port_u32_top",
+          "label": "2× USB 3.2 (Q-Flash)",
+          "badge": "U32",
+          "description": "Twee USB 3.2 Gen 1 Type-A poorten (blauw binnenstuk, 9 contacten, tot 5 Gbps). De onderste poort is tevens de Q-Flash Plus USB-poort voor BIOS-updates.",
+          "cameraOffset": [-0.075, 0.012, 0.014],
+          "hitNodes": ["port_u32_top", "port_u32_bottom"]
+        },
+        {
+          "id": "qflash-plus",
+          "node": "port_qflash_plus",
+          "label": "Q-Flash Plus & QFLED",
+          "badge": "QFLASH_PLUS",
+          "description": "Drukknop om de UEFI/BIOS-firmware rechtstreeks vanaf een USB-stick bij te werken zonder CPU of RAM. De kleine QFLED erboven knippert tijdens het flashen.",
+          "cameraOffset": [-0.07, 0.025, 0.012],
+          "hitNodes": ["io_qflash_plus", "led_qfled"]
+        },
+        {
+          "id": "rj45-lan",
+          "node": "port_rj45_lan",
+          "label": "RJ-45 LAN (1 Gbps)",
+          "badge": "U32_LAN",
+          "description": "Realtek Gigabit Ethernet-netwerkpoort (8P8C, 10/100/1000 Mbps) met MAC-adressticker bovenop. Links: Speed-LED (oranje = 1 Gbps, groen = 100 Mbps). Rechts: Activity-LED.",
+          "cameraOffset": [-0.08, 0.014, 0.014]
+        },
+        {
+          "id": "u32-lan",
+          "node": "port_lan_usb3_bottom",
+          "label": "2× USB 3.2 Gen 1",
+          "badge": "U32_LAN",
+          "description": "Twee extra USB 3.2 Gen 1 Type-A poorten (blauw binnenstuk, tot 5 Gbps) onder de RJ-45 netwerkpoort voor snelle opslagmedia of randapparatuur.",
+          "cameraOffset": [-0.075, 0.01, 0.014],
+          "hitNodes": ["port_lan_usb3_top", "port_lan_usb3_bottom"]
+        },
+        {
+          "id": "audio-jacks",
+          "node": "port_audio_line_out",
+          "label": "Audio (3× 3,5 mm)",
+          "badge": "AUDIO",
+          "description": "Drie kleurgecodeerde analoge 3,5 mm audiojacks (Realtek HD Audio-codec, ALC887/ALC897 afhankelijk van bordrevisie): blauw (boven) = Line-In, groen (midden) = Line-Out (luidsprekers/hoofdtelefoon), roze (onder) = Mic-In (microfoon).",
+          "cameraOffset": [-0.08, 0.012, -0.016],
+          "hitNodes": ["io_audio"]
+        }
+      ]
+    },
+    {
+      "id": "power-fans",
+      "node": "inspect_power_fans",
+      "title": "Voeding, VRM & ventilatoren",
+      "hint": "Bekijk de voedingsaansluitingen (ATX 24-pin en ATX_12V 8-pin), de VRM-spanningsregeling rond de CPU en de drie 4-pins PWM-ventilatorheaders.",
+      "cameraOffset": [0.02, 0.34, 0.17],
+      "details": [
+        {
+          "id": "atx-24pin",
+          "node": "port_atx24",
+          "label": "ATX 24-pin",
+          "badge": "ATX",
+          "description": "Hoofdvoeding van het moederbord (24-pins Molex Mini-Fit Jr., levert +3,3 V, +5 V, +12 V, +5VSB en PS_ON#). Het vergrendelnokje aan de zijkant klikt vast bij correcte plaatsing.",
+          "cameraOffset": [0.05, 0.085, 0.05]
+        },
+        {
+          "id": "atx-12v-8pin",
+          "node": "port_atx12v_8pin",
+          "label": "ATX_12V 8-pin",
+          "badge": "ATX_12V",
+          "description": "12 V-hulpvoeding (2×4-pins) speciaal voor de processor. Zonder deze stekker krijgt de CPU geen voeding en start het systeem niet op.",
+          "cameraOffset": [-0.02, 0.08, 0.06]
+        },
+        {
+          "id": "vrm-stages",
+          "node": "inspect_vrm",
+          "label": "VRM-spanningsregeling",
+          "badge": "VRM 4+3",
+          "description": "Spanningsregelaarmodule (spoelen, MOSFET's en vaste condensatoren) rond Socket AM4 die de 12 V-voeding omzet naar een stabiele kernspanning (~1,1–1,35 V) voor de CPU.",
+          "cameraOffset": [-0.04, 0.095, 0.05],
+          "hitNodes": ["grp_vrm"]
+        },
+        {
+          "id": "cpu-fan",
+          "node": "port_cpu_fan",
+          "label": "CPU_FAN (4-pin PWM)",
+          "badge": "CPU_FAN",
+          "description": "Primaire 4-pins PWM-ventilatorheader voor de processorkoeler (GND, +12 V, Sense/toerental, PWM-sturing). Het moederbord bewaakt hier het toerental tegen oververhitting.",
+          "cameraOffset": [0.01, 0.075, 0.055]
+        },
+        {
+          "id": "sys-fan1",
+          "node": "port_sys_fan1",
+          "label": "SYS_FAN1 (4-pin PWM)",
+          "badge": "SYS_FAN1",
+          "description": "Eerste 4-pins PWM-header voor een kastventilator (links van de CPU). Sluit hier nooit de processorkoeler op aan.",
+          "cameraOffset": [-0.01, 0.075, 0.055]
+        },
+        {
+          "id": "sys-fan2",
+          "node": "port_sys_fan2",
+          "label": "SYS_FAN2 (4-pin PWM)",
+          "badge": "SYS_FAN2",
+          "description": "Tweede 4-pins PWM-header voor een kastventilator onderaan rechts naast F_U32.",
+          "cameraOffset": [0.01, 0.07, 0.055]
+        }
+      ]
+    },
+    {
+      "id": "cpu-cooler",
+      "node": "inspect_cpu_cooler",
+      "title": "Processor & koeler (Socket AM4)",
+      "hint": "In het labo laat je de processor en koeler gemonteerd op het moederbord. Klik op een detail om de CPU, het koelblok en de kabeluitgang te bekijken.",
+      "cameraOffset": [0.06, 0.12, 0.09],
+      "details": [
+        {
+          "id": "cpu-ryzen",
+          "node": "inspect_cpu_socket",
+          "label": "AMD Ryzen 3 4300G",
+          "badge": "Socket AM4",
+          "description": "AMD Ryzen 3 4300G APU (Accelerated Processing Unit: processor met ingebouwde grafische kern) in een 1331-pins PGA Socket AM4. De processor zelf zit onder de Wraith Stealth koeler gemonteerd; voor exacte kern-, klok-, cache-, geheugen- en vermogensspecificaties raadpleeg je de AMD-datasheet.",
+          "cameraOffset": [0.05, 0.08, 0.08],
+          "hitNodes": ["grp_cpu_am4"]
+        },
+        {
+          "id": "wraith-stealth",
+          "node": "inspect_cpu_cooler",
+          "label": "Wraith Stealth koeler",
+          "badge": "92 mm PWM",
+          "description": "Aluminium koelblok met zwarte vinnen en 92 mm 4-pins PWM-ventilator, met 4 veerbelaste schroeven rechtstreeks op de AM4-backplate gemonteerd.",
+          "cameraOffset": [0.05, 0.085, 0.075],
+          "hitNodes": ["grp_wraith_cooler"]
+        },
+        {
+          "id": "cooler-cable-origin",
+          "node": "port_cooler_fan_origin",
+          "label": "4-pin ventilatorkabel",
+          "badge": "PWM",
+          "description": "4-aderige kabel van de Wraith Stealth koeler. Deze blijft in het fysieke labo aangesloten op de CPU_FAN-header rechtsboven op het bord.",
+          "cameraOffset": [0.04, 0.07, 0.04]
+        }
+      ]
+    },
+    {
+      "id": "dimm-slots",
+      "node": "inspect_dimm_slots",
+      "title": "DDR4 DIMM-slots & vergrendeling",
+      "hint": "Inspecteer de twee geheugenslots (DDR4_A1 en DDR4_B1), de beweegbare vergrendelklemmen en het asymmetrische nokje in de gleuf.",
+      "cameraOffset": [0.09, 0.13, 0.04],
+      "details": [
+        {
+          "id": "dimm-a1",
+          "node": "mount_dimm_a1",
+          "label": "DDR4_A1 (kanaal A)",
+          "badge": "DDR4_A1",
+          "description": "Eerste 288-pins DDR4 DIMM-slot (dichtst bij de processor). Aanbevolen slot bij montage van één enkele module; controleer de maximaal ondersteunde geheugencapaciteit in de moederbordhandleiding.",
+          "cameraOffset": [0.06, 0.095, 0.03]
+        },
+        {
+          "id": "dimm-b1",
+          "node": "mount_dimm_b1",
+          "label": "DDR4_B1 (kanaal B)",
+          "badge": "DDR4_B1",
+          "description": "Tweede 288-pins DDR4 DIMM-slot. Samen met DDR4_A1 vormt dit een Dual-Channel geheugenconfiguratie voor hogere bandbreedte.",
+          "cameraOffset": [0.06, 0.095, 0.03]
+        },
+        {
+          "id": "dimm-latches",
+          "node": "latch_dimm_a1_top",
+          "label": "Vergrendelklemmen",
+          "badge": "LATCH",
+          "description": "Scharnierende klemmen aan beide uiteinden van het slot. Duw ze eerst open bij plaatsen of uitnemen; bij juist indrukken klikken ze vanzelf dicht.",
+          "cameraOffset": [0.045, 0.065, 0.045],
+          "hitNodes": ["latch_dimm_a1_top", "latch_dimm_a1_bottom", "latch_dimm_b1_top", "latch_dimm_b1_bottom"]
+        },
+        {
+          "id": "dimm-notch",
+          "node": "inspect_dimm_notch",
+          "label": "Asymmetrisch nokje",
+          "badge": "KEYING",
+          "description": "De dwarsbrug in de gleuf zit 4,4 mm uit het midden. Dit verhindert dat je een DDR4-module 180° omgekeerd of een oudere DDR3-module plaatst.",
+          "cameraOffset": [0.055, 0.065, 0.025],
+          "hitNodes": ["dimm_a1_key_notch", "dimm_b1_key_notch"]
+        }
+      ]
+    },
+    {
+      "id": "model-silkscreen",
+      "node": "inspect_model_silkscreen",
+      "title": "Uitbreidingsslots (PCIe) & M.2",
+      "hint": "Bekijk de PCIe x16- en x1-sleuven, het M.2 Socket 3-slot (M2A_CPU) en de drie afstandsbusjes voor M.2-SSD's.",
+      "cameraOffset": [0.0, 0.14, 0.075],
+      "details": [
+        {
+          "id": "pcie-x16",
+          "node": "mount_pcie_x16",
+          "label": "PCIEX16 (PCIe 3.0 x16)",
+          "badge": "PCIEX16",
+          "description": "Volledige PCI Express 3.0 x16-sleuf met vergrendelclip rechts voor een grafische kaart, rechtstreeks verbonden met de processor.",
+          "cameraOffset": [0.0, 0.085, 0.06]
+        },
+        {
+          "id": "pcie-x1-1",
+          "node": "mount_pcie_x1_1",
+          "label": "PCIEX1_1 (PCIe 3.0 x1)",
+          "badge": "PCIEX1_1",
+          "description": "Korte PCIe 3.0 x1-sleuf boven het x16-slot (via de A520-chipset) voor insteekkaarten zoals een extra netwerk-, Wi-Fi- of meetkaart.",
+          "cameraOffset": [-0.01, 0.07, 0.05]
+        },
+        {
+          "id": "pcie-x1-2",
+          "node": "mount_pcie_x1_2",
+          "label": "PCIEX1_2 (PCIe 3.0 x1)",
+          "badge": "PCIEX1_2",
+          "description": "Tweede PCIe 3.0 x1-sleuf onder de knoopcelbatterij (via de A520-chipset).",
+          "cameraOffset": [-0.01, 0.07, 0.05]
+        },
+        {
+          "id": "m2a-cpu",
+          "node": "mount_m2a_cpu",
+          "label": "M2A_CPU (M.2 Socket 3)",
+          "badge": "M2A_CPU",
+          "description": "M.2-connector (M-key) rechtstreeks aan de CPU; ondersteunt zowel snelle PCIe 3.0 x4 NVMe SSD's als SATA M.2-SSD's.",
+          "cameraOffset": [0.02, 0.065, 0.045]
+        },
+        {
+          "id": "m2-standoffs",
+          "node": "inspect_m2_standoffs",
+          "label": "M.2-busjes (42 / 60 / 80)",
+          "badge": "2242/60/80",
+          "description": "Drie bevestigingspunten voor M.2-kaarten met lengte 42 mm, 60 mm of 80 mm. De meeste NVMe-SSD's gebruiken positie 80 (formaat 2280).",
+          "cameraOffset": [0.0, 0.075, 0.05],
+          "hitNodes": ["grp_m2_standoffs"]
+        }
+      ]
+    },
+    {
+      "id": "sata-chipset",
+      "node": "inspect_sata_chipset",
+      "title": "AMD A520 chipset & SATA III",
+      "hint": "Inspecteer de AMD A520-chipset onder het geribde koelblok en de vier SATA 6 Gbps-poorten langs de rechterrand.",
+      "cameraOffset": [0.09, 0.11, 0.06],
+      "details": [
+        {
+          "id": "a520-chipset",
+          "node": "inspect_a520_chipset",
+          "label": "AMD A520 Chipset",
+          "badge": "AMD A520",
+          "description": "De systeemchipset (PCH) onder het zwart geribde aluminium koelblok; beheert de SATA-poorten, USB-controllers, PCIe x1-slots, LAN en audio.",
+          "cameraOffset": [0.03, 0.08, 0.055],
+          "hitNodes": ["chipset_a520_heatsink"]
+        },
+        {
+          "id": "sata3-3",
+          "node": "port_sata3_3",
+          "label": "SATA3 3 (6 Gbps)",
+          "badge": "SATA3 [3]",
+          "description": "Bovenste losstaande SATA III datapoort (L-vormige keying en 7 goudcontacten) voor een 2,5\" SSD, 3,5\" HDD of optisch station.",
+          "cameraOffset": [0.045, 0.065, 0.035]
+        },
+        {
+          "id": "sata3-2",
+          "node": "port_sata3_2",
+          "label": "SATA3 2 (6 Gbps)",
+          "badge": "SATA3 [2]",
+          "description": "Bovenste poort van het onderste 3-delige SATA III-blok (ondersteunt RAID 0, 1 en 10).",
+          "cameraOffset": [0.045, 0.065, 0.035]
+        },
+        {
+          "id": "sata3-1",
+          "node": "port_sata3_1",
+          "label": "SATA3 1 (6 Gbps)",
+          "badge": "SATA3 [1]",
+          "description": "Middelste SATA III 6 Gbps datapoort. De L-vormige binnentong voorkomt dat de datakabel verkeerd wordt ingestoken.",
+          "cameraOffset": [0.045, 0.065, 0.035]
+        },
+        {
+          "id": "sata3-0",
+          "node": "port_sata3_0",
+          "label": "SATA3 0 (6 Gbps)",
+          "badge": "SATA3 [0]",
+          "description": "Onderste SATA III 6 Gbps datapoort; in het labo sluit je hier doorgaans de 2,5\" Intenso SATA SSD op aan.",
+          "cameraOffset": [0.045, 0.065, 0.035]
+        }
+      ]
+    },
+    {
+      "id": "bios-chips",
+      "node": "inspect_chips_bios",
+      "title": "BIOS, batterij & hoofd-IC's",
+      "hint": "Bekijk de BIOS/UEFI-flashchip, de CR2032-knoopcelbatterij en de drie belangrijkste controller-IC's op het moederbord.",
+      "cameraOffset": [-0.01, 0.23, 0.13],
+      "details": [
+        {
+          "id": "m-bios",
+          "node": "ic_m_bios",
+          "label": "M_BIOS (UEFI Flash)",
+          "badge": "M_BIOS",
+          "description": "128 Mbit SOIC-8 SPI-flashchip met de AMI UEFI BIOS-firmware (POST-zelftest en hardware-instellingen). Kan via QFLASH_PLUS worden bijgewerkt.",
+          "cameraOffset": [0.01, 0.065, 0.04]
+        },
+        {
+          "id": "cmos-bat",
+          "node": "inspect_cmos_battery",
+          "label": "Knoopcelbatterij (CR2032)",
+          "badge": "BAT",
+          "description": "3 V lithium-knoopcel (KTS CR2032) die de realtime-klok (RTC) en CMOS/BIOS-instellingen bewaart wanneer de netspanning losgekoppeld is.",
+          "cameraOffset": [-0.01, 0.07, 0.045],
+          "hitNodes": ["grp_cmos_battery"]
+        },
+        {
+          "id": "ite-superio",
+          "node": "ic_ite_superio",
+          "label": "iTE IT8688E Super I/O",
+          "badge": "Super I/O",
+          "description": "Controller voor lage-snelheidsinterfaces en bewaking: PS/2, seriële COM-poort, ventilatortoerentallen, spanningen en temperatuursensoren.",
+          "cameraOffset": [0.0, 0.07, 0.045]
+        },
+        {
+          "id": "realtek-lan",
+          "node": "ic_realtek_lan",
+          "label": "Realtek RTL8111H LAN",
+          "badge": "GbE LAN",
+          "description": "Gigabit Ethernet netwerkcontroller (10/100/1000 Mbps) die de RJ-45 poort op het achterpaneel aanstuurt.",
+          "cameraOffset": [-0.01, 0.065, 0.04]
+        },
+        {
+          "id": "realtek-audio",
+          "node": "ic_audio_codec",
+          "label": "Realtek HD Audio-codec",
+          "badge": "CODEC",
+          "description": "7.1-kanaals Realtek HD Audio-codec (ALC887/ALC897 afhankelijk van bordrevisie) met 4 gouden audiocondensatoren en een gescheiden Audio Noise Guard-printspoor om elektrische storing te beperken.",
+          "cameraOffset": [-0.01, 0.065, 0.045],
+          "hitNodes": ["ic_audio_codec", "grp_audio_caps"]
+        }
+      ]
+    },
+    {
+      "id": "front-headers",
+      "node": "inspect_front_headers",
+      "title": "Interne pinheaders onderaan",
+      "hint": "Klik op een header (in 3D of rechts) om de functie en de ontbrekende keying-pin per interne aansluiting te bekijken.",
+      "cameraOffset": [0.0, 0.145, 0.125],
+      "details": [
+        {
+          "id": "f-audio",
+          "node": "port_f_audio",
+          "label": "F_AUDIO",
+          "badge": "HD Audio",
+          "description": "9-pins header (2×5, pin 8 ontbreekt) voor de hoofdtelefoon- en microfoonaansluitingen vooraan op de PC-behuizing.",
+          "cameraOffset": [-0.005, 0.055, 0.045]
+        },
+        {
+          "id": "d-led1",
+          "node": "port_d_led1",
+          "label": "D_LED1 (5V ARGB)",
+          "badge": "5V / 3-pin",
+          "description": "Adresseerbare 5 V digitale LED-strip header (4-pins voetafdruk, pin 3 ontbreekt: V, D, _, GND). Nooit op een 12 V-strip aansluiten.",
+          "cameraOffset": [0.0, 0.055, 0.045]
+        },
+        {
+          "id": "led-c",
+          "node": "port_led_c",
+          "label": "LED_C (12V RGB)",
+          "badge": "12V / 4-pin",
+          "description": "Standaard 12 V RGB LED-strip header met 4 pinnen (12V, G, R, B) recht onder D_LED1.",
+          "cameraOffset": [0.0, 0.055, 0.045]
+        },
+        {
+          "id": "tpm",
+          "node": "port_tpm",
+          "label": "TPM-header (GC-TPM2.0_S)",
+          "badge": "2×6-pin",
+          "description": "11-pins header (2×6, pin 4 ontbreekt) voor een optionele Gigabyte GC-TPM2.0_S Trusted Platform Module (veilige hardware-opslag van encryptiesleutels).",
+          "cameraOffset": [0.0, 0.055, 0.045]
+        },
+        {
+          "id": "com",
+          "node": "port_com",
+          "label": "COM (RS-232)",
+          "badge": "Serieel",
+          "description": "9-pins seriële poortheader (2×5, pin 10 ontbreekt) voor een RS-232 aansluiting via een optionele bracket (veel gebruikt bij industriële apparatuur).",
+          "cameraOffset": [0.0, 0.055, 0.045]
+        },
+        {
+          "id": "f-usb2",
+          "node": "port_f_usb2",
+          "label": "F_USB2",
+          "badge": "USB 2.0",
+          "description": "9-pins interne USB 2.0-header (2×5, pin 9 ontbreekt) voor twee extra USB 2.0-poorten naar het voorpaneel of interne uitbreidingen.",
+          "cameraOffset": [0.0, 0.055, 0.045]
+        },
+        {
+          "id": "f-usb1",
+          "node": "port_f_usb1",
+          "label": "F_USB1",
+          "badge": "USB 2.0",
+          "description": "Tweede 9-pins interne USB 2.0-header (2×5, pin 9 ontbreekt) voor twee USB 2.0-poorten aan de voorzijde van de behuizing.",
+          "cameraOffset": [0.0, 0.055, 0.045]
+        },
+        {
+          "id": "speaker",
+          "node": "port_speaker",
+          "label": "SPEAKER",
+          "badge": "4-pin",
+          "description": "4-pins aansluiting voor de kleine interne systeemluidspreker (POST-pieper) die opstart- en foutcodes via bieptonen meldt.",
+          "cameraOffset": [0.0, 0.055, 0.045]
+        },
+        {
+          "id": "ci",
+          "node": "port_ci",
+          "label": "CI (Chassis Intrusion)",
+          "badge": "2-pin",
+          "description": "2-pins detectieheader tussen SPEAKER en CLR_CMOS voor een schakelaar die detecteert wanneer het zijpaneel van de kast geopend werd.",
+          "cameraOffset": [0.0, 0.055, 0.045]
+        },
+        {
+          "id": "clr-cmos",
+          "node": "port_clr_cmos",
+          "label": "CLR_CMOS",
+          "badge": "2-pin",
+          "description": "2-pins jumper om de BIOS/CMOS-instellingen te resetten naar fabrieksinstellingen (enkel kortsluiten wanneer de PC volledig spanningsloos is).",
+          "cameraOffset": [0.0, 0.055, 0.045]
+        },
+        {
+          "id": "f-panel",
+          "node": "port_f_panel",
+          "label": "F_PANEL",
+          "badge": "9-pin jumpers",
+          "description": "9-pins voorpaneelheader (2×5, pin 10 ontbreekt, pin 9 = NC) voor de 4 afzonderlijke kleine jumper-draadjes van de behuizing: PLED+/- (pin 2–4), POWER SW (pin 6–8), HDD LED+/- (pin 1–3) en RESET SW (pin 5–7). Let bij de LED's strikt op de + / - polariteit!",
+          "cameraOffset": [0.0, 0.055, 0.045]
+        },
+        {
+          "id": "f-u32",
+          "node": "port_f_u32",
+          "label": "F_U32 (USB 3.2 front)",
+          "badge": "19-pin",
+          "description": "Holle ommantelde 19-pins USB 3.2 Gen 1-header (pin 20 ontbreekt + keying-uitsparing bovenaan) voor twee snelle USB 3-poorten vooraan op de behuizing.",
+          "cameraOffset": [0.0, 0.06, 0.05]
+        }
+      ]
+    }
+  ]
+}

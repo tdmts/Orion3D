@@ -1,0 +1,60 @@
+{
+  "id": "lab-monitor-24",
+  "name": "24\" Full HD Laboscherm (1920×1080, HDMI)",
+  "shortName": "Laboscherm 24\" Full HD",
+  "category": "peripheral",
+  "model": "model.glb",
+  "dimensionsMm": {
+    "width": 542,
+    "height": 412,
+    "depth": 185
+  },
+  "summary": "24-inch Full HD IPS-laboscherm (1920×1080 = ca. 2,07 miljoen pixels, 60 Hz) met HDMI-ingang voor POST-, BIOS/UEFI- en opstartcontrole.",
+  "provides": [
+    {
+      "node": "port_hdmi_in",
+      "kind": "port",
+      "interface": "hdmi",
+      "label": "HDMI-ingang (monitor)",
+      "description": "Digitale HDMI-beeldschermingang achteraan het laboscherm."
+    }
+  ],
+  "inspectPoints": [
+    {
+      "id": "monitor-front",
+      "node": "inspect_monitor_screen",
+      "title": "Beeldscherm (1920×1080 Full HD)",
+      "hint": "Controleer op het scherm de POST-opstartmeldingen of eventuele foutboodschappen na herassemblage.",
+      "cameraOffset": [0.0, 0.04, 0.62],
+      "details": [
+        {
+          "id": "monitor-panel",
+          "node": "inspect_monitor_screen",
+          "label": "Full HD-paneel (1920×1080)",
+          "badge": "2M pixels",
+          "description": "Een Full HD-scherm telt 1920 × 1080 ≈ 2,07 miljoen individuele pixels die de grafische kaart 60 keer per seconde (60 Hz) opnieuw inkleurt.",
+          "cameraOffset": [0.0, 0.03, 0.56],
+          "hitNodes": ["monitor_screen_surface"]
+        }
+      ]
+    },
+    {
+      "id": "monitor-rear-io",
+      "node": "inspect_monitor_rear",
+      "title": "HDMI-aansluiting achteraan",
+      "hint": "Verbind de HDMI-kabel tussen deze ingang en de HDMI-poort op het back panel van het moederbord.",
+      "cameraOffset": [-0.08, 0.04, -0.22],
+      "details": [
+        {
+          "id": "monitor-hdmi",
+          "node": "port_hdmi_in",
+          "label": "HDMI-ingang",
+          "badge": "HDMI",
+          "description": "Digitale video- en audio-ingang. Vergeet deze kabel niet los te koppelen vóór demontage en terug aan te sluiten vóór de POST-test.",
+          "cameraOffset": [-0.06, 0.03, -0.18],
+          "hitNodes": ["grp_monitor_io"]
+        }
+      ]
+    }
+  ]
+}

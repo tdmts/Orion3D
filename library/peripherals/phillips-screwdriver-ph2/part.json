@@ -1,0 +1,33 @@
+{
+  "id": "phillips-screwdriver-ph2",
+  "name": "Kruiskopschroevendraaier (Phillips #2 / PH2)",
+  "shortName": "Schroevendraaier PH2",
+  "category": "tool",
+  "model": "model.glb",
+  "dimensionsMm": {
+    "width": 30,
+    "height": 213,
+    "depth": 30
+  },
+  "summary": "Magnetische Phillips #2 (PH2 × 100 mm) kruiskopschroevendraaier voor alle PC-bevestigingsvijzen (voeding #6-32, moederbord M3, SSD-beugel en duimschroeven).",
+  "inspectPoints": [
+    {
+      "id": "screwdriver-overview",
+      "node": "inspect_screwdriver",
+      "title": "Kruiskopschroevendraaier (PH2)",
+      "hint": "Het enige handgereedschap dat je nodig hebt voor volledige demontage en herassemblage van de labo-PC.",
+      "cameraOffset": [0.12, 0.08, 0.16],
+      "details": [
+        {
+          "id": "screwdriver-ph2",
+          "node": "inspect_screwdriver",
+          "label": "Phillips #2 (PH2)",
+          "badge": "Gereedschap",
+          "description": "Past op alle #6-32 en M3 kruiskopvijzen in de PC-behuizing. Gebruik nooit overdreven kracht en leg losgedraaide vijzen netjes apart.",
+          "cameraOffset": [0.10, 0.06, 0.14],
+          "hitNodes": ["grp_screwdriver"]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "id": "gskill-aegis-ddr4-8gb",
+  "name": "G.Skill Aegis 8GB DDR4 (F4-3200C16S-8GIS)",
+  "shortName": "Werkgeheugen 8GB DDR4",
+  "category": "ram",
+  "model": "model.glb",
+  "dimensionsMm": {
+    "width": 3.6,
+    "height": 31.25,
+    "depth": 133.35
+  },
+  "summary": "DDR4 UDIMM-geheugenmodule van 8 GB (G.Skill Aegis F4-3200C16S-8GIS) met asymmetrische DDR4-inkeping en ondersteuning voor JEDEC SPD en XMP.",
+  "datasheet": {
+    "title": "G.Skill Aegis F4-3200C16S-8GIS",
+    "file": "gskill-aegis-8gb.pdf"
+  },
+  "plugsInto": {
+    "interface": "ddr4-dimm",
+    "anchorNode": "anchor_edge_connector",
+    "keyingHint": "De DDR4-inkeping onderaan de module zit niet in het midden en botst op het nokje in het slot. Draai de module 180° en probeer opnieuw."
+  },
+  "inspectPoints": [
+    {
+      "id": "ram-sticker",
+      "node": "inspect_ram_sticker",
+      "title": "Typeplaatje & geheugenchips",
+      "hint": "Lees op de witte sticker het modelnummer, de capaciteit en het verschil tussen standaard SPD en XMP af.",
+      "cameraOffset": [-0.145, 0.008, 0.0],
+      "details": [
+        {
+          "id": "ram-model",
+          "node": "inspect_ram_label_model",
+          "label": "Model & capaciteit",
+          "badge": "F4-3200C16S-8GIS",
+          "description": "Enkele 8 GB DDR4 UDIMM-module (Unbuffered, Non-ECC) uit de G.Skill Aegis-reeks, compatibel met desktopmoederborden zoals de A520M S2H.",
+          "cameraOffset": [-0.085, 0.005, 0.0],
+          "hitNodes": ["ram_pcb_body"]
+        },
+        {
+          "id": "ram-speed",
+          "node": "inspect_ram_label_speed",
+          "label": "SPD vs. XMP-profiel",
+          "badge": "SPD / XMP",
+          "description": "Zonder BIOS-aanpassing start elke DDR4-module op haar standaard JEDEC SPD-basissnelheid en -spanning (en dus niet op het snellere XMP-profiel op het etiket). Zoek de exacte standaard snelheid en spanning op in de G.Skill-datasheet.",
+          "cameraOffset": [-0.085, 0.005, 0.0]
+        },
+        {
+          "id": "ram-dram-ics",
+          "node": "inspect_ram_dram",
+          "label": "DRAM-chips (BGA)",
+          "badge": "8× IC",
+          "description": "Acht zwarte BGA-geheugenchips op de printplaat vormen samen één 64-bits geheugenrank van 8 GB.",
+          "cameraOffset": [-0.085, 0.01, 0.01],
+          "hitNodes": ["grp_ram_dram"]
+        }
+      ]
+    },
+    {
+      "id": "ram-notch",
+      "node": "inspect_ram_notch",
+      "title": "Contactstrip & DDR4-inkeping",
+      "hint": "Bekijk de asymmetrische uitsparing en de 288 vergulde contactvingers aan de onderzijde van de geheugenmodule.",
+      "cameraOffset": [0.07, -0.005, 0.035],
+      "details": [
+        {
+          "id": "ram-key-notch",
+          "node": "inspect_ram_notch",
+          "label": "Asymmetrische inkeping",
+          "badge": "DDR4 Key",
+          "description": "Uitsparing op 4,4 mm uit het midden tussen de contacten. Voorkomt dat de module omgekeerd of in een DDR3/DDR5-slot wordt geduwd.",
+          "cameraOffset": [0.055, -0.005, 0.025],
+          "hitNodes": ["ram_notch_bridge"]
+        },
+        {
+          "id": "ram-gold-fingers",
+          "node": "inspect_ram_contacts",
+          "label": "288-pin contactvingers",
+          "badge": "288-pin",
+          "description": "Dubbelzijdige vergulde contactstrook (144 contacten per zijde). Houd de module enkel bij de korte zijkanten vast om ESD-schade en vetvlekken te vermijden.",
+          "cameraOffset": [0.065, 0.005, 0.025],
+          "hitNodes": ["ram_edge_seg1_gold", "ram_edge_seg2_gold", "ram_edge_seg1_pcb", "ram_edge_seg2_pcb"]
+        }
+      ]
+    }
+  ]
+}
