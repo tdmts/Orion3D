@@ -21,6 +21,8 @@ export class Orion3DApp {
   private feedbackEl: HTMLDivElement;
   private floatingBarEl: HTMLDivElement;
   private viewportControlsEl: HTMLDivElement;
+  private vpAnimSlotEl!: HTMLSpanElement;
+  private lastVpAnimMarkup = '';
   private stepDrawerEl: HTMLDivElement;
   private glossaryModalEl: HTMLDivElement;
   private glossaryTooltipEl: HTMLDivElement;
@@ -79,6 +81,7 @@ export class Orion3DApp {
 
     this.engine.onSnapshot((snap) => this.renderUI(snap));
     this.engine.onOverlays((overlays) => this.renderOverlays(overlays));
+    this.initViewportControls();
     this.bindGlossaryTooltipEvents();
     this.bindSplitResizerEvents();
 
@@ -100,13 +103,28 @@ export class Orion3DApp {
           return;
         }
       }
-      if (ev.target instanceof HTMLInputElement || ev.target instanceof HTMLTextAreaElement) return;
+      if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+      if (this.glossaryOpen || this.stepDrawerOpen) return;
+      if (
+        ev.target instanceof HTMLInputElement ||
+        ev.target instanceof HTMLTextAreaElement ||
+        ev.target instanceof HTMLSelectElement ||
+        (ev.target instanceof HTMLElement && ev.target.isContentEditable)
+      ) {
+        return;
+      }
       if (ev.key === 'r' || ev.key === 'R') {
         this.engine.rotateHeldPart();
       } else if (ev.key === 'ArrowRight') {
         if (this.engine.getSnapshot().mode === 'demo') this.handleDemoNext();
       } else if (ev.key === 'ArrowLeft') {
         if (this.engine.getSnapshot().mode === 'demo') this.engine.demoPrevStep();
+      } else if (ev.key === '+' || ev.key === '=' || ev.code === 'NumpadAdd') {
+        ev.preventDefault();
+        this.engine.zoomStep('in');
+      } else if (ev.key === '-' || ev.code === 'NumpadSubtract') {
+        ev.preventDefault();
+        this.engine.zoomStep('out');
       }
     });
   }
@@ -651,6 +669,118 @@ export class Orion3DApp {
     });
   }
 
+  private initViewportControls(): void {
+    this.viewportControlsEl.innerHTML = `
+      <div class="vp-controls-left">
+        <div class="vp-zoom-group" role="group" aria-label="Zoombediening">
+          <button
+            type="button"
+            class="vp-zoom-btn"
+            data-vp-zoom="out"
+            aria-label="Uitzoomen"
+            title="Uitzoomen (−) • Ingedrukt houden om continu te zoomen"
+          >
+            <svg viewBox="0 0 16 16" class="vp-zoom-ico" aria-hidden="true">
+              <path d="M3.5 8h9" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" />
+            </svg>
+          </button>
+          <span class="vp-zoom-sep" aria-hidden="true"></span>
+          <button
+            type="button"
+            class="vp-zoom-btn"
+            data-vp-zoom="in"
+            aria-label="Inzoomen"
+            title="Inzoomen (+) • Ingedrukt houden om continu te zoomen"
+          >
+            <svg viewBox="0 0 16 16" class="vp-zoom-ico" aria-hidden="true">
+              <path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+        <button type="button" class="vp-pill" data-vp-reset title="Zet de 3D-camera terug naar het standaard standpunt">
+          ⌖ Reset zicht
+        </button>
+        <span class="vp-anim-slot" data-slot="vp-anim"></span>
+      </div>
+      <div class="vp-hint" aria-hidden="true">Slepen = draaien • Scroll / +− = zoom</div>
+    `;
+
+    this.vpAnimSlotEl = this.viewportControlsEl.querySelector<HTMLSpanElement>('[data-slot="vp-anim"]')!;
+    this.viewportControlsEl.querySelector('[data-vp-reset]')?.addEventListener('click', () => {
+      this.engine.resetCamera(true);
+    });
+
+    const bindZoomButton = (btn: HTMLButtonElement, direction: 'in' | 'out') => {
+      const dirNum: 1 | -1 = direction === 'in' ? 1 : -1;
+      let activePointerId: number | null = null;
+      let holdTimer: number | null = null;
+      let isHolding = false;
+
+      const clearHoldState = () => {
+        if (holdTimer !== null) {
+          window.clearTimeout(holdTimer);
+          holdTimer = null;
+        }
+        if (isHolding) {
+          isHolding = false;
+          btn.classList.remove('is-holding');
+          this.engine.setContinuousZoom(0);
+        }
+        activePointerId = null;
+      };
+
+      btn.addEventListener('pointerdown', (ev) => {
+        if (ev.button !== 0) return;
+        clearHoldState();
+        activePointerId = ev.pointerId;
+        try {
+          btn.setPointerCapture(ev.pointerId);
+        } catch {
+          // Negeer als pointer capture niet ondersteund is
+        }
+        holdTimer = window.setTimeout(() => {
+          holdTimer = null;
+          isHolding = true;
+          btn.classList.add('is-holding');
+          this.engine.setContinuousZoom(dirNum);
+        }, 170);
+      });
+
+      btn.addEventListener('pointerup', (ev) => {
+        if (activePointerId !== ev.pointerId) return;
+        const wasHolding = isHolding;
+        clearHoldState();
+        if (!wasHolding) {
+          const rect = btn.getBoundingClientRect();
+          const inside =
+            ev.clientX >= rect.left &&
+            ev.clientX <= rect.right &&
+            ev.clientY >= rect.top &&
+            ev.clientY <= rect.bottom;
+          if (inside) {
+            this.engine.zoomStep(direction);
+          }
+        }
+      });
+
+      btn.addEventListener('pointercancel', clearHoldState);
+      btn.addEventListener('lostpointercapture', clearHoldState);
+      window.addEventListener('blur', clearHoldState);
+
+      btn.addEventListener('click', (ev) => {
+        // Muis- en touch-klik worden via pointerup afgehandeld; vang hier toetsenbord (Enter/Spatie) op
+        if (ev.detail === 0) {
+          this.engine.zoomStep(direction);
+        }
+      });
+    };
+
+    const zoomOutBtn = this.viewportControlsEl.querySelector<HTMLButtonElement>('[data-vp-zoom="out"]');
+    const zoomInBtn = this.viewportControlsEl.querySelector<HTMLButtonElement>('[data-vp-zoom="in"]');
+    if (zoomOutBtn) bindZoomButton(zoomOutBtn, 'out');
+    if (zoomInBtn) bindZoomButton(zoomInBtn, 'in');
+  }
+
   private renderViewportControls(snap: EngineSnapshot): void {
     const demo = snap.mode === 'demo' ? snap.demo : null;
     let animBtn = '';
@@ -670,23 +800,14 @@ export class Orion3DApp {
       }
     }
 
-    this.viewportControlsEl.innerHTML = `
-      <div class="vp-controls-left">
-        <button type="button" class="vp-pill" data-vp-reset title="Zet de 3D-camera terug naar het standaard standpunt">
-          ⌖ Reset zicht
-        </button>
-        ${animBtn}
-      </div>
-      <div class="vp-hint" aria-hidden="true">Slepen = draaien • Scroll = zoom</div>
-    `;
+    if (animBtn === this.lastVpAnimMarkup) return;
+    this.lastVpAnimMarkup = animBtn;
+    this.vpAnimSlotEl.innerHTML = animBtn;
 
-    this.viewportControlsEl.querySelector('[data-vp-reset]')?.addEventListener('click', () => {
-      this.engine.resetCamera(true);
-    });
-    this.viewportControlsEl.querySelector('[data-vp-start-now]')?.addEventListener('click', () => {
+    this.vpAnimSlotEl.querySelector('[data-vp-start-now]')?.addEventListener('click', () => {
       this.engine.demoStartAnimationNow();
     });
-    this.viewportControlsEl.querySelector('[data-vp-replay]')?.addEventListener('click', () => {
+    this.vpAnimSlotEl.querySelector('[data-vp-replay]')?.addEventListener('click', () => {
       this.engine.demoReplayStep();
     });
   }

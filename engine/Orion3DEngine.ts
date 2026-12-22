@@ -102,6 +102,7 @@ interface CameraTween {
   endTarget: THREE.Vector3;
   elapsed: number;
   duration: number;
+  isZoom?: boolean;
 }
 
 export interface ProjectedOverlay {
@@ -175,6 +176,7 @@ export class Orion3DEngine {
   private workbenchGroup = new THREE.Group();
   private tweens: ActiveTween[] = [];
   private cameraTween: CameraTween | null = null;
+  private continuousZoomDir: -1 | 0 | 1 = 0;
 
   private lastFeedback: FeedbackMessage | null = null;
   private postResult: { ok: boolean; items: PostCheckItem[] } | null = null;
@@ -208,6 +210,7 @@ export class Orion3DEngine {
     this.controls.maxPolarAngle = Math.PI * 0.96;
     this.controls.addEventListener('start', () => {
       // Zodra de gebruiker zelf draait of zoomt, krijgt die altijd voorrang op lopende cameratweens
+      this.continuousZoomDir = 0;
       if (this.cameraTween) {
         this.cameraTween = null;
       }
@@ -1418,6 +1421,7 @@ export class Orion3DEngine {
   }
 
   public resetCamera(clearInspect = false): void {
+    this.continuousZoomDir = 0;
     if (this.mode === 'demo' && this.walkthroughPlayer) {
       this.userMovedCameraInStep = false;
       void this.walkthroughPlayer.goToStep(this.walkthroughPlayer.getCurrentStepIndex(), false);
@@ -1432,6 +1436,55 @@ export class Orion3DEngine {
     }
     const cam = this.getActiveCameraPreset();
     this.tweenCamera(new THREE.Vector3(...cam.position), new THREE.Vector3(...cam.target));
+  }
+
+  public zoomStep(direction: 'in' | 'out', stepScale = 0.78): void {
+    this.continuousZoomDir = 0;
+    const isStackingZoom = Boolean(this.cameraTween?.isZoom);
+    const target =
+      isStackingZoom && this.cameraTween
+        ? this.cameraTween.endTarget.clone()
+        : this.controls.target.clone();
+    const basePos =
+      isStackingZoom && this.cameraTween
+        ? this.cameraTween.endPos.clone()
+        : this.camera.position.clone();
+
+    const offset = basePos.sub(target);
+    const currentDist = offset.length();
+    if (currentDist < 1e-5) {
+      offset.set(0, 0, 1);
+    }
+
+    const factor = direction === 'in' ? stepScale : 1 / stepScale;
+    const minD = Math.max(this.controls.minDistance, 0.02);
+    const maxD = Math.max(this.controls.maxDistance, minD);
+    const nextDist = THREE.MathUtils.clamp(currentDist * factor, minD, maxD);
+    const endPos = target.clone().add(offset.normalize().multiplyScalar(nextDist));
+
+    if (this.mode === 'demo') {
+      this.userMovedCameraInStep = true;
+    }
+
+    this.cameraTween = {
+      startPos: this.camera.position.clone(),
+      endPos,
+      startTarget: this.controls.target.clone(),
+      endTarget: target,
+      elapsed: 0,
+      duration: 0.22,
+      isZoom: true
+    };
+  }
+
+  public setContinuousZoom(direction: -1 | 0 | 1): void {
+    this.continuousZoomDir = direction;
+    if (direction !== 0) {
+      this.cameraTween = null;
+      if (this.mode === 'demo') {
+        this.userMovedCameraInStep = true;
+      }
+    }
   }
 
   public toggleLatch(latchKey: string): void {
@@ -2506,6 +2559,7 @@ export class Orion3DEngine {
   // --- Camera & Animatielus ---
 
   private tweenCamera(endPos: THREE.Vector3, endTarget: THREE.Vector3, duration = 0.55): void {
+    this.continuousZoomDir = 0;
     this.cameraTween = {
       startPos: this.camera.position.clone(),
       endPos,
@@ -2540,6 +2594,19 @@ export class Orion3DEngine {
         this.controls.update();
       }
     } else {
+      if (this.continuousZoomDir !== 0) {
+        const offset = this.camera.position.clone().sub(this.controls.target);
+        const dist = offset.length();
+        if (dist > 1e-5) {
+          const zoomRate = 1.15;
+          const scale = Math.exp(-this.continuousZoomDir * zoomRate * dt);
+          const minD = Math.max(this.controls.minDistance, 0.02);
+          const maxD = Math.max(this.controls.maxDistance, minD);
+          const nextDist = THREE.MathUtils.clamp(dist * scale, minD, maxD);
+          offset.setLength(nextDist);
+          this.camera.position.copy(this.controls.target).add(offset);
+        }
+      }
       this.controls.update();
     }
 
